@@ -282,3 +282,56 @@ Information delivered by RSS or other such feeds
 ### Other Web or Mail Sources
 
 Regulatory or Industry mailing lists/distribution of information
+
+--
+
+## Data Schema
+
+### Individual Items
+
+A concept which merits it's own place in the graph - representing a singular concept or example of an entity in a specific level of hierarchy
+
+Notes should have YAML frontmatter to classify them:
+
+- Including names which can be searched using natural langauge
+- ID's to be managed and referenced programattically
+- Properties which identify its nature, and it's current version
+
+Including links to other entities in it's network or hierarchy.
+
+Including a log of changes as information is updated or improved.
+
+Importantly, each specific type should have it's own properties which make sense for that item:
+Regulations having when they come into effect/or cease being in effect..
+Scope of regulations..
+Territory of operations for different entities etc..
+
+### Categories
+
+A grouping which represents a specific type of object or level of hierarchy.
+
+Maintained as a set of nested folders.
+
+Starting with first order data types:
+
+/entities
+/actions
+/objects
+/standards
+/rights
+/regulations
+/standards
+/numbers
+/enforcements
+/jargon
+
+And then entering in more specific types:
+
+/entities
+    /organizations
+    /individuals
+/actions
+    /associative
+    /possesive
+
+etc.

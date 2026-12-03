@@ -195,6 +195,10 @@ A decision enscribed in a regulation that is created by a regulatory entity
 
 A decision enscribed by common industry or social practice
 
+### Jargon
+
+Words that describe other data that are not used in everyday speech. Includes 'legalese'.
+
 ---
 
 ## Networks
@@ -214,3 +218,43 @@ A network describing contractual obligations placed on entities because of regul
 ### Interchange Networks
 
 A network describing the interchange of information between entities required for the operation of commerce
+
+---
+
+## Modules
+
+### Individual Search
+
+A user searches for an individual item.
+
+### Relational Search
+
+A user searches for the relationship between multiple pieces of data, in various relationship types
+
+### Network Visualization
+
+A user can see how an individual network is structured.
+
+### Hierarchical Visualization
+
+A user can see how a larger entity contains other entities and their relations at different levels of organization.
+
+### Historical Changes
+
+A user can see the changes which have occured and have affected the current state of the system.
+
+### Active Changes
+
+A user can see the current regulations or changes which have not been fully decided, and thus do not concretely affect the current state, representing the possibility of future changes.
+
+### Scheduled Changes
+
+A user can see the regulations or changes that have been scheduled or decided will occur in the future, some of which are tentative and some of which are set by regulations.
+
+### Regulatory Visualization
+
+A user can see how behavior depends on regulation and how regulation depends on other regulation.
+
+### Definition Search
+
+A user can search for definitions of terms that are not used in everyday speech, and their usages.

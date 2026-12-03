@@ -258,3 +258,27 @@ A user can see how behavior depends on regulation and how regulation depends on 
 ### Definition Search
 
 A user can search for definitions of terms that are not used in everyday speech, and their usages.
+
+--
+
+## Data Sources
+
+### Historical Sources
+
+Authoritative books, legal proceedings and industry case studies.
+
+### Definitional Sources
+
+Authoritiative definitions on jargon and other terms more generally.
+
+### Speculative Sources
+
+Non-Authoritiative sources which represent opinions, sentiments and other edge cases.
+
+### Contiuous Feeds
+
+Information delivered by RSS or other such feeds
+
+### Other Web or Mail Sources
+
+Regulatory or Industry mailing lists/distribution of information

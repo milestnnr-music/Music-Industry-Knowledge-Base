@@ -1,5 +1,7 @@
 # Music Industry Knowledge Base - SPECIFICATION
 
+## Abstract Specification
+
 This will be a database and visualization tool to understand the current state of the Music Industry and the various changes that are occuring.
 
 It will seek to demystify all of the complex connections, legal regulations and implications of new rulings. All jargon or formal terms will have definitions that the layman can understand.
@@ -28,3 +30,187 @@ It will contain visualizations of:
 - general revenue flows
 - general data flows
 - specific regulatory relationships
+
+On the implementation level, it should be deeply hierarchical, with all actions or items fitting into groups, which are part of smaller groups, untill we reach the level of individual.
+It should maintain good design and abstraction principles, with each level referring to other things with the same abstraction level.
+
+Data types and best practices interms of organziation should be followed to properly represent the manifold data and relations that occur between them.
+
+---
+
+## Data Types
+
+### Entities
+
+A general 'actor' in the system.
+
+- company
+- regulatory board
+- people
+
+etc.
+
+#### Organizations
+
+Regulators
+Rights Holders
+Labels
+Publishers
+Distributors
+Digital Service Providers
+Terrestrial Radio Providers
+Web Radio Providers
+Performance Rights Organizations
+Equity Holders
+
+#### Individuals
+
+Musician
+Songwriter
+Producer
+Engineers
+Manager
+Talent Agent
+Brand Liason
+Organization Employees
+Organization Executives
+Judges
+
+### Actions
+
+An action that one entity performs on or for another.
+An action that one entity performs on an object.
+
+#### Associative
+
+x ___ y, where x and y are organizations or individuals which are associated with one another
+
+- legally regulates
+- manages
+- contracts
+- negociates with
+- contractually engages with
+
+#### Possesive
+
+x ___ y, where x is an organization or individual and y is a object.
+
+- owns
+- sells
+- buys
+- creates
+- licences
+- uses
+
+### Objects
+
+Individual things which exist in the world; and copies thereof.
+
+#### Digital
+
+- music recording files
+- album covers
+- associated album media
+- social media posts
+
+#### Physical
+
+- CD's
+- Vinyls
+- Posters
+
+#### Ephemeral
+
+- Performances
+
+### Rights
+
+Legal entitlements to money or control over objects.
+
+#### Contractual
+
+Rights not specified by regulators but instead by other entities which are not regulators.
+
+#### Monetary
+
+- royalties collections
+
+#### Executive
+
+- control of use
+- control of reproduction
+
+### Regulations
+
+Legal requirements which actors must follow - or face punishment.
+Legal requirements which objects must follow - or face being changed.
+
+#### Remunerative
+
+Regulations which define the flow of money in the system.
+
+#### Constrictive
+
+Regulations which define actions in the system which are not permited.
+
+### Standards
+
+Conventions which govern the use of objects or activity of entities.
+
+#### Metadata
+
+#### Informational
+
+Conventions which define how and what information is communicated
+
+### Numerical
+
+Numbers which make regulations or exchange of objects and money concrete
+
+#### Real
+
+Strictly speaking, numbers adjusted for inflation - but numbers adjusted based on some index or proportion
+
+#### Nominal
+
+Numbers not adjusted for index - literal dollars, quantities etc.
+
+#### Proportional
+
+Percentages or portions of a clearly defined whole.
+
+### Enforcement
+
+Types that outline how decisions are enforced on the system
+
+#### Negociated
+
+A decision enscribed in a legally binding document that is created by and enforced by a non-regulatory entity
+
+#### Required
+
+A decision enscribed in a regulation that is created by a regulatory entity
+
+#### Regular
+
+A decision enscribed by common industry or social practice
+
+---
+
+## Networks
+
+### Monetary Networks
+
+A network describing the associations between financially envolved entitites and objects, along with the restrictions placed upon their exchanges.
+
+### Regulatory Networks
+
+A network describing the hierarchy which structures regulatory organizations and regulations they over see, along with the entities and objects they impact.
+
+### Contractual Networks
+
+A network describing contractual obligations placed on entities because of regulations or contracts which are typically negociated between entities.
+
+### Interchange Networks
+
+A network describing the interchange of information between entities required for the operation of commerce

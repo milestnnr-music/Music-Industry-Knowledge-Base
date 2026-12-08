@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Run vault CLI without manually activating .venv
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
+if [[ -x .venv/bin/vault ]]; then
+  exec .venv/bin/vault "$@"
+fi
+if [[ -d .venv ]]; then
+  # shellcheck source=/dev/null
+  source .venv/bin/activate
+  exec vault "$@"
+fi
+export PYTHONPATH="${ROOT}/tools${PYTHONPATH:+:$PYTHONPATH}"
+exec python -m vault.cli "$@"

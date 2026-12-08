@@ -11,6 +11,32 @@ source .venv/bin/activate
 pip install -e .
 ```
 
+## Quick shell access (alias)
+
+Add to `~/.zshrc` (adjust the path if the folder moves):
+
+```bash
+export MUSIC_KB="/Users/milestanner/Desktop/Music Industry Knowledge Base"
+alias mkb='source "$MUSIC_KB/bin/enter"'
+```
+
+Then open a terminal, run **`mkb`** once: you land in the repo with the venv active. Use `vault`, `pytest`, etc.
+
+**Without activating the venv** (e.g. one-off from Obsidian Shell commands):
+
+```bash
+"$MUSIC_KB/bin/vault" validate
+```
+
+Or rely on the repo scripts directly:
+
+```bash
+source "/Users/milestanner/Desktop/Music Industry Knowledge Base/bin/enter"
+./bin/vault validate
+```
+
+`bin/enter` must be **sourced** (`source bin/enter`), not executed as `./bin/enter`.
+
 ## Run
 
 ```bash

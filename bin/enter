@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# Enter the vault: cd to repo root and activate .venv
+# Usage (from any shell):
+#   source "/path/to/Music Industry Knowledge Base/bin/enter"
+# Or add an alias — see docs/vault-cli.md
+
+_kb_sourced() {
+  if [[ -n "${BASH_VERSION:-}" ]]; then
+    [[ "${BASH_SOURCE[0]}" != "${0}" ]]
+    return
+  fi
+  if [[ -n "${ZSH_VERSION:-}" ]]; then
+    [[ "${ZSH_EVAL_CONTEXT:-}" == *:file:* ]]
+    return
+  fi
+  return 1
+}
+
+if ! _kb_sourced; then
+  echo "Source this file; do not execute it:" >&2
+  echo "  source \"$(cd "$(dirname "$0")" && pwd)/enter\"" >&2
+  exit 1
+fi
+
+if [[ -n "${ZSH_VERSION:-}" ]]; then
+  _KB_SCRIPT="${(%):-%x}"
+else
+  _KB_SCRIPT="${BASH_SOURCE[0]}"
+fi
+_KB_ROOT="$(cd "$(dirname "$_KB_SCRIPT")/.." && pwd)"
+
+_kb_enter() {
+  cd "$_KB_ROOT" || return 1
+
+  if [[ ! -d .venv ]]; then
+    echo "music-kb: no .venv yet — run: python3 -m venv .venv && pip install -e ." >&2
+    return 1
+  fi
+
+  # shellcheck source=/dev/null
+  source .venv/bin/activate
+  echo "music-kb: $(pwd) (venv active — vault, pytest, …)"
+}
+
+_kb_enter

@@ -1,7 +1,10 @@
 # Music Industry Knowledge Base
 
-A living 'Wiki' style knowledge base for the Music Industry.
+A living wiki-style knowledge base for the music industry: regulations, entities, money flows, and jargon in linked markdown for Obsidian.
 
-Attempting to make sense of the interconnected and often consfusing landscape of regulations, entities and more.
+## Start here
 
-Features to come.
+- [Note schema](schema/base-schema.md)
+- [Worked example chain](example_item.md) (mechanical royalty → U.S. rate → DSP/MLC edge)
+- [Templates](templates/) — `concept`, `example`, `edge`, `source`
+- [Specification](spec.md)

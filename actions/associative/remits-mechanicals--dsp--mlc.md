@@ -30,8 +30,6 @@ last-updated: 2026-12-07
 2. DSPs report usage and remit royalties (and related information) to the MLC.
 3. The MLC pools and distributes to publishers, administrators, and self-administered songwriters per its distribution policies and claimed works data.
 
-This edge is **coarse**: it is the money-and-data path for diagramming the U.S. streaming mechanical leg; each DSP still has separate sound-recording, publishing, and territory deals outside this note.
-
 ## Diagrams
 
 When `networks/monetary.md` exists, this edge should appear on the listener → DSP → MLC → songwriter subgraph.

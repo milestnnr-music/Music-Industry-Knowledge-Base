@@ -20,7 +20,7 @@ last-updated: 2026-12-07
 
 Platforms that deliver music to listeners on demand or by program (streaming services, download stores, etc.). In the U.S. mechanical example chain, DSPs participate in blanket licensing and remittance for many interactive streams.
 
-Often paid for via flat fee subscription model.
+Often paid for from listeners via flat fee subscription model.
 
 ## Changelog
 

@@ -18,7 +18,7 @@ last-updated: 2026-12-07
 
 # Equity holder
 
-An **actor type**: investors, funds, parent companies, and other parties that hold ownership stakes in music industry **organizations** (labels, publishers, DSPs, etc.) without necessarily operating day-to-day licensing or creative roles. Named **examples** in [equity-holders/](equity-holders/_index.md).
+Investors, funds, parent companies, and other parties that hold ownership stakes in music industry **organizations** (labels, publishers, DSPs, etc.) without necessarily operating day-to-day licensing or creative roles.
 
 ## Changelog
 

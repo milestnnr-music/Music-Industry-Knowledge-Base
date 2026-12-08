@@ -125,20 +125,15 @@ Individual things which exist in the world; and copies thereof.
 
 ### Rights
 
-Legal entitlements to money or control over objects.
-
-#### Contractual
-
-Rights not specified by regulators but instead by other entities which are not regulators.
+Legal entitlements to money or control over objects. (Deal terms between parties are modeled in the **contractual network** and `actions/`, not as a separate rights sub-type.)
 
 #### Monetary
 
-- royalties collections
+Entitlements to money
 
 #### Executive
 
-- control of use
-- control of reproduction
+Entitlements to controlling usage of music
 
 ### Regulations
 
@@ -335,5 +330,8 @@ And then entering in more specific types:
 /actions
     /associative
     /possesive
+/rights
+    /monetary
+    /executive
 
 etc.

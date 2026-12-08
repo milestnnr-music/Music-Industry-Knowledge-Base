@@ -18,7 +18,8 @@ last-updated: 2026-12-07
 
 # Distributor
 
-An **actor type**: organizations that deliver recordings and related metadata to retailers, DSPs, and other outlets—often for labels or self-released artists. Distinct from **DSPs** (which serve listeners) and **publishers** (which focus on compositions). Named **examples** in [distributors/](distributors/_index.md).
+Organizations that deliver recordings and related metadata to retailers, DSPs, and other outlets—often for labels or self-released artists. 
+Distinct from **DSPs** (which serve listeners) and **publishers** (which focus on compositions). 
 
 ## Changelog
 

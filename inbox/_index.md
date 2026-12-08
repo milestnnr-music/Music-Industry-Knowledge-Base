@@ -11,7 +11,6 @@ status: draft
 sources: []
 related:
   - moc/sources
-  - changelog/CHANGELOG
 last-updated: 2026-12-07
 ---
 

@@ -11,7 +11,6 @@ status: draft
 sources: []
 related:
   - moc/inbox
-  - example_item
 last-updated: 2026-12-07
 ---
 

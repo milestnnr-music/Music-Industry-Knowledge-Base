@@ -1,1 +1,6 @@
 /.obsidian
+.venv/
+*.egg-info/
+.vault/
+__pycache__/
+.pytest_cache/

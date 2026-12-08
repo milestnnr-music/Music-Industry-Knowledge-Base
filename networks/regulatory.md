@@ -11,7 +11,7 @@ status: draft
 sources: []
 related:
   - moc/monetary-network
-  - entities/organizations/regulators/_index
+  - moc/org-type-regulator
 last-updated: 2026-12-07
 ---
 
@@ -30,7 +30,7 @@ flowchart TB
 
 ## Organization types
 
-- [[entities/organizations/regulators/_index|Regulators]] (examples by territory)
+- [[moc/org-type-regulator|Regulators]] (examples by territory)
 
 ## Open questions
 

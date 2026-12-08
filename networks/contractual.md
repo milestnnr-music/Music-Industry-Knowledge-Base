@@ -11,8 +11,8 @@ status: draft
 sources: []
 related:
   - moc/monetary-network
-  - entities/organizations/labels/_index
-  - entities/organizations/publishers/_index
+  - moc/org-type-label
+  - moc/org-type-publisher
 last-updated: 2026-12-07
 ---
 
@@ -31,7 +31,7 @@ flowchart LR
 
 ## Actor types (spine)
 
-- [[entities/organizations/labels/_index|Labels]], [[entities/organizations/publishers/_index|Publishers]]
+- [[moc/org-type-label|Labels]], [[moc/org-type-publisher|Publishers]]
 - Individuals (songwriter, artist) under `entities/individuals/` when added
 
 ## Edge notes

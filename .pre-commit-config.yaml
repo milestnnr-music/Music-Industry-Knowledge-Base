@@ -1,0 +1,14 @@
+repos:
+  - repo: local
+    hooks:
+      - id: vault-validate
+        name: vault validate
+        entry: bash -c 'PYTHONPATH=tools python -m vault.cli validate'
+        language: python
+        pass_filenames: false
+        always_run: true
+        additional_dependencies:
+          - click>=8.1
+          - pydantic>=2.5
+          - PyYAML>=6.0
+          - python-frontmatter>=1.1

@@ -10,7 +10,7 @@ Every vault note uses YAML frontmatter. Stable **`id`** values are path-like ide
 | `title` | string | Human-readable title |
 | `kind` | enum | `concept` \| `example` \| `edge` \| `moc` \| `source` |
 | `first-order` | string | Top-level type folder (e.g. `rights`, `entities`, `actions`) |
-| `second-order` | string | Sub-type (e.g. `monetary`, `associative`) |
+| `second-order` | string | Sub-type (e.g. `monetary`, `executive` under `rights/`, or `associative` under `actions/`) |
 | `aliases` | list | Alternate link targets and search terms |
 | `territory` | string | `global` for concepts; ISO-style region for examples (`US`, `UK`, `EU`) |
 | `status` | enum | `draft` \| `reviewed` \| `authoritative` |
@@ -86,3 +86,14 @@ Optional on those notes:
 Copy from [`../templates/`](../templates/): `concept.md`, `example.md`, `edge.md`, `source.md`.
 
 Worked chain demonstrating all four kinds: see [`../example_item.md`](../example_item.md).
+
+## Validation
+
+Path placement rules live in [`rules.yaml`](rules.yaml). From the repo root (after `pip install -e .`):
+
+```bash
+vault validate
+vault new my-slug -f rights/monetary --kind concept
+```
+
+See [`../docs/vault-cli.md`](../docs/vault-cli.md).

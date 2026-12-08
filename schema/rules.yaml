@@ -1,0 +1,110 @@
+# Path placement rules for vault notes. First matching rule wins (list most specific first).
+# See tools/vault/README.md and docs/vault-cli.md.
+
+exclude:
+  paths:
+    - README.md
+    - spec.md
+    - example_item.md
+    - Untitled.md
+  globs:
+    - "**/Untitled.md"
+    - ".pytest_cache/**"
+  prefixes:
+    - templates/
+    - changelog/
+    - schema/
+    - docs/
+    - tools/
+    - .obsidian/
+    - graph/
+    - suggestions/
+    - .vault/
+    - .venv/
+
+rules:
+  - match: "actions/associative/*.md"
+    first-order: actions
+    second-order: associative
+    kinds: [edge]
+
+  - match: "actions/possesive/*.md"
+    first-order: actions
+    second-order: possesive
+    kinds: [edge]
+
+  - match: "objects/*/*.md"
+    first-order: objects
+    second-order_from_segment: 2
+    kinds: [concept, example]
+
+  - match: "numbers/*/*.md"
+    first-order: numbers
+    second-order_from_segment: 2
+    kinds: [example]
+
+  - match: "regulations/*/*.md"
+    first-order: regulations
+    second-order_from_segment: 2
+    kinds: [concept, example]
+
+  - match: "rights/monetary/*.md"
+    first-order: rights
+    second-order: monetary
+    kinds: [concept, example]
+
+  - match: "rights/executive/*.md"
+    first-order: rights
+    second-order: executive
+    kinds: [concept, example]
+
+  - match: "entities/organizations/*/_index.md"
+    first-order: entities
+    second-order: organizations
+    kinds: [moc]
+
+  - match: "entities/organizations/*/*.md"
+    first-order: entities
+    second-order: organizations
+    kinds: [example]
+
+  - match: "entities/organizations/*.md"
+    first-order: entities
+    second-order: organizations
+    kinds: [concept, example, moc]
+
+  - match: "entities/*/*.md"
+    first-order: entities
+    second-order_from_segment: 2
+    kinds: [concept, example, moc]
+
+  - match: "standards/*/*.md"
+    first-order: standards
+    second-order_from_segment: 2
+    kinds: [concept, example]
+
+  - match: "jargon/*/*.md"
+    first-order: jargon
+    second-order_from_segment: 2
+    kinds: [concept]
+
+  - match: "enforcements/*/*.md"
+    first-order: enforcements
+    second-order_from_segment: 2
+    kinds: [concept, example]
+
+  - match: "networks/*.md"
+    first-order: networks
+    second-order_from_segment: 2
+    kinds: [moc]
+
+  - match: "sources/*.md"
+    first-order: sources
+    kinds: [source, moc]
+
+  - match: "inbox/*.md"
+    first-order: inbox
+    kinds: [moc, example]
+
+  - match: "**/_index.md"
+    kinds: [moc]

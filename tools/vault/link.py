@@ -1,0 +1,447 @@
+"""Turn plaintext titles, aliases, and ids into Obsidian wikilinks."""
+
+from __future__ import annotations
+
+import difflib
+import re
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from vault.discover import iter_note_paths, load_rules
+from vault.models import validate_frontmatter
+from vault.parse import parse_note
+from vault.validate import validate_vault
+
+_FRONTMATTER = re.compile(r"\A---\r?\n.*?\r?\n---\r?\n", re.S)
+_FENCE = re.compile(r"(?ms)^[ \t]*(```|~~~).*?^[ \t]*\1[ \t]*$")
+_INLINE_CODE = re.compile(r"`[^`\n]*`")
+_WIKILINK = re.compile(r"!?\[\[.*?\]\]", re.S)
+_MARKDOWN_LINK = re.compile(r"!?\[[^\]\n]+\]\([^)\s]+\)")
+_URL = re.compile(r"https?://[^\s<>)\]]+")
+_RELATED_LINE = re.compile(r"^related:[ \t]*(.*)$")
+_LIST_ITEM = re.compile(r"^[ \t]+-[ \t]+\S")
+
+
+class LinkError(Exception):
+    """The file cannot be linked."""
+
+    def __init__(self, message: str, details: list[str] | None = None) -> None:
+        super().__init__(message)
+        self.details = details or []
+
+
+@dataclass(frozen=True)
+class Target:
+    id: str
+    kind: str
+
+
+@dataclass
+class Phrase:
+    text: str
+    fold: str
+    id_style: bool
+    targets: list[Target] = field(default_factory=list)
+
+
+@dataclass(frozen=True)
+class Ambiguity:
+    line: int
+    text: str
+    ids: list[str]
+
+
+@dataclass
+class TargetNote:
+    relative: str
+    path: Path
+    id: str
+    kind: str
+    title: str
+    aliases: list[str]
+    related: list[str]
+
+
+@dataclass
+class LinkOutcome:
+    relative: str
+    path: Path
+    original: str
+    updated: str
+    links_added: int
+    appended_ids: list[str]
+    self_skips: int
+    ambiguities: list[Ambiguity]
+
+    @property
+    def changed(self) -> bool:
+        return self.original != self.updated
+
+
+def link_note(
+    vault_root: Path,
+    path: str,
+    *,
+    rules_path: Path | None = None,
+) -> LinkOutcome:
+    """Preview wikilink rewrites for one note that passes ``vault validate``."""
+    root = vault_root.resolve()
+    relative, full = normalize_note_path(root, path)
+    targets, errors = passing_notes(root, rules_path)
+    rules = load_rules(rules_path)
+    walked = {
+        note_path.relative_to(root).as_posix()
+        for note_path in iter_note_paths(root, rules)
+    }
+    if relative not in walked:
+        raise LinkError(f"{relative} is not checked by vault validate")
+    if relative in errors:
+        raise LinkError(f"{relative} has validation errors", errors[relative])
+    matched = [item for item in targets if item.relative == relative]
+    if not matched:
+        raise LinkError(f"{relative} does not pass vault validate")
+    note = matched[0]
+    original = full.read_text(encoding="utf-8")
+    frontmatter, body, body_start = split_frontmatter(original)
+    phrases = build_phrases(targets)
+    spans = find_spans(body, phrases, protected_ranges(body))
+
+    replacements: list[tuple[int, int, str]] = []
+    ambiguities: list[Ambiguity] = []
+    self_skips = 0
+    appended: list[str] = []
+    already = set(note.related)
+
+    for start, end, chunk, phrase in spans:
+        winner, ambiguous_ids, is_self = resolve_targets(phrase.targets, note.id)
+        if is_self:
+            self_skips += 1
+            continue
+        if ambiguous_ids:
+            line = original.count("\n", 0, body_start + start) + 1
+            ambiguities.append(Ambiguity(line, chunk, ambiguous_ids))
+            continue
+        if winner is None:
+            continue
+        replacements.append((start, end, f"[[{winner}|{chunk}]]"))
+        if winner not in already:
+            already.add(winner)
+            appended.append(winner)
+
+    updated_body = apply_replacements(body, replacements)
+    updated_frontmatter = (
+        append_related(frontmatter, appended) if appended else frontmatter
+    )
+    return LinkOutcome(
+        relative=relative,
+        path=full,
+        original=original,
+        updated=updated_frontmatter + updated_body,
+        links_added=len(replacements),
+        appended_ids=appended,
+        self_skips=self_skips,
+        ambiguities=ambiguities,
+    )
+
+
+def render_diff(outcome: LinkOutcome) -> str:
+    """Unified diff whose lines stay separated even when the file has no trailing newline."""
+    rendered: list[str] = []
+    for line in difflib.unified_diff(
+        outcome.original.splitlines(keepends=True),
+        outcome.updated.splitlines(keepends=True),
+        fromfile=f"a/{outcome.relative}",
+        tofile=f"b/{outcome.relative}",
+    ):
+        if not line.endswith("\n"):
+            line += "\n"
+        rendered.append(line)
+    return "".join(rendered)
+
+
+def format_summary(outcome: LinkOutcome) -> str:
+    """Human-readable counts for a link pass."""
+    appended = ", ".join(outcome.appended_ids) if outcome.appended_ids else "(none)"
+    lines = [
+        f"links added: {outcome.links_added}",
+        f"related appended: {appended}",
+        f"self-mentions skipped: {outcome.self_skips}",
+    ]
+    if outcome.ambiguities:
+        lines.append("ambiguous:")
+        for item in outcome.ambiguities:
+            ids = ", ".join(item.ids)
+            lines.append(f"  L{item.line}: {item.text!r} -> {ids}")
+    else:
+        lines.append("ambiguous: 0")
+    return "\n".join(lines)
+
+
+def normalize_note_path(root: Path, path: str) -> tuple[str, Path]:
+    raw = Path(path)
+    full = raw.resolve() if raw.is_absolute() else (root / raw).resolve()
+    try:
+        relative = full.relative_to(root)
+    except ValueError as exc:
+        raise LinkError(f"{path} is outside the vault") from exc
+    if not full.exists():
+        raise LinkError(f"{relative.as_posix()} does not exist")
+    if not full.is_file():
+        raise LinkError(f"{relative.as_posix()} is not a file")
+    return relative.as_posix(), full
+
+
+def passing_notes(
+    root: Path,
+    rules_path: Path | None = None,
+) -> tuple[list[TargetNote], dict[str, list[str]]]:
+    """Notes with no validation errors, plus error messages keyed by path."""
+    root = root.resolve()
+    rules = load_rules(rules_path)
+    result = validate_vault(root, rules_path=rules_path)
+    errors: dict[str, list[str]] = {}
+    for issue in result.errors:
+        errors.setdefault(issue.relative, []).append(issue.message)
+
+    notes: list[TargetNote] = []
+    for path in iter_note_paths(root, rules):
+        relative = path.relative_to(root).as_posix()
+        if relative in errors:
+            continue
+        parsed = parse_note(path, root)
+        if parsed is None:
+            continue
+        note, err = validate_frontmatter(parsed.metadata)
+        if err or note is None:
+            continue
+        notes.append(
+            TargetNote(
+                relative=relative,
+                path=path,
+                id=note.id,
+                kind=note.kind.value,
+                title=note.title,
+                aliases=list(note.aliases),
+                related=list(note.related),
+            )
+        )
+    return notes, errors
+
+
+def build_phrases(notes: list[TargetNote]) -> list[Phrase]:
+    by_fold: dict[str, Phrase] = {}
+    for note in notes:
+        keys: list[str] = []
+        if note.title.strip():
+            keys.append(note.title.strip())
+        keys.extend(alias.strip() for alias in note.aliases if alias.strip())
+        if note.id.strip():
+            keys.append(note.id.strip())
+        target = Target(note.id, note.kind)
+        for key in keys:
+            fold = key.casefold()
+            phrase = by_fold.get(fold)
+            if phrase is None:
+                phrase = Phrase(
+                    text=key,
+                    fold=fold,
+                    id_style="/" in key,
+                    targets=[target],
+                )
+                by_fold[fold] = phrase
+                continue
+            if target not in phrase.targets:
+                phrase.targets.append(target)
+            if "/" in key:
+                phrase.id_style = True
+    return list(by_fold.values())
+
+
+def split_frontmatter(text: str) -> tuple[str, str, int]:
+    match = _FRONTMATTER.match(text)
+    if match is None:
+        raise LinkError("missing YAML frontmatter")
+    end = match.end()
+    return text[:end], text[end:], end
+
+
+def protected_ranges(body: str) -> list[tuple[int, int]]:
+    """Spans whose text must not become a new wikilink."""
+    ranges: list[tuple[int, int]] = []
+
+    def add(found: list[re.Match[str]]) -> None:
+        for match in found:
+            span = (match.start(), match.end())
+            if any(span[0] >= start and span[1] <= end for start, end in ranges):
+                continue
+            ranges.append(span)
+
+    add(list(_FENCE.finditer(body)))
+    add(list(_INLINE_CODE.finditer(body)))
+    add(list(_WIKILINK.finditer(body)))
+    add(list(_MARKDOWN_LINK.finditer(body)))
+    add(list(_URL.finditer(body)))
+    ranges.sort()
+    return _merge_ranges(ranges)
+
+
+def find_spans(
+    body: str,
+    phrases: list[Phrase],
+    blocked: list[tuple[int, int]],
+) -> list[tuple[int, int, str, Phrase]]:
+    """Longest non-overlapping matches, left to right."""
+    ordered = sorted(phrases, key=lambda phrase: len(phrase.text), reverse=True)
+    blocked = _merge_ranges(blocked)
+    spans: list[tuple[int, int, str, Phrase]] = []
+    index = 0
+    block_index = 0
+    length = len(body)
+    while index < length:
+        while block_index < len(blocked) and blocked[block_index][1] <= index:
+            block_index += 1
+        if block_index < len(blocked) and blocked[block_index][0] <= index:
+            index = blocked[block_index][1]
+            continue
+        hit: tuple[int, int, str, Phrase] | None = None
+        for phrase in ordered:
+            size = len(phrase.text)
+            end = index + size
+            if end > length:
+                continue
+            chunk = body[index:end]
+            if chunk.casefold() != phrase.fold:
+                continue
+            if not _boundary_ok(body, index, end, phrase.id_style):
+                continue
+            if _overlaps(index, end, blocked):
+                continue
+            if _unsafe_label(chunk):
+                continue
+            hit = (index, end, chunk, phrase)
+            break
+        if hit is None:
+            index += 1
+            continue
+        spans.append(hit)
+        index = hit[1]
+    return spans
+
+
+def resolve_targets(
+    targets: list[Target],
+    self_id: str,
+) -> tuple[str | None, list[str], bool]:
+    """Pick one note, or the ids still tied after moc notes lose to content."""
+    unique: list[Target] = []
+    seen: set[str] = set()
+    for target in targets:
+        if target.id in seen:
+            continue
+        seen.add(target.id)
+        unique.append(target)
+    content = [target for target in unique if target.kind != "moc"]
+    mocs = [target for target in unique if target.kind == "moc"]
+    if len(content) == 1:
+        winner = content[0]
+    elif len(content) > 1:
+        return None, sorted(target.id for target in content), False
+    elif len(mocs) == 1:
+        winner = mocs[0]
+    elif len(mocs) > 1:
+        return None, sorted(target.id for target in mocs), False
+    else:
+        return None, [], False
+    if winner.id == self_id:
+        return None, [], True
+    return winner.id, [], False
+
+
+def apply_replacements(body: str, replacements: list[tuple[int, int, str]]) -> str:
+    updated = body
+    for start, end, text in reversed(replacements):
+        updated = updated[:start] + text + updated[end:]
+    return updated
+
+
+def append_related(frontmatter: str, ids: list[str]) -> str:
+    """Insert ids into the related list without rewriting other frontmatter lines."""
+    if not ids:
+        return frontmatter
+    newline = "\r\n" if "\r\n" in frontmatter else "\n"
+    lines = frontmatter.splitlines(keepends=True)
+    for index, line in enumerate(lines):
+        raw = line.rstrip("\r\n")
+        match = _RELATED_LINE.match(raw)
+        if match is None:
+            continue
+        value = match.group(1).strip()
+        if value == "[]":
+            block = [f"related:{newline}"]
+            block.extend(f"  - {note_id}{newline}" for note_id in ids)
+            lines[index : index + 1] = block
+            return "".join(lines)
+        if value.startswith("[") and value.endswith("]"):
+            inner = value[1:-1].strip()
+            existing = [
+                part.strip().strip("'\"")
+                for part in inner.split(",")
+                if part.strip()
+            ]
+            added = [note_id for note_id in ids if note_id not in existing]
+            rendered = ", ".join([*existing, *added])
+            lines[index] = f"related: [{rendered}]{newline}"
+            return "".join(lines)
+        cursor = index + 1
+        indent = "  "
+        while cursor < len(lines) and _LIST_ITEM.match(lines[cursor].rstrip("\r\n")):
+            indent_match = re.match(r"^([ \t]+)-", lines[cursor])
+            if indent_match:
+                indent = indent_match.group(1)
+            cursor += 1
+        addition = [f"{indent}- {note_id}{newline}" for note_id in ids]
+        lines[cursor:cursor] = addition
+        return "".join(lines)
+    raise LinkError("related key missing from frontmatter")
+
+
+def _boundary_ok(text: str, start: int, end: int, id_style: bool) -> bool:
+    if start > 0 and _token_char(text[start - 1], id_style):
+        return False
+    if end < len(text) and _token_char(text[end], id_style):
+        return False
+    if text[end : end + 2].casefold() in ("'s", "’s"):
+        return False
+    return True
+
+
+def _token_char(char: str, id_style: bool) -> bool:
+    if char.isalnum() or char == "_":
+        return True
+    return id_style and char in "-/"
+
+
+def _unsafe_label(chunk: str) -> bool:
+    return any(char in chunk for char in "|\n\r[]")
+
+
+def _overlaps(start: int, end: int, ranges: list[tuple[int, int]]) -> bool:
+    for left, right in ranges:
+        if start < right and end > left:
+            return True
+        if left >= end:
+            return False
+    return False
+
+
+def _merge_ranges(ranges: list[tuple[int, int]]) -> list[tuple[int, int]]:
+    if not ranges:
+        return []
+    ordered = sorted(ranges)
+    merged: list[list[int]] = [[ordered[0][0], ordered[0][1]]]
+    for start, end in ordered[1:]:
+        if start <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], end)
+        else:
+            merged.append([start, end])
+    return [(start, end) for start, end in merged]

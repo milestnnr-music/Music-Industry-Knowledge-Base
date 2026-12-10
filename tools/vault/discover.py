@@ -9,12 +9,14 @@ _DEFAULT_RULES = Path(__file__).resolve().parents[2] / "schema" / "rules.yaml"
 
 
 def load_rules(rules_path: Path | None = None) -> dict:
+    '''Loads the rules YAML file.'''
     path = rules_path or _DEFAULT_RULES
     with path.open(encoding="utf-8") as f:
         return yaml.safe_load(f)
 
 
 def is_excluded(relative: str, rules: dict) -> bool:
+    '''Checks if a file path is 'excluded' from any searches/validations.'''
     relative = relative.replace("\\", "/")
     exclude = rules.get("exclude") or {}
     for p in exclude.get("paths") or []:
@@ -31,6 +33,10 @@ def is_excluded(relative: str, rules: dict) -> bool:
 
 
 def iter_note_paths(vault_root: Path, rules: dict | None = None) -> list[Path]:
+    '''
+    Returns all of the .md files by recursively searching the vault root folder.
+    Omits any files excluded in the rules.
+    '''
     rules = rules or load_rules()
     paths: list[Path] = []
     for path in sorted(vault_root.rglob("*.md")):

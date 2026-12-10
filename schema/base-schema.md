@@ -94,6 +94,7 @@ Path placement rules live in [`rules.yaml`](rules.yaml). From the repo root (aft
 ```bash
 vault validate
 vault new my-slug -f rights/monetary --kind concept
+vault link rights/monetary/my-slug.md
 ```
 
 See [`../docs/vault-cli.md`](../docs/vault-cli.md).

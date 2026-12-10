@@ -5,6 +5,7 @@ from pathlib import Path
 
 import click
 
+from vault.link import LinkError, format_summary, link_note, render_diff
 from vault.scaffold import get_placement, plan_new_note, probe_relative, write_new_note
 from vault.validate import validate_vault
 
@@ -202,6 +203,46 @@ def new_cmd(
         sys.exit(1)
 
     click.echo(f"created {plan.relative} ({plan.meta['id']})")
+
+
+@main.command("link")
+@click.argument("path")
+@click.option(
+    "--write",
+    "do_write",
+    is_flag=True,
+    help="Apply body and related edits in place",
+)
+@click.option(
+    "--root",
+    type=click.Path(exists=True, file_okay=False, path_type=Path),
+    default=_DEFAULT_ROOT,
+    help="Vault root directory",
+)
+def link_cmd(path: str, do_write: bool, root: Path) -> None:
+    """Turn plaintext titles, aliases, and ids into Obsidian wikilinks.
+
+    Preview is the default. PATH is a note that vault validate already checks
+    and that currently has no errors.
+    """
+    try:
+        outcome = link_note(root, path)
+    except LinkError as exc:
+        click.echo(f"error: {exc}", err=True)
+        for detail in exc.details:
+            click.echo(f"  {detail}", err=True)
+        sys.exit(1)
+
+    if outcome.changed:
+        click.echo(render_diff(outcome), nl=False)
+        click.echo()
+    else:
+        click.echo("no changes")
+    click.echo(format_summary(outcome))
+
+    if do_write and outcome.changed:
+        outcome.path.write_text(outcome.updated, encoding="utf-8")
+        click.echo(f"updated {outcome.relative}")
 
 
 if __name__ == "__main__":

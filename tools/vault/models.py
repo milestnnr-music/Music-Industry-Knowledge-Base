@@ -18,6 +18,7 @@ ID_PREFIX_BY_KIND = {
 
 
 class Kind(str, Enum):
+    '''The types of possible notes'''
     concept = "concept"
     example = "example"
     edge = "edge"
@@ -26,6 +27,7 @@ class Kind(str, Enum):
 
 
 class Status(str, Enum):
+    '''The types of possible note statuses'''
     draft = "draft"
     reviewed = "reviewed"
     authoritative = "authoritative"
@@ -33,6 +35,7 @@ class Status(str, Enum):
 
 
 class Authority(str, Enum):
+    '''The types of note authority.'''
     historical = "historical"
     definitional = "definitional"
     speculative = "speculative"
@@ -40,6 +43,7 @@ class Authority(str, Enum):
 
 
 class ChangeState(str, Enum):
+    '''The types of changes being made on the database'''
     active = "active"
     proposed = "proposed"
     scheduled = "scheduled"
@@ -68,7 +72,8 @@ class NoteFrontmatter(BaseModel):
     status: Status
     sources: list[str]
     related: list[str]
-    last_updated: str = Field(alias="last-updated")  # required; coerced from YAML date
+    # required; coerced from YAML date
+    last_updated: str = Field(alias="last-updated")
 
     edge_type: str | None = Field(default=None, alias="edge-type")
     from_id: str | None = Field(default=None, alias="from")
@@ -81,7 +86,8 @@ class NoteFrontmatter(BaseModel):
     implements: str | None = None
     effective: str | None = None
     ceases: str | None | Literal["null"] = None
-    change_state: ChangeState | None = Field(default=None, alias="change-state")
+    change_state: ChangeState | None = Field(
+        default=None, alias="change-state")
 
     @field_validator("aliases", "sources", "related", mode="before")
     @classmethod
@@ -129,7 +135,8 @@ class NoteFrontmatter(BaseModel):
 
         if self.id.startswith("entity/"):
             if self.kind not in (Kind.concept, Kind.example):
-                raise ValueError("entity/* ids must be kind concept or example")
+                raise ValueError(
+                    "entity/* ids must be kind concept or example")
         else:
             expected_prefix = ID_PREFIX_BY_KIND.get(self.kind.value)
             if expected_prefix and not self.id.startswith(expected_prefix):

@@ -192,7 +192,8 @@ def build_frontmatter(
 
     so = expected_second_order(rule, relative)
     if relative.endswith("_index.md"):
-        so = so if so and so != "_index" else _default_index_second_order(relative)
+        so = so if so and so != "_index" else _default_index_second_order(
+            relative)
     if not so:
         so = _fallback_second_order(relative, fo)
     if not so:
@@ -200,11 +201,13 @@ def build_frontmatter(
 
     kinds = rule.get("kinds") or []
     if kind not in kinds:
-        raise ValueError(f"kind {kind!r} not allowed at {relative}; use one of {kinds}")
+        raise ValueError(
+            f"kind {kind!r} not allowed at {relative}; use one of {kinds}")
 
     resolved_id = note_id or default_id(kind, slug, relative)
     inbox_raw = inbox_capture or (
-        fo == "inbox" and kind == Kind.example.value and not relative.endswith("_index.md")
+        fo == "inbox" and kind == Kind.example.value and not relative.endswith(
+            "_index.md")
     )
 
     meta: dict = {
@@ -223,7 +226,8 @@ def build_frontmatter(
 
     if kind == Kind.edge.value:
         if not edge_type or not from_id or not to_id:
-            raise ValueError("edge notes require --edge-type, --from, and --to")
+            raise ValueError(
+                "edge notes require --edge-type, --from, and --to")
         meta["edge-type"] = edge_type
         meta["from"] = from_id
         meta["to"] = to_id
@@ -279,7 +283,8 @@ def plan_new_note(
 ) -> NewNotePlan:
     slug = slugify(slug)
     if not SLUG_RE.match(slug) and not index:
-        raise ValueError(f"invalid slug {slug!r}; use lowercase letters, numbers, and hyphens")
+        raise ValueError(
+            f"invalid slug {slug!r}; use lowercase letters, numbers, and hyphens")
 
     if relative_path:
         rel = relative_path.replace("\\", "/").lstrip("/")
@@ -293,6 +298,7 @@ def plan_new_note(
         raise ValueError("provide --folder or --path")
 
     if index and relative_path is None:
+        assert folder is not None
         slug_for_meta = slugify(folder.split("/")[-1] or "index")
     else:
         slug_for_meta = slug
@@ -301,7 +307,8 @@ def plan_new_note(
         str(PurePosixPath(rel).parent.as_posix()),
         index=index or rel.endswith("_index.md"),
     )
-    resolved_kind = kind or (placement.default_kind() if placement else Kind.concept.value)
+    resolved_kind = kind or (placement.default_kind()
+                             if placement else Kind.concept.value)
 
     if resolved_kind == Kind.edge.value and edge_type and from_id and to_id:
         from_slug = from_id.split("/")[-1]

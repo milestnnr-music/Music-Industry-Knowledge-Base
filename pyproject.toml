@@ -1,7 +1,7 @@
 [project]
 name = "music-kb-vault"
 version = "0.1.0"
-description = "Lint and validate Music Industry Knowledge Base notes"
+description = "Lint, link, and scaffold Music Industry Knowledge Base notes"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

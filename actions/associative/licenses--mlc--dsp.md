@@ -1,6 +1,6 @@
 ---
 id: edge/issue-blanket-mlc-dsp
-title: ''
+title: The MLC issues blanket licenses to DSPs
 kind: edge
 first-order: actions
 second-order: associative
@@ -9,15 +9,16 @@ aliases:
 territory: US
 status: draft
 sources: []
-related: []
+related:
+  - entity/mechanical-licensing-collective
 last-updated: '2026-12-09'
 edge-type: licenses
-from: mlc
-to: dsp
+from: entity/mechanical-licensing-collective
+to: entity/digital-service-provider
 ---
-# The MLC issues blanket licences to Digital Service Providers
+# The MLC issues blanket licenses to Digital Service Providers
 
-**[[entity/digital-service-providers|Digial Service Providers]]** are allowed to reproduce and serve music to the public because of agencies like the **[[entity/mechanical-licensing-collective|MLC]]**, which makes the provider pay by *issuing* a **[[rights/monetary/blanket-licence|blanket license]]** to use catalogs of music and redirects the collected money to songwriters who have signed up with the MLC.
+**[[entity/digital-service-providers|Digital Service Providers]]** are allowed to reproduce and serve music to the public because of agencies like the **[[entity/mechanical-licensing-collective|MLC]]**, which makes the provider pay by *issuing* a **[[rights/monetary/blanket-licence|blanket license]]** to use catalogs of music and redirects the collected money to songwriters who have signed up with the [[entity/mechanical-licensing-collective|MLC]].
 
 ## Changelog
 

@@ -16,18 +16,23 @@ related:
   - concept/sound-recording
   - example/us-statutory-mechanical-rate
   - edge/dsp-remits-mechanicals-mlc
+  - moc/org-type-label
+  - moc/org-type-distributor
+  - moc/org-type-publisher
+  - entity/digital-service-provider
+  - entity/mechanical-licensing-collective
 last-updated: 2026-12-07
 ---
 
 # Mechanical royalty
 
-A **mechanical royalty** is money owed for permission to reproduce and distribute a **musical work** (the underlying song: melody and lyrics) on a carrier or via certain digital delivery models. It is distinct from royalties tied to the **sound recording** (the master), which usually flow to performers, labels, or distributors depending on the deal and territory.
+A **mechanical royalty** is money owed for permission to reproduce and distribute a **[[concept/composition|musical work]]** (the underlying song: melody and lyrics) on a carrier or via certain digital delivery models. It is distinct from royalties tied to the **[[concept/sound-recording|sound recording]]** (the master), which usually flow to performers, [[moc/org-type-label|labels]], or [[moc/org-type-distributor|distributors]] depending on the deal and territory.
 
 Lay summary: when a copy of a song is made and distributed—vinyl, download, or many on-demand streams—the writer side often earns a mechanical royalty for use of the composition.
 
 ## Scope
 
-- **Includes:** Reproduction/distribution of the composition; statutory or negotiated mechanical rates; collection via publishers, administrators, or collective licensors (territory-specific).
+- **Includes:** Reproduction/distribution of the composition; statutory or negotiated mechanical rates; collection via [[moc/org-type-publisher|publishers]], administrators, or collective licensors (territory-specific).
 - **Excludes:** Master-use fees for the recording itself; public performance royalties to PROs for broadcasts (separate right in many territories); sync fees for film/TV/advertising (negotiated).
 
 ## Related rights and objects
@@ -46,4 +51,4 @@ Lay summary: when a copy of a song is made and distributed—vinyl, download, or
 
 ## Changelog
 
-- 2026-12-07 — Initial concept note; linked U.S. example, source, and DSP→MLC edge stub.
+- 2026-12-07 — Initial concept note; linked U.S. example, source, and [[entity/digital-service-provider|DSP]]→[[entity/mechanical-licensing-collective|MLC]] edge stub.

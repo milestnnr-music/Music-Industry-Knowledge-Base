@@ -5,6 +5,7 @@ exclude:
   paths:
     - README.md
     - spec.md
+    - TODO.md
     - example_item.md
     - Untitled.md
   globs:

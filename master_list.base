@@ -1,0 +1,20 @@
+views:
+  - type: table
+    name: View
+    filters:
+      and:
+        - file.ext == "md"
+        - or:
+            - file.inFolder("actions")
+            - file.inFolder("entities")
+            - file.inFolder("jargon")
+            - file.inFolder("networks")
+            - file.inFolder("numbers")
+            - file.inFolder("objects")
+            - file.inFolder("regulations")
+            - file.inFolder("rights")
+            - file.inFolder("standards")
+        - file.name != "_index"
+    order:
+      - file.name
+      - related

@@ -100,7 +100,7 @@ Creates a markdown file with **valid frontmatter** for the target folder (`title
 
 Reads one note and turns plaintext titles, aliases, and ids of other notes into Obsidian links of the form `[[id|original prose]]`. The note must be one that `vault validate` checks, and it must currently have no errors. Targets are that same set of passing notes.
 
-Matching is case-insensitive and exact: whole words and whole phrases, with no plural or possessive variants. The longest match wins. A content note wins over a `moc` that shares the same text. If two content notes still match, that span stays plain text and the summary lists the ids. Mentions of the file itself are left alone. Existing wikilinks, embeds, markdown links, inline code, fenced code, and `http(s)` URLs are left alone.
+Matching is case-insensitive and exact: whole words and whole phrases, with no plural or possessive variants. The longest match wins. A content note wins over a `moc` that shares the same text. If two content notes still match, that span stays plain text and the summary lists the ids. The main title, any line that starts with a single `#`, is left alone. Mentions of the file itself are left alone. Existing wikilinks, embeds, markdown links, inline code, fenced code, and `http(s)` URLs are left alone.
 
 The default is a preview (unified diff and a summary). `--write` updates the body and appends newly linked ids to `related`, in order of first appearance. Other frontmatter lines, including `last-updated`, stay as they are. Running the command again changes nothing.
 

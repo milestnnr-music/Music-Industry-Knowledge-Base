@@ -234,7 +234,7 @@ def link_cmd(path: str, do_write: bool, root: Path) -> None:
         sys.exit(1)
 
     if outcome.changed:
-        click.echo(render_diff(outcome), nl=False)
+        echo_diff(render_diff(outcome))
         click.echo()
     else:
         click.echo("no changes")
@@ -243,6 +243,19 @@ def link_cmd(path: str, do_write: bool, root: Path) -> None:
     if do_write and outcome.changed:
         outcome.path.write_text(outcome.updated, encoding="utf-8")
         click.echo(f"updated {outcome.relative}")
+
+
+def echo_diff(diff: str) -> None:
+    """Print a unified diff, coloring removals red and additions green on a terminal."""
+    for line in diff.splitlines():
+        if line.startswith(("---", "+++", "@@")):
+            click.secho(line, fg="cyan")
+        elif line.startswith("-"):
+            click.secho(line, fg="red")
+        elif line.startswith("+"):
+            click.secho(line, fg="green")
+        else:
+            click.echo(line)
 
 
 if __name__ == "__main__":

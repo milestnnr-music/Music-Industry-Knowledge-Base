@@ -262,7 +262,7 @@ def test_link_story_rewrites_mentions_and_related(tmp_path: Path) -> None:
     outcome = link_note(tmp_path, "rights/monetary/story.md")
     assert outcome.updated == EXPECTED_STORY
     assert outcome.links_added == 8
-    assert outcome.self_skips == 1
+    assert outcome.self_skips == 0
     assert outcome.ambiguities == []
     assert "last-updated: 2026-12-07" in outcome.updated
 
@@ -286,7 +286,7 @@ def test_second_pass_changes_nothing(tmp_path: Path) -> None:
     assert second.updated == first.updated
     assert second.links_added == 0
     assert second.appended_ids == []
-    assert second.self_skips == 1
+    assert second.self_skips == 0
 
 
 def test_ambiguous_span_does_not_block_other_links(tmp_path: Path) -> None:
@@ -468,6 +468,32 @@ def test_find_spans_boundaries() -> None:
     ]
 
 
+def test_link_preview_colors_diff_lines(tmp_path: Path) -> None:
+    seed_vault(tmp_path)
+    write_note(
+        tmp_path,
+        "rights/monetary/story.md",
+        note_id="concept/story",
+        title="Story note",
+        kind="concept",
+        aliases=["concept/story"],
+        first="rights",
+        second="monetary",
+        body="The MLC.\n\n## Changelog\n\n- fixture\n",
+    )
+    runner = CliRunner()
+    args = ["link", "rights/monetary/story.md", "--root", str(tmp_path)]
+    plain = runner.invoke(main, args)
+    colored = runner.invoke(main, args, color=True)
+    assert plain.exit_code == 0, plain.output
+    assert colored.exit_code == 0, colored.output
+    assert "\x1b[" not in plain.output
+    assert "\x1b[36m--- " in colored.output
+    assert "\x1b[36m@@ " in colored.output
+    assert "\x1b[31m-" in colored.output
+    assert "\x1b[32m+The [[entity/mechanical-licensing-collective|MLC]]" in colored.output
+
+
 def test_render_diff_separates_lines_when_file_has_no_trailing_newline() -> None:
     outcome = LinkOutcome(
         relative="note.md",
@@ -499,10 +525,30 @@ def test_append_related_expands_empty_list_and_appends_to_block() -> None:
     )
 
 
+def test_h1_line_is_not_linked(tmp_path: Path) -> None:
+    seed_vault(tmp_path)
+    write_note(
+        tmp_path,
+        "rights/monetary/overview.md",
+        note_id="concept/overview",
+        title="Overview",
+        kind="concept",
+        aliases=["concept/overview"],
+        first="rights",
+        second="monetary",
+        body="# The MLC\n\nThe MLC collects.\n\n## The MLC section\n\n## Changelog\n\n- fixture\n",
+    )
+    outcome = link_note(tmp_path, "rights/monetary/overview.md")
+    assert "# The MLC\n" in outcome.updated
+    assert "[[entity/mechanical-licensing-collective|MLC]] collects." in outcome.updated
+    assert "## The [[entity/mechanical-licensing-collective|MLC]] section" in outcome.updated
+    assert outcome.links_added == 2
+
+
 def test_real_label_note_can_be_linked() -> None:
     outcome = link_note(ROOT, "entities/organizations/label.md")
     assert outcome.relative == "entities/organizations/label.md"
-    assert outcome.self_skips >= 1
+    assert "\n# Record label\n" in outcome.updated
 
 
 def test_real_template_is_rejected() -> None:

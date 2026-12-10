@@ -18,6 +18,7 @@ _INLINE_CODE = re.compile(r"`[^`\n]*`")
 _WIKILINK = re.compile(r"!?\[\[.*?\]\]", re.S)
 _MARKDOWN_LINK = re.compile(r"!?\[[^\]\n]+\]\([^)\s]+\)")
 _URL = re.compile(r"https?://[^\s<>)\]]+")
+_H1 = re.compile(r"(?m)^#(?!#)[^\n]*")
 _RELATED_LINE = re.compile(r"^related:[ \t]*(.*)$")
 _LIST_ITEM = re.compile(r"^[ \t]+-[ \t]+\S")
 
@@ -277,6 +278,7 @@ def protected_ranges(body: str) -> list[tuple[int, int]]:
             ranges.append(span)
 
     add(list(_FENCE.finditer(body)))
+    add(list(_H1.finditer(body)))
     add(list(_INLINE_CODE.finditer(body)))
     add(list(_WIKILINK.finditer(body)))
     add(list(_MARKDOWN_LINK.finditer(body)))

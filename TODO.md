@@ -1,4 +1,5 @@
 - Evaluate schema and types
+    - Evaluate best way to represent connections in addition to wiki-links
     - All of the various actions need to be present and specific
     - Attention to the various aspects of what is being licensed
     - Difference between composition and recording

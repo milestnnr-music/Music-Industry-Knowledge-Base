@@ -88,8 +88,7 @@ x ___ y, where x and y are organizations or individuals which are associated wit
 - legally regulates
 - manages
 - contracts
-- negociates with
-- contractually engages with
+- partners with
 
 #### Possesive
 
@@ -161,6 +160,34 @@ Conventions which define how and what information is communicated
 ### Jargon
 
 Words that describe other data that are not used in everyday speech. Includes 'legalese'.
+
+### Uses 
+
+Descriptions of the various ways music can be used.
+
+### Grand Rights
+
+All uses of music.
+
+### Re-recording
+
+Ability to use the composition of the song to produce new master recordings 
+
+### Mechanical reproduction
+
+Ability to recreate the recording of a composition through technical means
+
+### Performance
+
+Ability to publically display the performance of songs
+
+### Print publication
+
+Ability to print sheet music of the composition of the song
+
+### Synchronization
+
+Ability to place the recording in time with visuals
 
 ## Other Data Types
 
@@ -335,3 +362,17 @@ And then entering in more specific types:
     /executive
 
 etc.
+
+
+## Representing Relationships
+
+Relationships between notes which are mentioned for any reason in the note body are represented as Obsidian web links. This enables human reading and searching through related concepts like Wikipedia.
+
+These links are also compiled into the 'related' YAML property - to represent those relationships another way, or to make them searchable in Obsidian Bases  + other tools.
+
+Connections in various networks, rather than mere related topics are represented as "edges" with their own note.
+
+These edges are compiled into "networks" in the [[../networks/]] folder. The nature of the edges and the direction of the relationship is formalized in the 'from' and 'to' and 'edge types'.
+
+
+

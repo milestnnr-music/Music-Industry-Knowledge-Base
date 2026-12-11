@@ -48,7 +48,7 @@ last-updated: 2026-12-07
 
 | Note | Kind | Folder |
 |------|------|--------|
-| [[entity/mechanical-licensing-collective]] | example (US) | [mechanical-licensing-collectives/](mechanical-licensing-collectives/_index.md) |
+| [[mechanical-licensing-collective]] | example (US) | [mechanical-licensing-collectives/](mechanical-licensing-collectives/_index.md) |
 
 ## Changelog
 

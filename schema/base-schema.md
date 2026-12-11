@@ -36,22 +36,24 @@ Optional:
 
 ### `edge`
 
-Relationship that deserves sources, dates, or diagram labels. Live under `actions/` (usually `associative/`).
+Relationship that deserves sources, dates, or diagram labels. Live under `actions/`
 
 Additional required fields:
 
-| Field | Type |
-|-------|------|
-| `edge-type` | e.g. `regulates`, `licenses`, `collects-for`, `owns`, `pays` |
-| `from` | `id` of source node |
-| `to` | `id` of target node |
+| Field         | Type   | Description                                                              |
+| ------------- | ------ | ------------------------------------------------------------------------ |
+| `edge-type`   | enum   | `regulates`, `licenses`, `collects-for`, `owns`, `pays`, `partners-with` |
+| `from`        | string | `id` of source node                                                      |
+| `to`          | string | `id` of target node                                                      |
+| `enforcement` | enum   | How the relationship or action is mediated; `negociated`, `required`, `regular`                           |
 
 Optional:
 
-| Field | Use |
-|-------|-----|
-| `since` | Year or ISO date when relationship became salient |
-| `until` | End date if relationship ceased |
+| Field         | Description                                       |
+| ------------- | ------------------------------------------------- |
+| `since`       | Year or ISO date when relationship became salient |
+| `until`       | End date if relationship ceased                   |
+
 
 ### `source`
 
@@ -80,6 +82,10 @@ Optional on those notes:
 - In prose: `[[concept/mechanical-royalty|mechanical royalty]]` (alias) or filename wikilink.
 - Edge filenames: `{edge-type}--{from-slug}--{to-slug}.md` for sortability.
 - Each note should include a `## Changelog` section in the body.
+
+```shell
+vault link slug --write
+```
 
 ## Templates
 

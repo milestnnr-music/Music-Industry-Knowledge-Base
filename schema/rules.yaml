@@ -23,6 +23,11 @@ exclude:
     - .vault/
     - .venv/
 
+# Not a path rule. Licenses and payments share actions/associative/ with other edge types.
+edge-requirements:
+  when-edge-type: [licenses, pays]
+  require: [subject, use]
+
 rules:
   - match: "actions/associative/*.md"
     first-order: actions
@@ -49,15 +54,28 @@ rules:
     second-order_from_segment: 2
     kinds: [concept, example]
 
+  - match: "uses/_index.md"
+    first-order: uses
+    second-order: activity
+    kinds: [moc]
+
+  - match: "uses/*.md"
+    first-order: uses
+    second-order: activity
+    kinds: [concept]
+    require: [sides]
+
   - match: "rights/monetary/*.md"
     first-order: rights
     second-order: monetary
     kinds: [concept, example]
+    require: [subject, use]
 
   - match: "rights/executive/*.md"
     first-order: rights
     second-order: executive
     kinds: [concept, example]
+    require: [subject, use]
 
   - match: "entities/organizations/*/_index.md"
     first-order: entities

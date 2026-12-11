@@ -49,6 +49,24 @@ class ChangeState(str, Enum):
     scheduled = "scheduled"
 
 
+class EdgeType(str, Enum):
+    '''How an edge note relates its endpoints.'''
+    regulates = "regulates"
+    licenses = "licenses"
+    collects_for = "collects-for"
+    owns = "owns"
+    pays = "pays"
+    partners_with = "partners-with"
+
+
+LEGAL_SUBJECT_IDS = (
+    "concept/composition",
+    "concept/sound-recording",
+)
+_LEGAL_SUBJECTS = frozenset(LEGAL_SUBJECT_IDS)
+_LICENSE_OR_PAY = frozenset({EdgeType.licenses, EdgeType.pays})
+
+
 def _coerce_list(value: Any) -> list:
     if value is None:
         return []
@@ -75,9 +93,12 @@ class NoteFrontmatter(BaseModel):
     # required; coerced from YAML date
     last_updated: str = Field(alias="last-updated")
 
-    edge_type: str | None = Field(default=None, alias="edge-type")
+    edge_type: EdgeType | None = Field(default=None, alias="edge-type")
     from_id: str | None = Field(default=None, alias="from")
     to_id: str | None = Field(default=None, alias="to")
+    subject: str | None = None
+    use: str | None = None
+    sides: list[str] | None = None
     since: str | int | None = None
     until: str | int | None = None
     authority: Authority | None = None
@@ -93,6 +114,15 @@ class NoteFrontmatter(BaseModel):
     @classmethod
     def lists(cls, value: Any) -> list:
         return _coerce_list(value)
+
+    @field_validator("sides", mode="before")
+    @classmethod
+    def sides_list(cls, value: Any) -> list | None:
+        if value is None:
+            return None
+        if isinstance(value, list):
+            return value
+        return [value]
 
     @field_validator("last_updated", "last_checked", "effective", mode="before")
     @classmethod
@@ -150,6 +180,53 @@ class NoteFrontmatter(BaseModel):
         if self.kind == Kind.moc and self.status == Status.inbox:
             raise ValueError("moc notes should not use status: inbox")
 
+        return self
+
+    @model_validator(mode="after")
+    def subject_use_rules(self) -> NoteFrontmatter:
+        pair = self.first_order == "rights" or (
+            self.kind == Kind.edge and self.edge_type in _LICENSE_OR_PAY
+        )
+        use_concept = self.first_order == "uses" and self.kind == Kind.concept
+
+        if pair:
+            if not self.subject or not self.use:
+                raise ValueError(
+                    "rights notes and licenses/pays edges require subject and use"
+                )
+            if self.subject not in _LEGAL_SUBJECTS:
+                raise ValueError(
+                    "subject must be concept/composition or concept/sound-recording, "
+                    f"got {self.subject!r}"
+                )
+            if self.sides is not None:
+                raise ValueError(
+                    "rights notes and licenses/pays edges must not set sides"
+                )
+            return self
+
+        if use_concept:
+            if self.subject or self.use:
+                raise ValueError("uses notes must not set subject or use")
+            if not self.sides:
+                raise ValueError("uses notes require a non-empty sides list")
+            invalid = [side for side in self.sides if side not in _LEGAL_SUBJECTS]
+            if invalid:
+                raise ValueError(
+                    "sides may only include concept/composition or "
+                    f"concept/sound-recording, got {invalid!r}"
+                )
+            return self
+
+        present: list[str] = []
+        if self.subject:
+            present.append("subject")
+        if self.use:
+            present.append("use")
+        if self.sides is not None:
+            present.append("sides")
+        if present:
+            raise ValueError(f"{', '.join(present)} not allowed on this note")
         return self
 
 

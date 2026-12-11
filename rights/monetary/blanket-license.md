@@ -10,18 +10,16 @@ territory: global
 status: draft
 sources: []
 related: []
-last-updated: 2026-12-07
+subject: concept/composition
+use: concept/reproduction
+last-updated: 2026-12-11
 ---
-# Blanket License
 
-Paying for the usage of a large mass of sound recordings in various situations, rather than specific recordings.
+# Blanket license
 
-Typically used to get access to an entire catalog of songs. Allows for the streaming or performance of song by licensees.
-
-Paid as a flat, or/and annual fee to use the catalog.
-
-Used by TV stations, radio stations, venues and many more.
+One grant to reproduce many compositions in a catalog, rather than a separate license for each work. A collective can issue that grant once for the catalog.
 
 ## Changelog
 
-- 2026-12-09 - Initial note
+- 2026-12-11 — Corrected the definition to a blanket grant of reproduction of compositions (`subject: concept/composition`, `use: concept/reproduction`). The previous text mixed sound recordings, streaming, and performance and is removed.
+- 2026-12-09 — Initial note.

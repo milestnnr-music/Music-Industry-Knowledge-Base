@@ -11,10 +11,12 @@ status: draft
 sources: []
 related:
   - entity/mechanical-licensing-collective
-last-updated: '2026-12-09'
+last-updated: 2026-12-11
 edge-type: licenses
 from: entity/mechanical-licensing-collective
 to: entity/digital-service-provider
+subject: concept/composition
+use: concept/reproduction
 ---
 # The MLC issues blanket licenses to Digital Service Providers
 
@@ -22,4 +24,5 @@ to: entity/digital-service-provider
 
 ## Changelog
 
-2026-12-09 - Initial note
+- 2026-12-11 — Recorded subject composition and use reproduction.
+- 2026-12-09 — Initial note.

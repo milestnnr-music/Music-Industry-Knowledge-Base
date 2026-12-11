@@ -42,19 +42,31 @@ source "/Users/milestanner/Desktop/Music Industry Knowledge Base/bin/enter"
 ```bash
 vault validate
 vault placement rights/monetary
-vault new performance-royalty -f rights/monetary --kind concept --dry-run
-vault new 2026-12-07-headline -f inbox --inbox
 vault link rights/monetary/blanket-license.md
 vault link rights/monetary/blanket-license.md --write
 ```
 
+Examples for `vault new`, including required and optional subject flags, are under [`vault new`](#vault-new) below.
+
 ### `vault validate`
 
-Options:
+Every flag is optional. With no flags, the command checks frontmatter, path rules, references, and (as a warning) `## Changelog`.
 
-- `--warnings` — treat warnings as failures (useful in CI)
-- `--no-refs` — skip unknown `related` / `sources` / `from` / `to` checks
-- `--no-changelog` — skip `## Changelog` body check
+| Flag | Role | What it changes |
+|------|------|-----------------|
+| `--warnings` | Optional | Warnings fail the command as well as errors |
+| `--no-refs` | Optional | Skip id checks. This includes `subject`, `use`, each `sides` entry, whether `use` is a uses note, and whether `subject` is one of that use's `sides`. Presence of those fields is still checked. |
+| `--no-changelog` | Optional | Skip the `## Changelog` body check |
+| `--rules PATH` | Optional | Read path rules from `PATH` instead of `schema/rules.yaml` |
+| `--root PATH` | Optional | Vault root. Default is the repository root. |
+
+```bash
+vault validate
+vault validate --warnings
+vault validate --no-refs
+vault validate --no-changelog
+vault validate --rules schema/rules.yaml --root .
+```
 
 ## Pre-commit
 
@@ -69,28 +81,92 @@ Hooks run `vault validate` on commit.
 
 ## What is checked
 
-1. **Frontmatter** (Pydantic): required fields per `kind`, `territory` rules, `edge`/`source` extensions, `id` in `aliases`, id prefix conventions.
-2. **Path rules**: `first-order`, `second-order`, and allowed `kind` for the file path.
-3. **References**: `related`, `sources`, `implements`, `from`, `to` point at existing `id`s.
+1. **Frontmatter** (Pydantic): required fields per `kind`, `territory` rules, `edge`/`source` extensions, conditional `subject` / `use` / `sides`, `id` in `aliases`, id prefix conventions.
+2. **Path rules**: `first-order`, `second-order`, and allowed `kind` for the file path. `require` on the matched rule, and top-level `edge-requirements`, are enforced.
+3. **References**: `related`, `sources`, `implements`, `from`, `to`, `subject`, `use`, and each `sides` entry point at existing `id`s. `use` must be a uses note, and `subject` must be one of that use's `sides`.
 4. **Warnings**: missing frontmatter, unmatched path rules, missing `## Changelog`.
 
 ### `vault new`
 
-Creates a markdown file with **valid frontmatter** for the target folder (`title` empty by default, and an empty `## Changelog` section unless `--no-changelog`).
+Creates a markdown file with **valid frontmatter** for the target folder (`title` empty by default). The body comes from [`templates/{kind}.md`](../templates/) for `concept`, `example`, `edge`, and `source`: same headings and prompts as the template, with the date filled in, the top heading taken from `--title` or a readable form of the slug, example territory filled in, and edge endpoints filled in. `moc` has no template file, so those notes get a title heading and `## Changelog`. `--no-changelog` writes frontmatter only.
 
-| Option | Purpose |
-|--------|---------|
-| `-f` / `--folder` | Directory under vault root (e.g. `entities/organizations/publishers`) |
-| `-p` / `--path` | Full relative path instead of `folder/slug.md` |
-| `-k` / `--kind` | `concept`, `example`, `edge`, `source`, `moc` (inferred when possible) |
-| `--index` | Write `folder/_index.md` |
-| `--id` | Override stable `id` |
-| `--edge-type`, `--from`, `--to` | Required for `edge` notes |
-| `--authority` | For `source` notes (default `definitional`) |
-| `--inbox` | Inbox capture (`status: inbox`, `confidence: low`) |
-| `--no-changelog` | Skip body (no `## Changelog` until you add it) |
-| `--dry-run` | Print YAML + body without writing |
-| `--force` | Overwrite existing file |
+Pass either `-f` / `--folder` or `-p` / `--path`. The other flags below are required only for the note you are creating.
+
+| Option | When |
+|--------|------|
+| `-f` / `--folder` | One of `--folder` or `--path` is required. Directory under the vault root (e.g. `rights/monetary`). |
+| `-p` / `--path` | One of `--folder` or `--path` is required. Full relative path instead of `folder/slug.md`. |
+| `-k` / `--kind` | Optional. `concept`, `example`, `edge`, `source`, `moc`. Inferred from the folder when omitted. |
+| `--index` | Optional. Write `folder/_index.md`. |
+| `--id` | Optional. Override the stable `id`. |
+| `--title` | Optional. Empty by default. |
+| `--territory` | Optional. Concepts default to `global`; examples, edges, and sources default to `US`. |
+| `--edge-type`, `--from`, `--to` | Required together for every `edge`. `--edge-type` is `regulates`, `licenses`, `collects-for`, `owns`, `pays`, or `partners-with`. |
+| `--subject`, `--use` | Required together for a rights note (`rights/monetary`, `rights/executive`) and for an edge whose `--edge-type` is `licenses` or `pays`. The command refuses to write the file without both. They are stored as the ids you pass. `--subject` is `concept/composition` or `concept/sound-recording`. `--use` is the id of a note under `uses/`. |
+| `--sides` | Optional, and only on a uses concept. Repeat once per subject. Omitted, the note lists both `concept/composition` and `concept/sound-recording`. |
+| `--authority` | Optional for a `source`. One of `historical`, `definitional`, `speculative`, `feed`. Default `definitional`. |
+| `--inbox` | Optional. Inbox capture (`status: inbox`, `confidence: low`). |
+| `--no-changelog` | Optional. Frontmatter only; skip the template body. |
+| `--dry-run` | Optional. Print the file without writing it. |
+| `--force` | Optional. Overwrite an existing file. |
+| `--root PATH` | Optional. Vault root. Default is the repository root. |
+
+`vault new` checks this note's frontmatter before writing. It does not read the rest of the vault, so a `use` id that does not exist, or a `subject` the use does not allow, is caught later by `vault validate`.
+
+**Rights note.** `--subject` and `--use` are required.
+
+```bash
+vault new performance-royalty -f rights/monetary --kind concept \
+  --subject concept/composition \
+  --use concept/performance \
+  --dry-run
+```
+
+**License edge.** `--edge-type`, `--from`, `--to`, `--subject`, and `--use` are required. With `--folder` and those endpoints set, the filename becomes `{edge-type}--{from-slug}--{to-slug}.md`. The slug argument is still required and becomes the default `id` (`edge/{slug}`) unless you pass `--id`.
+
+```bash
+vault new issue-sync -f actions/associative --kind edge \
+  --edge-type licenses \
+  --from entity/publisher \
+  --to entity/digital-service-provider \
+  --subject concept/composition \
+  --use concept/audiovisual \
+  --dry-run
+```
+
+**Payment edge.** Same flags. Set `--edge-type` to `pays`.
+
+```bash
+vault new remit-mechanicals -f actions/associative --kind edge \
+  --edge-type pays \
+  --from entity/digital-service-provider \
+  --to entity/mechanical-licensing-collective \
+  --subject concept/composition \
+  --use concept/reproduction \
+  --dry-run
+```
+
+**Use, both copyrights.** `--sides` can be omitted. The file lists `concept/composition` and `concept/sound-recording`.
+
+```bash
+vault new reproduction -f uses --kind concept --dry-run
+```
+
+**Use, one copyright.** Pass `--sides` once for each allowed subject.
+
+```bash
+vault new print-publication -f uses --kind concept \
+  --sides concept/composition \
+  --dry-run
+```
+
+The two use commands above are dry-runs of notes already in the vault. Dropping `--dry-run` stops because those files exist.
+
+**Other notes.** An edge whose `--edge-type` is `regulates`, `collects-for`, `owns`, or `partners-with` takes `--edge-type`, `--from`, and `--to` only. `--subject`, `--use`, and `--sides` apply to the cases above.
+
+```bash
+vault new 2026-12-07-headline -f inbox --inbox --dry-run
+```
 
 **Id defaults:** `concept/{slug}` (or `entity/{slug}` for org-type stubs under `entities/organizations/`), `example/{slug}`, `edge/{slug}`, `source/{slug}`, `moc/...` from path (`moc/org-type-label`, etc.).
 

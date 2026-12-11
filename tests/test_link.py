@@ -32,6 +32,9 @@ def write_note(
     second: str,
     territory: str = "global",
     related: list[str] | None = None,
+    subject: str | None = None,
+    use: str | None = None,
+    sides: list[str] | None = None,
 ) -> Path:
     alias_lines = "\n".join(f"  - {alias}" for alias in aliases)
     if related:
@@ -39,6 +42,18 @@ def write_note(
     else:
         related_block = "related: []"
     rendered_title = '""' if title == "" else title
+    if first == "rights":
+        if subject is None:
+            subject = "concept/composition"
+        if use is None:
+            use = "concept/reproduction"
+    extra = ""
+    if subject:
+        extra += f"subject: {subject}\n"
+    if use:
+        extra += f"use: {use}\n"
+    if sides:
+        extra += "sides:\n" + "".join(f"  - {item}\n" for item in sides)
     text = f"""---
 id: {note_id}
 title: {rendered_title}
@@ -50,7 +65,7 @@ aliases:
 territory: {territory}
 status: draft
 sources: []
-{related_block}
+{extra}{related_block}
 last-updated: 2026-12-07
 ---
 {body}"""
@@ -61,6 +76,40 @@ last-updated: 2026-12-07
 
 
 def seed_vault(root: Path) -> None:
+    write_note(
+        root,
+        "objects/digital/composition.md",
+        note_id="concept/composition",
+        title="Composition",
+        kind="concept",
+        aliases=["concept/composition"],
+        first="objects",
+        second="digital",
+        body="# Composition\n\n## Changelog\n\n- fixture\n",
+    )
+    write_note(
+        root,
+        "objects/digital/sound-recording.md",
+        note_id="concept/sound-recording",
+        title="Sound recording",
+        kind="concept",
+        aliases=["concept/sound-recording"],
+        first="objects",
+        second="digital",
+        body="# Sound recording\n\n## Changelog\n\n- fixture\n",
+    )
+    write_note(
+        root,
+        "uses/reproduction.md",
+        note_id="concept/reproduction",
+        title="Reproduction",
+        kind="concept",
+        aliases=["concept/reproduction"],
+        first="uses",
+        second="activity",
+        sides=["concept/composition", "concept/sound-recording"],
+        body="# Reproduction\n\n## Changelog\n\n- fixture\n",
+    )
     write_note(
         root,
         "entities/organizations/mechanical-licensing-collective.md",
@@ -211,6 +260,8 @@ aliases:
 territory: global
 status: draft
 sources: []
+subject: concept/composition
+use: concept/reproduction
 related:
   - entity/mechanical-licensing-collective
   - entity/label

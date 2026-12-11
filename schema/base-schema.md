@@ -77,6 +77,24 @@ Optional on those notes:
 | `ceases` | ISO date or `null` |
 | `change-state` | `active` \| `proposed` \| `scheduled` |
 
+### Subject, use, and sides
+
+`subject` and `use` are required together when either:
+
+- `kind: edge` and `edge-type` is `licenses` or `pays`
+- `first-order: rights` (concepts and examples)
+
+| Field | Type | Meaning |
+|-------|------|---------|
+| `subject` | id | exactly `concept/composition` or `concept/sound-recording` |
+| `use` | id | a note whose `first-order` is `uses` |
+
+On a use (`first-order: uses`, `kind: concept`), require `sides` instead. Do not also set `subject` or `use`. `sides` is a non-empty list drawn only from those two ids. The uses map (`uses/_index.md`, `kind: moc`) does not carry `subject`, `use`, or `sides`.
+
+A rights note or a license/payment edge is invalid if its `subject` is not in the referenced use's `sides`.
+
+On every other note, `subject`, `use`, and `sides` are forbidden. `edge-type` stays `regulates`, `licenses`, `collects-for`, `owns`, `pays`, `partners-with`.
+
 ## Linking
 
 - In prose: `[[concept/mechanical-royalty|mechanical royalty]]` (alias) or filename wikilink.
@@ -89,7 +107,7 @@ vault link slug --write
 
 ## Templates
 
-Copy from [`../templates/`](../templates/): `concept.md`, `example.md`, `edge.md`, `source.md`.
+Body headings live in [`../templates/`](../templates/): `concept.md`, `example.md`, `edge.md`, `source.md`. `vault new` copies that body into the new note and fills the title, date, territory, and edge endpoints. Rights notes and licenses or payment edges also require `subject` and `use`. A uses note gets `sides` (both subject ids when `--sides` is omitted).
 
 Worked chain demonstrating all four kinds: see [`../example_item.md`](../example_item.md).
 
@@ -99,8 +117,12 @@ Path placement rules live in [`rules.yaml`](rules.yaml). From the repo root (aft
 
 ```bash
 vault validate
-vault new my-slug -f rights/monetary --kind concept
-vault link rights/monetary/my-slug.md
+vault new my-slug -f rights/monetary --kind concept --subject concept/composition --use concept/reproduction --dry-run
+vault new issue-sync -f actions/associative --kind edge --edge-type licenses --from entity/publisher --to entity/digital-service-provider --subject concept/composition --use concept/audiovisual --dry-run
+vault new remit-mechanicals -f actions/associative --kind edge --edge-type pays --from entity/digital-service-provider --to entity/mechanical-licensing-collective --subject concept/composition --use concept/reproduction --dry-run
+vault new my-use -f uses --kind concept --dry-run
+vault new my-print-use -f uses --kind concept --sides concept/composition --dry-run
+vault link rights/monetary/blanket-license.md
 ```
 
-See [`../docs/vault-cli.md`](../docs/vault-cli.md).
+Flag-by-flag rules and one example of each case: [`../docs/vault-cli.md`](../docs/vault-cli.md).

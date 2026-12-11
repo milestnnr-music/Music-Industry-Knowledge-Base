@@ -1,0 +1,28 @@
+---
+id: concept/reproduction
+title: Reproduction
+kind: concept
+first-order: uses
+second-order: activity
+aliases:
+  - concept/reproduction
+  - reproduction
+territory: global
+status: draft
+sources: []
+related:
+  - concept/composition
+  - concept/sound-recording
+sides:
+  - concept/composition
+  - concept/sound-recording
+last-updated: 2026-12-11
+---
+
+# Reproduction
+
+Copying a [[concept/composition|composition]] or a [[concept/sound-recording|sound recording]] by technical means: duplicating a master, or using a composition to produce a new recording.
+
+## Changelog
+
+- 2026-12-11 — Use note. Applies to composition and sound recording.

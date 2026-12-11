@@ -61,3 +61,34 @@ def find_matching_rule(relative: str, rules: list[dict]) -> dict | None:
         if match_pattern(rel, rule["match"]):
             return rule
     return None
+
+
+def _blank(value: object) -> bool:
+    return value is None or value == "" or value == []
+
+
+def check_required_fields(metadata: dict, rule: dict) -> list[str]:
+    """Fields named in the matched path rule's `require` list."""
+    errors: list[str] = []
+    for key in rule.get("require") or []:
+        if _blank(metadata.get(key)):
+            errors.append(f"path rule requires {key!r}")
+    return errors
+
+
+def check_edge_requirements(metadata: dict, rules_doc: dict) -> list[str]:
+    """Top-level `edge-requirements` block (not a path rule)."""
+    block = rules_doc.get("edge-requirements") or {}
+    when = block.get("when-edge-type") or []
+    if metadata.get("kind") != "edge":
+        return []
+    edge_type = metadata.get("edge-type")
+    if edge_type not in when:
+        return []
+    errors: list[str] = []
+    for key in block.get("require") or []:
+        if _blank(metadata.get(key)):
+            errors.append(
+                f"edge-requirements requires {key!r} when edge-type is {edge_type!r}"
+            )
+    return errors

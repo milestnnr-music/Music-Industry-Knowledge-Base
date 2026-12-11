@@ -1,3 +1,4 @@
+from datetime import date
 from pathlib import Path
 
 import pytest
@@ -34,6 +35,8 @@ def test_new_concept_scaffold_validates() -> None:
         slug="test-topic",
         folder="rights/monetary",
         kind="concept",
+        subject="concept/composition",
+        use="concept/reproduction",
     )
     note, err = validate_frontmatter(plan.meta)
     assert err is None
@@ -41,6 +44,10 @@ def test_new_concept_scaffold_validates() -> None:
     assert note.title == ""
     assert note.id == "concept/test-topic"
     assert note.territory == "global"
+    assert note.subject == "concept/composition"
+    assert note.use == "concept/reproduction"
+    assert "subject: concept/composition" in plan.content
+    assert "use: concept/reproduction" in plan.content
     rules = load_rules()["rules"]
     rule = find_matching_rule(plan.relative, rules)
     assert rule is not None
@@ -53,6 +60,111 @@ def test_new_concept_scaffold_validates() -> None:
     )
     assert "## Changelog" in plan.content
     assert 'title: ""' in plan.content or "title: ''" in plan.content
+    assert "# Test topic\n" in plan.content
+    for heading in (
+        "## Scope",
+        "## Related rights and objects",
+        "## Open questions",
+        "## Changelog",
+    ):
+        assert heading in plan.content
+    assert f"{date.today().isoformat()} — Created from concept template." in plan.content
+    assert "REPLACE Title" not in plan.content
+    assert "{{date:" not in plan.content
+
+
+def test_new_concept_uses_title_for_heading() -> None:
+    plan = plan_new_note(
+        ROOT,
+        slug="test-topic",
+        folder="rights/monetary",
+        kind="concept",
+        title="Mechanical royalty",
+        subject="concept/composition",
+        use="concept/reproduction",
+    )
+    assert "# Mechanical royalty\n" in plan.content
+    assert "title: Mechanical royalty" in plan.content
+
+
+def test_new_example_uses_template_headings() -> None:
+    plan = plan_new_note(
+        ROOT,
+        slug="sample-rate",
+        folder="numbers/nominal",
+        kind="example",
+        territory="UK",
+    )
+    for heading in ("## Facts", "## Notes", "## Changelog"):
+        assert heading in plan.content
+    assert "# Sample rate\n" in plan.content
+    assert "in **UK**" in plan.content
+    assert "| Territory | UK |" in plan.content
+    assert "Created from example template." in plan.content
+    assert "concept/RELATED-CONCEPT" in plan.content
+
+
+def test_new_edge_uses_template_headings() -> None:
+    plan = plan_new_note(
+        ROOT,
+        slug="ignored",
+        folder="actions/associative",
+        kind="edge",
+        edge_type="pays",
+        from_id="entity/digital-service-provider",
+        to_id="entity/mechanical-licensing-collective",
+        subject="concept/composition",
+        use="concept/reproduction",
+    )
+    for heading in ("## Mechanism", "## Diagrams", "## Changelog"):
+        assert heading in plan.content
+    assert "[[entity/digital-service-provider]]" in plan.content
+    assert "[[entity/mechanical-licensing-collective]]" in plan.content
+    assert "*pays*" in plan.content
+    assert "# Digital service provider → Mechanical licensing collective (pays)\n" in plan.content
+    assert "REPLACE" not in plan.content
+    assert "Created from edge template." in plan.content
+
+
+def test_new_source_uses_template_headings() -> None:
+    plan = plan_new_note(
+        ROOT,
+        slug="some-statute",
+        folder="sources",
+        kind="source",
+    )
+    for heading in ("## Good for", "## Do not use for", "## Takeaways", "## Changelog"):
+        assert heading in plan.content
+    assert "# Some statute\n" in plan.content
+    assert "Created from source template." in plan.content
+    assert "REPLACE Source title" not in plan.content
+
+
+def test_new_moc_without_template_has_heading_and_changelog() -> None:
+    plan = plan_new_note(
+        ROOT,
+        slug="labels",
+        folder="entities/organizations/test-type",
+        index=True,
+        kind="moc",
+    )
+    assert "# Test type\n" in plan.content
+    assert "## Changelog" in plan.content
+    assert "Created." in plan.content
+
+
+def test_missing_template_falls_back_to_heading(tmp_path: Path) -> None:
+    plan = plan_new_note(
+        tmp_path,
+        slug="test-topic",
+        folder="rights/monetary",
+        kind="concept",
+        subject="concept/composition",
+        use="concept/reproduction",
+    )
+    assert "## Scope" not in plan.content
+    assert "# Test topic\n" in plan.content
+    assert "## Changelog" in plan.content
 
 
 def test_new_concept_can_omit_changelog() -> None:
@@ -62,8 +174,11 @@ def test_new_concept_can_omit_changelog() -> None:
         folder="rights/monetary",
         kind="concept",
         bare_body=True,
+        subject="concept/composition",
+        use="concept/reproduction",
     )
     assert "## Changelog" not in plan.content
+    assert "## Scope" not in plan.content
 
 
 def test_new_entity_type_scaffold() -> None:
@@ -98,6 +213,8 @@ def test_new_edge_with_endpoints() -> None:
         edge_type="pays",
         from_id="entity/digital-service-provider",
         to_id="entity/mechanical-licensing-collective",
+        subject="concept/composition",
+        use="concept/reproduction",
         bare_body=True,
     )
     assert plan.relative.endswith("pays--digital-service-provider--mechanical-licensing-collective.md")
@@ -117,3 +234,81 @@ def test_new_moc_index() -> None:
     assert plan.relative == "entities/organizations/test-type/_index.md"
     assert plan.meta["kind"] == "moc"
     assert plan.meta["id"] == "moc/org-type-test-type"
+
+
+def test_new_rights_note_requires_subject_and_use() -> None:
+    with pytest.raises(ValueError, match="--subject and --use"):
+        plan_new_note(
+            ROOT,
+            slug="bare-right",
+            folder="rights/monetary",
+            kind="concept",
+            bare_body=True,
+        )
+
+
+def test_new_pays_edge_requires_subject_and_use() -> None:
+    with pytest.raises(ValueError, match="--subject and --use"):
+        plan_new_note(
+            ROOT,
+            slug="ignored",
+            folder="actions/associative",
+            kind="edge",
+            edge_type="pays",
+            from_id="entity/digital-service-provider",
+            to_id="entity/mechanical-licensing-collective",
+            bare_body=True,
+        )
+
+
+def test_new_collects_for_edge_omits_subject() -> None:
+    plan = plan_new_note(
+        ROOT,
+        slug="ignored",
+        folder="actions/associative",
+        kind="edge",
+        edge_type="collects-for",
+        from_id="entity/publisher",
+        to_id="concept/mechanical-royalty",
+        bare_body=True,
+    )
+    assert "subject" not in plan.meta
+    assert "use" not in plan.meta
+    note, err = validate_frontmatter(plan.meta)
+    assert err is None
+    assert note is not None
+
+
+def test_new_use_defaults_both_sides() -> None:
+    plan = plan_new_note(
+        ROOT,
+        slug="stage-show",
+        folder="uses",
+        bare_body=True,
+    )
+    assert plan.meta["id"] == "concept/stage-show"
+    assert plan.meta["first-order"] == "uses"
+    assert plan.meta["second-order"] == "activity"
+    assert plan.meta["sides"] == [
+        "concept/composition",
+        "concept/sound-recording",
+    ]
+    note, err = validate_frontmatter(plan.meta)
+    assert err is None
+
+
+def test_new_use_index_omits_sides() -> None:
+    plan = plan_new_note(
+        ROOT,
+        slug="uses",
+        folder="uses",
+        index=True,
+        bare_body=True,
+    )
+    assert plan.meta["kind"] == "moc"
+    assert plan.meta["id"] == "moc/uses"
+    assert plan.meta["second-order"] == "activity"
+    assert "sides" not in plan.meta
+    assert "subject" not in plan.meta
+    note, err = validate_frontmatter(plan.meta)
+    assert err is None

@@ -9,6 +9,8 @@ aliases:
 edge-type: pays
 from: entity/digital-service-provider
 to: entity/mechanical-licensing-collective
+subject: concept/composition
+use: concept/reproduction
 territory: US
 status: draft
 sources:
@@ -21,7 +23,7 @@ related:
   - moc/org-type-publisher
   - entity/digital-service-provider
 since: 2021
-last-updated: 2026-12-07
+last-updated: 2026-12-11
 ---
 
 # DSP remits mechanical royalties via MLC (U.S.)
@@ -40,4 +42,5 @@ When `networks/monetary.md` exists, this edge should appear on the listener → 
 
 ## Changelog
 
+- 2026-12-11 — Recorded subject composition and use reproduction.
 - 2026-12-07 — Edge stub created for worked example chain.

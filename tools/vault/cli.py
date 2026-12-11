@@ -126,6 +126,27 @@ def placement_cmd(folder: str, index: bool, root: Path) -> None:
 @click.option("--from", "from_id", type=str, default=None, help="Edge from id")
 @click.option("--to", "to_id", type=str, default=None, help="Edge to id")
 @click.option(
+    "--subject",
+    type=str,
+    default=None,
+    help="Copyright subject id (required on rights notes and licenses/pays edges)",
+)
+@click.option(
+    "--use",
+    "use_id",
+    type=str,
+    default=None,
+    help="Use note id (required with --subject on rights notes and licenses/pays edges)",
+)
+@click.option(
+    "--sides",
+    multiple=True,
+    help=(
+        "Subject id a use can attach to. Repeat for each. "
+        "Uses notes default to concept/composition and concept/sound-recording."
+    ),
+)
+@click.option(
     "--authority",
     type=click.Choice(["historical", "definitional", "speculative", "feed"]),
     default=None,
@@ -139,7 +160,7 @@ def placement_cmd(folder: str, index: bool, root: Path) -> None:
 @click.option(
     "--no-changelog",
     is_flag=True,
-    help="Omit body text (no ## Changelog; vault validate will warn until added)",
+    help="Write frontmatter only (no template body; vault validate will warn until ## Changelog is added)",
 )
 @click.option("--dry-run", is_flag=True, help="Print file contents without writing")
 @click.option("--force", is_flag=True, help="Overwrite existing file")
@@ -161,6 +182,9 @@ def new_cmd(
     edge_type: str | None,
     from_id: str | None,
     to_id: str | None,
+    subject: str | None,
+    use_id: str | None,
+    sides: tuple[str, ...],
     authority: str | None,
     inbox: bool,
     no_changelog: bool,
@@ -168,7 +192,7 @@ def new_cmd(
     force: bool,
     root: Path,
 ) -> None:
-    """Create a note with valid frontmatter for its folder (empty title, ## Changelog by default)."""
+    """Create a note with valid frontmatter and the body from templates/{kind}.md."""
     try:
         plan = plan_new_note(
             root,
@@ -183,6 +207,9 @@ def new_cmd(
             edge_type=edge_type,
             from_id=from_id,
             to_id=to_id,
+            subject=subject,
+            use=use_id,
+            sides=sides,
             authority=authority,
             inbox_capture=inbox,
             bare_body=no_changelog,

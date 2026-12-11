@@ -6,9 +6,23 @@ from pathlib import Path
 from vault.discover import iter_note_paths, load_rules
 from vault.models import NoteFrontmatter, validate_frontmatter
 from vault.parse import parse_note
-from vault.path_rules import check_path_rule, find_matching_rule
+from vault.path_rules import (
+    check_edge_requirements,
+    check_path_rule,
+    check_required_fields,
+    find_matching_rule,
+)
 
-REF_FIELDS = ("related", "sources", "implements", "from", "to")
+REF_FIELDS = (
+    "related",
+    "sources",
+    "implements",
+    "from",
+    "to",
+    "subject",
+    "use",
+    "sides",
+)
 
 
 @dataclass
@@ -46,6 +60,12 @@ def _collect_ref_ids(note: NoteFrontmatter) -> list[tuple[str, str]]:
         pairs.append(("from", note.from_id))
     if note.to_id:
         pairs.append(("to", note.to_id))
+    if note.subject:
+        pairs.append(("subject", note.subject))
+    if note.use:
+        pairs.append(("use", note.use))
+    for side in note.sides or []:
+        pairs.append(("sides", side))
     return pairs
 
 
@@ -74,31 +94,43 @@ def validate_vault(
         note, err = validate_frontmatter(parsed.metadata)
         if err:
             result.issues.append(Issue(rel, f"frontmatter: {err}", "error"))
-            continue
-        assert note is not None
 
-        if note.id in result.ids:
-            other = result.ids[note.id]
-            result.issues.append(
-                Issue(rel, f"duplicate id {note.id!r} (also in {other})", "error")
-            )
-        else:
-            result.ids[note.id] = rel
+        if note is not None:
+            if note.id in result.ids:
+                other = result.ids[note.id]
+                result.issues.append(
+                    Issue(rel, f"duplicate id {note.id!r} (also in {other})", "error")
+                )
+            else:
+                result.ids[note.id] = rel
 
         rule = find_matching_rule(rel, path_rules)
-        if rule is None:
-            result.issues.append(
-                Issue(rel, "no path rule matched (add rule in schema/rules.yaml)", "warning")
-            )
-        else:
-            for msg in check_path_rule(
-                rel,
-                note.kind.value,
-                note.first_order,
-                note.second_order,
-                rule,
-            ):
+        if note is not None:
+            if rule is None:
+                result.issues.append(
+                    Issue(
+                        rel,
+                        "no path rule matched (add rule in schema/rules.yaml)",
+                        "warning",
+                    )
+                )
+            else:
+                for msg in check_path_rule(
+                    rel,
+                    note.kind.value,
+                    note.first_order,
+                    note.second_order,
+                    rule,
+                ):
+                    result.issues.append(Issue(rel, msg, "error"))
+        if rule is not None:
+            for msg in check_required_fields(parsed.metadata, rule):
                 result.issues.append(Issue(rel, msg, "error"))
+        for msg in check_edge_requirements(parsed.metadata, rules_doc):
+            result.issues.append(Issue(rel, msg, "error"))
+
+        if note is None:
+            continue
 
         if check_changelog and "## Changelog" not in parsed.body:
             result.issues.append(
@@ -119,5 +151,33 @@ def validate_vault(
                             "error",
                         )
                     )
+
+        notes_by_id = {note.id: note for _, note, _ in parsed_notes}
+        for rel, note, _ in parsed_notes:
+            if not note.use:
+                continue
+            target = notes_by_id.get(note.use)
+            if target is None:
+                continue
+            if target.first_order != "uses":
+                result.issues.append(
+                    Issue(
+                        rel,
+                        f"use {note.use!r} does not point at a uses note "
+                        f"(first-order is {target.first_order!r})",
+                        "error",
+                    )
+                )
+                continue
+            allowed = list(target.sides or [])
+            if note.subject not in allowed:
+                result.issues.append(
+                    Issue(
+                        rel,
+                        f"subject {note.subject!r} is not allowed by {note.use} "
+                        f"(sides: {allowed})",
+                        "error",
+                    )
+                )
 
     return result

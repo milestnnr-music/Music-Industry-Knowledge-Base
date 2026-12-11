@@ -107,12 +107,16 @@ Individual things which exist in the world; and copies thereof.
 
 #### Digital
 
+Objects which chiefly consist of information; stored as files or other ways of structuring data.
+
 - music recording files
 - album covers
 - associated album media
 - social media posts
 
 #### Physical
+
+Objects which are chiefly material storages of information, which maybe digital or 'analog'.
 
 - CD's
 - Vinyls
@@ -129,6 +133,11 @@ Legal entitlements to money or control over objects. (Deal terms between parties
 #### Monetary
 
 Entitlements to money
+
+- Performance royalties
+- Mechanical royalities
+- Master Recording royalties
+- Syncronization royalties
 
 #### Executive
 
@@ -165,29 +174,33 @@ Words that describe other data that are not used in everyday speech. Includes 'l
 
 Descriptions of the various ways music can be used.
 
-### Grand Rights
-
-All uses of music.
-
-### Re-recording
-
-Ability to use the composition of the song to produce new master recordings 
-
-### Mechanical reproduction
+### Reproduction
 
 Ability to recreate the recording of a composition through technical means
 
+or 
+
+Ability to use the composition of the song to produce new master recordings 
+
 ### Performance
 
-Ability to publically display the performance of songs
+Ability to publically display the performance of a composition
+
+or 
+
+Ability to publically display the reproduction of a master recording
+
+### Audiovisual
+
+Ability to incorporate a recording into a piece of audiovisual media
+
+or
+
+Ability to use a composition as part of audio-visual media.
 
 ### Print publication
 
 Ability to print sheet music of the composition of the song
-
-### Synchronization
-
-Ability to place the recording in time with visuals
 
 ## Other Data Types
 
@@ -343,6 +356,7 @@ Starting with first order data types:
 /objects
 /standards
 /rights
+/uses
 /regulations
 /standards
 /numbers
@@ -360,8 +374,12 @@ And then entering in more specific types:
 /rights
     /monetary
     /executive
+/uses
+    /activity
 
 etc.
+
+A use (folder `/uses`, second-order `activity`) lists which subjects that activity can attach to (`concept/composition`, `concept/sound-recording`, or both). A right, or a license or payment action, names one `subject` and one `use`. The industry name stays on the rights note. The activity stays on the use note.
 
 
 ## Representing Relationships

@@ -21,7 +21,9 @@ related:
   - moc/org-type-publisher
   - entity/digital-service-provider
   - entity/mechanical-licensing-collective
-last-updated: 2026-12-07
+subject: concept/composition
+use: concept/reproduction
+last-updated: 2026-12-11
 ---
 
 # Mechanical royalty
@@ -51,4 +53,5 @@ Lay summary: when a copy of a song is made and distributed—vinyl, download, or
 
 ## Changelog
 
+- 2026-12-11 — Set subject to composition and use to reproduction.
 - 2026-12-07 — Initial concept note; linked U.S. example, source, and [[entity/digital-service-provider|DSP]]→[[entity/mechanical-licensing-collective|MLC]] edge stub.

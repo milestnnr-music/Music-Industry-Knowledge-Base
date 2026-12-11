@@ -8,8 +8,10 @@ from pathlib import Path, PurePosixPath
 import yaml
 
 from vault.discover import load_rules
-from vault.models import Kind, validate_frontmatter
+from vault.models import LEGAL_SUBJECT_IDS, Kind, validate_frontmatter
 from vault.path_rules import expected_second_order, find_matching_rule
+
+_LICENSE_OR_PAY = frozenset({"licenses", "pays"})
 
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
@@ -167,6 +169,12 @@ def default_territory(kind: str, *, inbox_raw: bool = False) -> str:
     return "global"
 
 
+def _needs_subject_use(first_order: str, kind: str, edge_type: str | None) -> bool:
+    if first_order == "rights":
+        return True
+    return kind == Kind.edge.value and edge_type in _LICENSE_OR_PAY
+
+
 def build_frontmatter(
     *,
     relative: str,
@@ -180,6 +188,9 @@ def build_frontmatter(
     to_id: str | None = None,
     authority: str | None = None,
     inbox_capture: bool = False,
+    subject: str | None = None,
+    use: str | None = None,
+    sides: list[str] | tuple[str, ...] | None = None,
 ) -> dict:
     rules_doc = load_rules()
     rule = find_matching_rule(relative, rules_doc.get("rules") or [])
@@ -232,6 +243,24 @@ def build_frontmatter(
         meta["from"] = from_id
         meta["to"] = to_id
 
+    if _needs_subject_use(fo, kind, edge_type):
+        if not subject or not use:
+            raise ValueError(
+                "rights notes and licenses/pays edges require --subject and --use"
+            )
+        meta["subject"] = subject
+        meta["use"] = use
+    elif subject or use:
+        raise ValueError(
+            "--subject and --use are only for rights notes and licenses/pays edges"
+        )
+
+    if fo == "uses" and kind == Kind.concept.value:
+        # Both copyright subjects when --sides is omitted.
+        meta["sides"] = list(sides) if sides else list(LEGAL_SUBJECT_IDS)
+    elif sides:
+        raise ValueError("--sides is only for uses notes")
+
     if kind == Kind.source.value:
         meta["authority"] = authority or "definitional"
         meta["url"] = ""
@@ -244,8 +273,99 @@ def build_frontmatter(
     return meta
 
 
-def render_note(meta: dict, *, bare_body: bool = False) -> str:
-    body = "" if bare_body else "## Changelog\n\n"
+def _humanize_slug(slug: str) -> str:
+    text = slug.replace("-", " ").strip()
+    if not text:
+        return "Untitled"
+    return text[0].upper() + text[1:]
+
+
+def _heading_title(meta: dict, slug: str) -> str:
+    title = str(meta.get("title") or "").strip()
+    if title:
+        return title
+    if (
+        meta.get("kind") == Kind.edge.value
+        and meta.get("from")
+        and meta.get("to")
+        and meta.get("edge-type")
+    ):
+        from_label = _humanize_slug(str(meta["from"]).rsplit("/", 1)[-1])
+        to_label = _humanize_slug(str(meta["to"]).rsplit("/", 1)[-1])
+        return f"{from_label} → {to_label} ({meta['edge-type']})"
+    return _humanize_slug(slug)
+
+
+def _template_body(vault_root: Path, kind: str) -> str | None:
+    path = vault_root / "templates" / f"{kind}.md"
+    if not path.is_file():
+        return None
+    text = path.read_text(encoding="utf-8")
+    if not text.startswith("---"):
+        body = text
+    else:
+        end = text.find("\n---", 3)
+        if end == -1:
+            return None
+        body = text[end + len("\n---"):]
+        if body.startswith("\n"):
+            body = body[1:]
+    if not body.strip():
+        return None
+    return body
+
+
+def _fill_template_body(body: str, meta: dict, *, slug: str) -> str:
+    today = str(meta.get("last-updated") or _today())
+    title = _heading_title(meta, slug)
+    territory = str(meta.get("territory") or "")
+    from_id = str(meta.get("from") or "")
+    to_id = str(meta.get("to") or "")
+    edge_type = str(meta.get("edge-type") or "")
+
+    body = body.replace("{{date:YYYY-MM-DD}}", today)
+    body = body.replace("REPLACE Source title", title)
+    body = body.replace("REPLACE edge headline", title)
+    body = body.replace("REPLACE Title", title)
+    if from_id:
+        body = body.replace("entity/REPLACE-FROM", from_id)
+    if to_id:
+        body = body.replace("concept/REPLACE-TO", to_id)
+    if edge_type:
+        body = body.replace("*edge-type*", f"*{edge_type}*")
+    if territory:
+        body = body.replace("in **territory**", f"in **{territory}**")
+        body = body.replace("| Territory | US |", f"| Territory | {territory} |")
+    implements = meta.get("implements")
+    if implements:
+        body = body.replace("concept/RELATED-CONCEPT", str(implements))
+    if not body.endswith("\n"):
+        body += "\n"
+    return body
+
+
+def _fallback_body(meta: dict, slug: str) -> str:
+    """Heading plus changelog for kinds with no file under templates/ (moc)."""
+    title = _heading_title(meta, slug)
+    today = str(meta.get("last-updated") or _today())
+    return f"\n# {title}\n\n## Changelog\n\n- {today} — Created.\n"
+
+
+def render_body(vault_root: Path, meta: dict, *, slug: str) -> str:
+    raw = _template_body(vault_root, str(meta.get("kind") or ""))
+    if raw is None:
+        return _fallback_body(meta, slug)
+    return _fill_template_body(raw, meta, slug=slug)
+
+
+def render_note(
+    meta: dict,
+    *,
+    vault_root: Path,
+    slug: str,
+    bare_body: bool = False,
+) -> str:
+    body = "" if bare_body else render_body(vault_root, meta, slug=slug)
     dumped = yaml.dump(
         meta,
         default_flow_style=False,
@@ -280,6 +400,9 @@ def plan_new_note(
     authority: str | None = None,
     inbox_capture: bool = False,
     bare_body: bool = False,
+    subject: str | None = None,
+    use: str | None = None,
+    sides: list[str] | tuple[str, ...] | None = None,
 ) -> NewNotePlan:
     slug = slugify(slug)
     if not SLUG_RE.match(slug) and not index:
@@ -329,6 +452,9 @@ def plan_new_note(
         to_id=to_id,
         authority=authority,
         inbox_capture=inbox_capture,
+        subject=subject,
+        use=use,
+        sides=sides,
     )
 
     _, err = validate_frontmatter(meta)
@@ -336,7 +462,12 @@ def plan_new_note(
         raise ValueError(f"scaffold failed validation: {err}")
 
     absolute = vault_root / rel
-    content = render_note(meta, bare_body=bare_body)
+    content = render_note(
+        meta,
+        vault_root=vault_root,
+        slug=slug_for_meta,
+        bare_body=bare_body,
+    )
     return NewNotePlan(relative=rel, absolute=absolute, meta=meta, content=content)
 
 

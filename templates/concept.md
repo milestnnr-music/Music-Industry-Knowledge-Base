@@ -10,6 +10,8 @@ territory: global
 status: draft
 sources: []
 related: []
+subject: concept/composition
+use: concept/reproduction
 last-updated: {{date:YYYY-MM-DD}}
 ---
 

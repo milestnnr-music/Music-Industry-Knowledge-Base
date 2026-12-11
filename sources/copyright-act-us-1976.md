@@ -6,7 +6,7 @@ first-order: sources
 second-order: definitional
 aliases:
   - source/copyright-act-us-1976
-  - Copyright Act 1976
+  - Copyright Act
 territory: US
 authority: definitional
 url: https://www.copyright.gov/title17/

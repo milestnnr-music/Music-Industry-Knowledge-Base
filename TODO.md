@@ -1,21 +1,28 @@
 General TODO board:
 ---
 **Organizational**
-- Evaluate schema and types
-    - [done] Add 'uses' and types of music to the type system
-    - [done] Evaluate 'enforcement level' type schema
-    - [done] Evaluate when 'music usage' is required in notes
+- Start canonicalizing terms
+    - Making a distinction between strict legal definitions and common terms
+
+- Make sure sources folder has separations between definitions
+    - Add some type which is regular -- not definition or speculation, but something in between
 
 **Code**
-- [done] Scaffold new notes with correct headings from ./templates (`vault new`)
-- [done] Edges need to have a valid edge-type when being validated, make edge-types a strict enumerated data type
-- [done] Music usage (`subject`, `use`, `sides`) is required on rights notes and on license or payment edges
-- [done] Every edge records `enforcement` (`negociated`, `required`, `regular`, or `standard`). `vault validate` requires it. `vault new` does not ask for it.
-- Summarizing recent commits and major changes into 1 changelog item - once per day/editing session, very general updates
+- Summarizing recent commits and major changes into 1 changelog item - once per day/editing session, very general updates (put it into a table rather than just text? make sure it's in order!)
 - Have the option for second-order types to be optional for folders that don't need them - sources or uses etc.
 - Remove duplication in sources: second-order and authority
+- Someway to refer to statutes of laws in line? 
+    - Either adding certain text as files in the vault and linking to them?
 
 **Adding information**
+
+- Fill out the uses and enforcement types more
+
+- Adding definitions defining the central split between composition and recording
+
+- Adding definitive/authoritative sources on legal definitions and typical licences and contracts
+    - Appropriate sections of the Copyright Act of 76
+    - Appropriate case law
 
 - Adding entities
     - Start with organizations
@@ -24,10 +31,6 @@ General TODO board:
 
 - Adding types of licences of use and remuneration
     - Who is licensee/licensor
-
-- Adding definitions defining the central split between composition and recording
-
-- Adding definitive/authoritative sources on legal definitions and typical licences and contracts
 
 - Adding relationships as 'edges', adding those edges to networks
 
@@ -47,6 +50,9 @@ Uses name which copyrights they apply to. Rights notes and license or payment ed
 
 0.3.0 - DONE
 Every action records one enforcement mode. Validate requires the field. New notes leave it for the author to fill in.
+
+0.3.1 - PLANNED
+Simplying the `vault new` command to streamline note creation for human users.
 
 ...
 

@@ -1,6 +1,6 @@
 ---
 id: concept/composition
-title: Composition (musical work)
+title: Composition
 kind: concept
 first-order: objects
 second-order: digital
@@ -13,13 +13,16 @@ sources: []
 related:
   - concept/mechanical-royalty
   - concept/sound-recording
+  - source/copyright-act-us-1976
 last-updated: 2026-12-07
 ---
 
-# Composition (musical work)
+# Composition 
 
 The underlying song: melody, harmony, and lyrics (and sometimes arrangement elements where protected), as distinct from a particular [[concept/sound-recording|sound recording]] fixation of that work.
 
+Per the [[source/copyright-act-us-1976|Copyright Act]], this is called a 'musical work'. (17 U.S.C. § 102)
+
 ## Changelog
 
-- 2026-12-07 — Stub for mechanical royalty chain linking.
+- 2026-12-07 — Stub for [[concept/mechanical-royalty|mechanical royalty]] chain linking.

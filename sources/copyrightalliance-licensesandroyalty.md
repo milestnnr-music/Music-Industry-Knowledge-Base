@@ -9,7 +9,13 @@ aliases:
 territory: US
 status: draft
 sources: []
-related: []
+related:
+  - concept/composition
+  - concept/performance
+  - concept/reproduction
+  - concept/sound-recording
+  - moc/entities-organizations
+  - moc/uses
 last-updated: '2026-12-11'
 authority: definitional
 url: 'https://copyrightalliance.org/music-licenses-and-royalties/'
@@ -30,13 +36,12 @@ last-checked: '2026-12-11'
 
 ## Takeaways
 
-1. All copyrights split into two parts, recording and composition
-2. Public performance is one use, only applies to recordings
-3. Mechanical reproduction could either be reproducing or distributing specific master recordings or re-recordings of existing compositions
-4. Using music in AV stuff requires a master recording license (recording) and a Sync licence (composition)
-5. Certain organizations administer special subsets of these uses
+1. All copyrights split into two parts, recording and [[concept/composition|composition]]
+2. [[concept/performance|Public performance]] is one use, only applies to recordings
+3. Mechanical [[concept/reproduction|reproduction]] could either be reproducing or distributing specific master recordings or re-recordings of existing compositions
+4. Using music in AV stuff requires a [[concept/sound-recording|master recording]] license (recording) and a sync licence ([[concept/composition|composition]])
+5. Certain [[moc/entities-organizations|organizations]] administer special subsets of these [[moc/uses|uses]]
 
 ## Changelog
 
-- 2026-12-11 — Set `authority` to `definitional`. `authoritiative` is not an authority value.
-- 2026-12-11 — Created from source template.
+- 2026-12-11 — Initial note.

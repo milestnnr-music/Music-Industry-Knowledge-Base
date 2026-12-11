@@ -23,10 +23,12 @@ exclude:
     - .vault/
     - .venv/
 
-# Not a path rule. Licenses and payments share actions/associative/ with other edge types.
+# Not a path rule. `require` applies to every edge. `require-when` applies only
+# to the edge types listed in `when-edge-type`.
 edge-requirements:
+  require: [enforcement]
   when-edge-type: [licenses, pays]
-  require: [subject, use]
+  require-when: [subject, use]
 
 rules:
   - match: "actions/associative/*.md"
@@ -105,6 +107,16 @@ rules:
   - match: "jargon/*/*.md"
     first-order: jargon
     second-order_from_segment: 2
+    kinds: [concept]
+
+  - match: "enforcements/_index.md"
+    first-order: enforcements
+    second-order: mode
+    kinds: [moc]
+
+  - match: "enforcements/*.md"
+    first-order: enforcements
+    second-order: mode
     kinds: [concept]
 
   - match: "enforcements/*/*.md"

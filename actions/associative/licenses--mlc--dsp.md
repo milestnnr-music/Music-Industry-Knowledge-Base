@@ -17,6 +17,7 @@ from: entity/mechanical-licensing-collective
 to: entity/digital-service-provider
 subject: concept/composition
 use: concept/reproduction
+enforcement: concept/required
 ---
 # The MLC issues blanket licenses to Digital Service Providers
 
@@ -24,5 +25,5 @@ use: concept/reproduction
 
 ## Changelog
 
-- 2026-12-11 — Recorded subject composition and use reproduction.
+- 2026-12-11 — Recorded subject composition, use reproduction, and enforcement `concept/required` (statutory mandate).
 - 2026-12-09 — Initial note.

@@ -26,7 +26,7 @@ Paths (where a file lives) and **`id`** (stable graph identity) are related but 
 - [schema/rules.yaml](../schema/rules.yaml)
   - Add, update, or remove `match` rules (**first match wins**—list **more specific** patterns above generic ones).
   - Set `first-order`, `second-order` or `second-order_from_segment`, and allowed `kinds`.
-  - `require` on a path rule, and top-level `edge-requirements`, are enforced.
+  - `require` on a path rule, and top-level `edge-requirements`, are enforced. `edge-requirements.require` applies to every edge. `edge-requirements.require-when` applies to the edge types in `when-edge-type`.
   - Remove catch-all rules that still allow folders you intend to retire.
 - Verify placement before bulk moves:
 

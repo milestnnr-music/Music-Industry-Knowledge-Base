@@ -63,7 +63,14 @@ LEGAL_SUBJECT_IDS = (
     "concept/composition",
     "concept/sound-recording",
 )
+ENFORCEMENT_IDS = (
+    "concept/negociated",
+    "concept/required",
+    "concept/regular",
+    "concept/standard",
+)
 _LEGAL_SUBJECTS = frozenset(LEGAL_SUBJECT_IDS)
+_ENFORCEMENT_IDS = frozenset(ENFORCEMENT_IDS)
 _LICENSE_OR_PAY = frozenset({EdgeType.licenses, EdgeType.pays})
 
 
@@ -99,6 +106,7 @@ class NoteFrontmatter(BaseModel):
     subject: str | None = None
     use: str | None = None
     sides: list[str] | None = None
+    enforcement: str | None = None
     since: str | int | None = None
     until: str | int | None = None
     authority: Authority | None = None
@@ -227,6 +235,21 @@ class NoteFrontmatter(BaseModel):
             present.append("sides")
         if present:
             raise ValueError(f"{', '.join(present)} not allowed on this note")
+        return self
+
+    @model_validator(mode="after")
+    def enforcement_rules(self) -> NoteFrontmatter:
+        # Presence on an edge is checked by vault validate, not here, so
+        # `vault new` can write an edge without an --enforcement flag.
+        if self.kind != Kind.edge:
+            if self.enforcement:
+                raise ValueError("enforcement is only allowed on edges")
+            return self
+        if self.enforcement is not None and self.enforcement not in _ENFORCEMENT_IDS:
+            raise ValueError(
+                "enforcement must be concept/negociated, concept/required, "
+                f"concept/regular, or concept/standard, got {self.enforcement!r}"
+            )
         return self
 
 

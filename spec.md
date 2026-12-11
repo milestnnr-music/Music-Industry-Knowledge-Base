@@ -236,6 +236,10 @@ A decision enscribed in a regulation that is created by a regulatory entity
 
 A decision enscribed by common industry or social practice
 
+#### Standard
+
+A decision enscribed by a technical standard. The particular standard is a note under `standards/`. The action records only that the mediation is a standard.
+
 ---
 
 ## Networks
@@ -376,10 +380,14 @@ And then entering in more specific types:
     /executive
 /uses
     /activity
+/enforcements
+    /mode
 
 etc.
 
 A use (folder `/uses`, second-order `activity`) lists which subjects that activity can attach to (`concept/composition`, `concept/sound-recording`, or both). A right, or a license or payment action, names one `subject` and one `use`. The industry name stays on the rights note. The activity stays on the use note.
+
+Every action names one enforcement mode (`concept/negociated`, `concept/required`, `concept/regular`, or `concept/standard`). The contract, regulation, or technical standard that carries it stays a source or a related note.
 
 
 ## Representing Relationships

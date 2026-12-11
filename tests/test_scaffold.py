@@ -274,6 +274,7 @@ def test_new_collects_for_edge_omits_subject() -> None:
     )
     assert "subject" not in plan.meta
     assert "use" not in plan.meta
+    assert "enforcement" not in plan.meta
     note, err = validate_frontmatter(plan.meta)
     assert err is None
     assert note is not None

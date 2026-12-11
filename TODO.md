@@ -3,14 +3,14 @@ General TODO board:
 **Organizational**
 - Evaluate schema and types
     - [done] Add 'uses' and types of music to the type system
-    - Evaluate 'enforcement level' type schema
+    - [done] Evaluate 'enforcement level' type schema
     - [done] Evaluate when 'music usage' is required in notes
 
 **Code**
 - [done] Scaffold new notes with correct headings from ./templates (`vault new`)
 - [done] Edges need to have a valid edge-type when being validated, make edge-types a strict enumerated data type
 - [done] Music usage (`subject`, `use`, `sides`) is required on rights notes and on license or payment edges
-- Enforcement level still needs to be implemented as an attribute once its schema is settled
+- [done] Every edge records `enforcement` (`negociated`, `required`, `regular`, or `standard`). `vault validate` requires it. `vault new` does not ask for it.
 - Summarizing recent commits and major changes into 1 changelog item - once per day/editing session, very general updates
 - Have the option for second-order types to be optional for folders that don't need them - sources or uses etc.
 - Remove duplication in sources: second-order and authority
@@ -45,8 +45,8 @@ General scaffolding and basic tools
 0.2.0 - DONE
 Uses name which copyrights they apply to. Rights notes and license or payment edges record `subject` and `use`. Edge types are a closed enum.
 
-0.3.0 - IN PROGRESS
-Enforcement level as a required attribute on the actions that need it
+0.3.0 - DONE
+Every action records one enforcement mode. Validate requires the field. New notes leave it for the author to fill in.
 
 ...
 

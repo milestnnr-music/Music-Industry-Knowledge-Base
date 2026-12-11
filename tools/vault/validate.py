@@ -22,6 +22,7 @@ REF_FIELDS = (
     "subject",
     "use",
     "sides",
+    "enforcement",
 )
 
 
@@ -64,6 +65,8 @@ def _collect_ref_ids(note: NoteFrontmatter) -> list[tuple[str, str]]:
         pairs.append(("subject", note.subject))
     if note.use:
         pairs.append(("use", note.use))
+    if note.enforcement:
+        pairs.append(("enforcement", note.enforcement))
     for side in note.sides or []:
         pairs.append(("sides", side))
     return pairs
@@ -176,6 +179,22 @@ def validate_vault(
                         rel,
                         f"subject {note.subject!r} is not allowed by {note.use} "
                         f"(sides: {allowed})",
+                        "error",
+                    )
+                )
+
+        for rel, note, _ in parsed_notes:
+            if not note.enforcement:
+                continue
+            target = notes_by_id.get(note.enforcement)
+            if target is None:
+                continue
+            if target.first_order != "enforcements":
+                result.issues.append(
+                    Issue(
+                        rel,
+                        f"enforcement {note.enforcement!r} does not point at an "
+                        f"enforcements note (first-order is {target.first_order!r})",
                         "error",
                     )
                 )

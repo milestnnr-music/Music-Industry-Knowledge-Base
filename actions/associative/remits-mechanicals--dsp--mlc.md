@@ -11,6 +11,7 @@ from: entity/digital-service-provider
 to: entity/mechanical-licensing-collective
 subject: concept/composition
 use: concept/reproduction
+enforcement: concept/required
 territory: US
 status: draft
 sources:
@@ -42,5 +43,5 @@ When `networks/monetary.md` exists, this edge should appear on the listener → 
 
 ## Changelog
 
-- 2026-12-11 — Recorded subject composition and use reproduction.
+- 2026-12-11 — Recorded subject composition, use reproduction, and enforcement `concept/required` (statutory remittance).
 - 2026-12-07 — Edge stub created for worked example chain.

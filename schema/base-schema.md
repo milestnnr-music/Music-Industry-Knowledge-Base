@@ -45,7 +45,7 @@ Additional required fields:
 | `edge-type`   | enum   | `regulates`, `licenses`, `collects-for`, `owns`, `pays`, `partners-with` |
 | `from`        | string | `id` of source node                                                      |
 | `to`          | string | `id` of target node                                                      |
-| `enforcement` | enum   | How the relationship or action is mediated; `negociated`, `required`, `regular`                           |
+| `enforcement` | id     | How the action is mediated. One of `concept/negociated`, `concept/required`, `concept/regular`, `concept/standard`. `vault validate` errors when it is missing. `vault new` does not ask for it. |
 
 Optional:
 
@@ -94,6 +94,12 @@ On a use (`first-order: uses`, `kind: concept`), require `sides` instead. Do not
 A rights note or a license/payment edge is invalid if its `subject` is not in the referenced use's `sides`.
 
 On every other note, `subject`, `use`, and `sides` are forbidden. `edge-type` stays `regulates`, `licenses`, `collects-for`, `owns`, `pays`, `partners-with`.
+
+### Enforcement
+
+Every edge records one `enforcement` id. The note it points at has `first-order: enforcements`. Any other note that sets `enforcement` is invalid. A value outside the four ids is invalid.
+
+`vault new` writes an edge without this field. `vault validate` reports the field missing until it is filled in.
 
 ## Linking
 

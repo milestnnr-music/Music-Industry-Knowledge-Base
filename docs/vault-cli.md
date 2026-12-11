@@ -81,9 +81,9 @@ Hooks run `vault validate` on commit.
 
 ## What is checked
 
-1. **Frontmatter** (Pydantic): required fields per `kind`, `territory` rules, `edge`/`source` extensions, conditional `subject` / `use` / `sides`, `id` in `aliases`, id prefix conventions.
-2. **Path rules**: `first-order`, `second-order`, and allowed `kind` for the file path. `require` on the matched rule, and top-level `edge-requirements`, are enforced.
-3. **References**: `related`, `sources`, `implements`, `from`, `to`, `subject`, `use`, and each `sides` entry point at existing `id`s. `use` must be a uses note, and `subject` must be one of that use's `sides`.
+1. **Frontmatter** (Pydantic): required fields per `kind`, `territory` rules, `edge`/`source` extensions, conditional `subject` / `use` / `sides`, `id` in `aliases`, id prefix conventions. An `enforcement` value, when present, must be one of the four mode ids, and only an edge may carry it.
+2. **Path rules**: `first-order`, `second-order`, and allowed `kind` for the file path. `require` on the matched rule, and top-level `edge-requirements`, are enforced. Every edge must have `enforcement`. License and payment edges must also have `subject` and `use`.
+3. **References**: `related`, `sources`, `implements`, `from`, `to`, `subject`, `use`, `enforcement`, and each `sides` entry point at existing `id`s. `use` must be a uses note, and `subject` must be one of that use's `sides`. `enforcement` must be an enforcements note.
 4. **Warnings**: missing frontmatter, unmatched path rules, missing `## Changelog`.
 
 ### `vault new`
@@ -112,6 +112,8 @@ Pass either `-f` / `--folder` or `-p` / `--path`. The other flags below are requ
 | `--root PATH` | Optional. Vault root. Default is the repository root. |
 
 `vault new` checks this note's frontmatter before writing. It does not read the rest of the vault, so a `use` id that does not exist, or a `subject` the use does not allow, is caught later by `vault validate`.
+
+An edge is written without `enforcement`. There is no flag for it. Add the field on the note, using `concept/negociated`, `concept/required`, `concept/regular`, or `concept/standard`. `vault validate` errors until that field is present and points at an enforcements note.
 
 **Rights note.** `--subject` and `--use` are required.
 

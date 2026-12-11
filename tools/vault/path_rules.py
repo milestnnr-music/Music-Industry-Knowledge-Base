@@ -79,16 +79,18 @@ def check_required_fields(metadata: dict, rule: dict) -> list[str]:
 def check_edge_requirements(metadata: dict, rules_doc: dict) -> list[str]:
     """Top-level `edge-requirements` block (not a path rule)."""
     block = rules_doc.get("edge-requirements") or {}
-    when = block.get("when-edge-type") or []
     if metadata.get("kind") != "edge":
-        return []
-    edge_type = metadata.get("edge-type")
-    if edge_type not in when:
         return []
     errors: list[str] = []
     for key in block.get("require") or []:
         if _blank(metadata.get(key)):
-            errors.append(
-                f"edge-requirements requires {key!r} when edge-type is {edge_type!r}"
-            )
+            errors.append(f"edge-requirements requires {key!r}")
+    edge_type = metadata.get("edge-type")
+    when = block.get("when-edge-type") or []
+    if edge_type in when:
+        for key in block.get("require-when") or []:
+            if _blank(metadata.get(key)):
+                errors.append(
+                    f"edge-requirements requires {key!r} when edge-type is {edge_type!r}"
+                )
     return errors

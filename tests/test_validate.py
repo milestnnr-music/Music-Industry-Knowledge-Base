@@ -256,6 +256,126 @@ def test_use_must_point_at_a_uses_note(tmp_path: Path) -> None:
     )
 
 
+def test_edge_missing_enforcement_fails(tmp_path: Path) -> None:
+    text = _note(
+        "edge/bare-rule",
+        "Bare rule",
+        "edge",
+        "actions",
+        "associative",
+        extra="edge-type: regulates\nfrom: entity/a\nto: entity/b\n",
+    )
+    _write(tmp_path, "actions/associative/regulates--a--b.md", text)
+    _, err = validate_frontmatter(
+        {
+            "id": "edge/bare-rule",
+            "title": "Bare rule",
+            "kind": "edge",
+            "first-order": "actions",
+            "second-order": "associative",
+            "aliases": ["edge/bare-rule"],
+            "territory": "US",
+            "status": "draft",
+            "sources": [],
+            "related": [],
+            "last-updated": "2026-12-11",
+            "edge-type": "regulates",
+            "from": "entity/a",
+            "to": "entity/b",
+        }
+    )
+    assert err is None
+    result = validate_vault(tmp_path)
+    assert not result.ok
+    assert any(
+        "edge-requirements requires 'enforcement'" in message
+        for message in _messages(result, "actions/associative/regulates--a--b.md")
+    )
+
+
+def test_edge_rejects_unknown_enforcement() -> None:
+    _, err = validate_frontmatter(
+        {
+            "id": "edge/bad-mode",
+            "title": "Bad mode",
+            "kind": "edge",
+            "first-order": "actions",
+            "second-order": "associative",
+            "aliases": ["edge/bad-mode"],
+            "territory": "US",
+            "status": "draft",
+            "sources": [],
+            "related": [],
+            "last-updated": "2026-12-11",
+            "edge-type": "regulates",
+            "from": "entity/a",
+            "to": "entity/b",
+            "enforcement": "concept/habit",
+        }
+    )
+    assert err is not None
+    assert "enforcement must be" in err
+
+
+def test_non_edge_rejects_enforcement() -> None:
+    _, err = validate_frontmatter(
+        {
+            "id": "concept/tagged-mode",
+            "title": "Tagged",
+            "kind": "concept",
+            "first-order": "objects",
+            "second-order": "digital",
+            "aliases": ["concept/tagged-mode"],
+            "territory": "global",
+            "status": "draft",
+            "sources": [],
+            "related": [],
+            "last-updated": "2026-12-11",
+            "enforcement": "concept/required",
+        }
+    )
+    assert err is not None
+    assert "only allowed on edges" in err
+
+
+def test_edge_with_enforcement_passes(tmp_path: Path) -> None:
+    _write(
+        tmp_path,
+        "enforcements/required.md",
+        _note("concept/required", "Required", "concept", "enforcements", "mode"),
+    )
+    _write(
+        tmp_path,
+        "enforcements/negociated.md",
+        _note(
+            "concept/negociated",
+            "Negociated",
+            "concept",
+            "enforcements",
+            "mode",
+        ),
+    )
+    _write(
+        tmp_path,
+        "actions/associative/regulates--negociated--required.md",
+        _note(
+            "edge/regulates-example",
+            "Regulates",
+            "edge",
+            "actions",
+            "associative",
+            extra=(
+                "edge-type: regulates\n"
+                "from: concept/negociated\n"
+                "to: concept/required\n"
+                "enforcement: concept/required\n"
+            ),
+        ),
+    )
+    result = validate_vault(tmp_path)
+    assert result.ok, [f"{i.relative}: {i.message}" for i in result.errors]
+
+
 def test_non_rights_note_rejects_subject(tmp_path: Path) -> None:
     _write(
         tmp_path,

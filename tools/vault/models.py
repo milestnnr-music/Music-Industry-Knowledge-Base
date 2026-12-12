@@ -13,6 +13,7 @@ ID_PREFIX_BY_KIND = {
     "example": "example/",
     "edge": "edge/",
     "source": "source/",
+    "provision": "provision/",
     "moc": "moc/",
 }
 
@@ -23,6 +24,7 @@ class Kind(str, Enum):
     example = "example"
     edge = "edge"
     source = "source"
+    provision = "provision"
     moc = "moc"
 
 
@@ -112,6 +114,8 @@ class NoteFrontmatter(BaseModel):
     authority: Authority | None = None
     url: str | None = None
     last_checked: str | None = Field(default=None, alias="last-checked")
+    instrument: str | None = None
+    provisions: list[str] | None = None
     implements: str | None = None
     effective: str | None = None
     ceases: str | None | Literal["null"] = None
@@ -123,9 +127,9 @@ class NoteFrontmatter(BaseModel):
     def lists(cls, value: Any) -> list:
         return _coerce_list(value)
 
-    @field_validator("sides", mode="before")
+    @field_validator("sides", "provisions", mode="before")
     @classmethod
-    def sides_list(cls, value: Any) -> list | None:
+    def optional_lists(cls, value: Any) -> list | None:
         if value is None:
             return None
         if isinstance(value, list):
@@ -170,6 +174,17 @@ class NoteFrontmatter(BaseModel):
 
         if self.kind == Kind.source and self.authority is None:
             raise ValueError("source notes require authority")
+
+        if self.kind == Kind.provision:
+            if not self.instrument or not str(self.instrument).strip():
+                raise ValueError("provision notes require instrument")
+            if not self.last_checked:
+                raise ValueError("provision notes require last-checked")
+        elif self.instrument is not None:
+            raise ValueError("instrument is only allowed on provision notes")
+
+        if self.provisions is not None and self.kind != Kind.source:
+            raise ValueError("provisions is only allowed on source notes")
 
         if self.id.startswith("entity/"):
             if self.kind not in (Kind.concept, Kind.example):

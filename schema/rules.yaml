@@ -129,6 +129,12 @@ rules:
     second-order_from_segment: 2
     kinds: [moc]
 
+  - match: "sources/provisions/*.md"
+    first-order: sources
+    second-order: provisions
+    kinds: [provision]
+    require: [instrument]
+
   - match: "sources/*.md"
     first-order: sources
     kinds: [source, moc]

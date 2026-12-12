@@ -164,7 +164,12 @@ def default_territory(kind: str, *, inbox_raw: bool = False) -> str:
         return "global"
     if inbox_raw:
         return "US"
-    if kind in (Kind.example.value, Kind.edge.value, Kind.source.value):
+    if kind in (
+        Kind.example.value,
+        Kind.edge.value,
+        Kind.source.value,
+        Kind.provision.value,
+    ):
         return "US"
     return "global"
 
@@ -264,6 +269,9 @@ def build_frontmatter(
     if kind == Kind.source.value:
         meta["authority"] = authority or "definitional"
         meta["url"] = ""
+        meta["last-checked"] = _today()
+
+    if kind == Kind.provision.value:
         meta["last-checked"] = _today()
 
     if inbox_raw:

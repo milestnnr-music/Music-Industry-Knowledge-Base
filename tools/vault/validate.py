@@ -4,7 +4,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from vault.discover import iter_note_paths, load_rules
-from vault.models import NoteFrontmatter, validate_frontmatter
+from vault.models import Kind, NoteFrontmatter, validate_frontmatter
 from vault.parse import parse_note
 from vault.path_rules import (
     check_edge_requirements,
@@ -23,6 +23,8 @@ REF_FIELDS = (
     "use",
     "sides",
     "enforcement",
+    "instrument",
+    "provisions",
 )
 
 
@@ -69,6 +71,10 @@ def _collect_ref_ids(note: NoteFrontmatter) -> list[tuple[str, str]]:
         pairs.append(("enforcement", note.enforcement))
     for side in note.sides or []:
         pairs.append(("sides", side))
+    if note.instrument:
+        pairs.append(("instrument", note.instrument))
+    for provision_id in note.provisions or []:
+        pairs.append(("provisions", provision_id))
     return pairs
 
 
@@ -198,5 +204,48 @@ def validate_vault(
                         "error",
                     )
                 )
+
+        for rel, note, _ in parsed_notes:
+            if not note.instrument:
+                continue
+            target = notes_by_id.get(note.instrument)
+            if target is None:
+                continue
+            if target.kind != Kind.source:
+                result.issues.append(
+                    Issue(
+                        rel,
+                        f"instrument {note.instrument!r} does not point at a source note "
+                        f"(kind is {target.kind.value!r})",
+                        "error",
+                    )
+                )
+
+        for rel, note, _ in parsed_notes:
+            if note.kind != Kind.source or not note.provisions:
+                continue
+            for provision_id in note.provisions:
+                target = notes_by_id.get(provision_id)
+                if target is None:
+                    continue
+                if target.kind != Kind.provision:
+                    result.issues.append(
+                        Issue(
+                            rel,
+                            f"provisions {provision_id!r} does not point at a "
+                            f"provision note (kind is {target.kind.value!r})",
+                            "error",
+                        )
+                    )
+                    continue
+                if target.instrument != note.id:
+                    result.issues.append(
+                        Issue(
+                            rel,
+                            f"provisions {provision_id!r} instrument is "
+                            f"{target.instrument!r}, expected {note.id!r}",
+                            "error",
+                        )
+                    )
 
     return result

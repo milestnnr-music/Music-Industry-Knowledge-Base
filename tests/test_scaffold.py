@@ -5,7 +5,15 @@ import pytest
 
 from vault.models import validate_frontmatter
 from vault.path_rules import check_path_rule, find_matching_rule
-from vault.scaffold import get_placement, plan_new_note, probe_relative
+from vault.scaffold import (
+    build_frontmatter,
+    default_id,
+    default_territory,
+    get_placement,
+    plan_new_note,
+    probe_relative,
+    render_body,
+)
 from vault.discover import load_rules
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -296,6 +304,59 @@ def test_new_use_defaults_both_sides() -> None:
     ]
     note, err = validate_frontmatter(plan.meta)
     assert err is None
+
+
+def test_provision_scaffold_sets_last_checked_without_instrument() -> None:
+    placement = get_placement("sources/provisions")
+    assert placement is not None
+    assert placement.allowed_kinds == ["provision"]
+    assert placement.first_order == "sources"
+    assert placement.second_order == "provisions"
+    assert placement.default_kind() == "provision"
+
+    relative = "sources/provisions/17-usc-102.md"
+    assert default_id("provision", "17-usc-102", relative) == "provision/17-usc-102"
+    assert default_territory("provision") == "US"
+
+    meta = build_frontmatter(
+        relative=relative,
+        kind="provision",
+        slug="17-usc-102",
+    )
+    assert meta["id"] == "provision/17-usc-102"
+    assert meta["first-order"] == "sources"
+    assert meta["second-order"] == "provisions"
+    assert meta["territory"] == "US"
+    assert meta["status"] == "draft"
+    assert meta["last-checked"] == date.today().isoformat()
+    assert "instrument" not in meta
+    assert "authority" not in meta
+    assert "subject" not in meta
+    assert "provisions" not in meta
+
+    body = render_body(ROOT, meta, slug="17-usc-102")
+    assert "Enacted text." in body
+    assert "## Amendments" in body
+    assert "[^1]: Footnote." in body
+    assert "## Changelog" in body
+    assert f"{date.today().isoformat()} — Created from provision template." in body
+    assert "REPLACE Title" not in body
+
+
+def test_provisions_path_rule_precedes_sources_glob() -> None:
+    placement = get_placement("sources")
+    assert placement is not None
+    assert placement.allowed_kinds == ["source", "moc"]
+    rules = load_rules()["rules"]
+    provision_rule = find_matching_rule("sources/provisions/17-usc-102.md", rules)
+    assert provision_rule is not None
+    assert provision_rule["kinds"] == ["provision"]
+    assert provision_rule["second-order"] == "provisions"
+    assert provision_rule["require"] == ["instrument"]
+    source_rule = find_matching_rule("sources/copyright-act-us-1976.md", rules)
+    assert source_rule is not None
+    assert "source" in source_rule["kinds"]
+    assert "provision" not in source_rule["kinds"]
 
 
 def test_new_use_index_omits_sides() -> None:

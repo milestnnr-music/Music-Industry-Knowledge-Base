@@ -8,7 +8,7 @@ Every vault note uses YAML frontmatter. Stable **`id`** values are path-like ide
 |-------|------|-------------|
 | `id` | string | Stable identifier; never change without a redirect note |
 | `title` | string | Human-readable title |
-| `kind` | enum | `concept` \| `example` \| `edge` \| `moc` \| `source` |
+| `kind` | enum | `concept` \| `example` \| `edge` \| `moc` \| `source` \| `provision` |
 | `first-order` | string | Top-level type folder (e.g. `rights`, `entities`, `actions`) |
 | `second-order` | string | Sub-type (e.g. `monetary`, `executive` under `rights/`, or `associative` under `actions/`) |
 | `aliases` | list | Alternate link targets and search terms |
@@ -66,6 +66,17 @@ Additional fields:
 | `authority` | `historical` \| `definitional` \| `speculative` \| `feed` |
 | `url` | Canonical link if applicable |
 | `last-checked` | `YYYY-MM-DD` |
+| `provisions` | Optional list of `provision` ids for numbered units of this instrument |
+
+### `provision`
+
+One numbered unit of enacted text. A U.S. Code section now; a CFR section later. Path: `sources/provisions/{slug}.md`. Id: `provision/{slug}` (for example `provision/17-usc-102`).
+
+`instrument` points at the `source` reading note for the whole instrument. `last-checked` is the retrieval date (`YYYY-MM-DD`). Both are required. `authority` is not required. Territory is the territory of the text (`US` for the U.S. Code). `status: draft` is allowed.
+
+The body is the enacted text, then `## Amendments`, then footnote definitions, then `## Changelog`.
+
+A `source` note may list those ids in `provisions`. Each id must be a `provision` whose `instrument` is that source. `provisions` is optional, and it is allowed only on `source` notes. `instrument` is allowed only on `provision` notes.
 
 ### Regulations and scheduled change (when `first-order: regulations`)
 
@@ -113,7 +124,7 @@ vault link slug --write
 
 ## Templates
 
-Body headings live in [`../templates/`](../templates/): `concept.md`, `example.md`, `edge.md`, `source.md`. `vault new` copies that body into the new note and fills the title, date, territory, and edge endpoints. Rights notes and licenses or payment edges also require `subject` and `use`. A uses note gets `sides` (both subject ids when `--sides` is omitted).
+Body headings live in [`../templates/`](../templates/): `concept.md`, `example.md`, `edge.md`, `source.md`, `provision.md`. `vault new` copies that body into the new note and fills the title, date, territory, and edge endpoints. Rights notes and licenses or payment edges also require `subject` and `use`. A uses note gets `sides` (both subject ids when `--sides` is omitted).
 
 Worked chain demonstrating all four kinds: see [`../example_item.md`](../example_item.md).
 

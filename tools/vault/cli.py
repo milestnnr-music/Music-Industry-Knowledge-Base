@@ -10,7 +10,7 @@ from vault.scaffold import get_placement, plan_new_note, probe_relative, write_n
 from vault.validate import validate_vault
 
 _DEFAULT_ROOT = Path(__file__).resolve().parents[2]
-_KINDS = ["concept", "example", "edge", "source", "moc"]
+_KINDS = ["concept", "example", "edge", "source", "moc", "provision"]
 
 
 @click.group()
@@ -270,6 +270,96 @@ def link_cmd(path: str, do_write: bool, root: Path) -> None:
     if do_write and outcome.changed:
         outcome.path.write_text(outcome.updated, encoding="utf-8")
         click.echo(f"updated {outcome.relative}")
+
+
+@main.command("sync")
+@click.argument("instrument_id")
+@click.option(
+    "--root",
+    type=click.Path(exists=True, file_okay=False, path_type=Path),
+    default=_DEFAULT_ROOT,
+    help="Vault root directory",
+)
+@click.option(
+    "--cache",
+    type=click.Path(file_okay=False, path_type=Path),
+    default=None,
+    help="Directory for the downloaded U.S. Code XML (default .vault/usc)",
+)
+def sync_cmd(instrument_id: str, root: Path, cache: Path | None) -> None:
+    """Write or refresh the provision notes listed on an instrument source note.
+
+    The note's provisions list holds ids such as provision/17-usc-115. The code
+    token in the id selects the fetcher. Only usc is implemented.
+    """
+    from datetime import date
+
+    from vault.parse import parse_note
+    from vault.provision import (
+        ProvisionError,
+        fetch_title_xml,
+        parse_provision_id,
+        write_provision,
+    )
+    from vault.validate import validate_vault
+
+    result = validate_vault(root, check_refs=False, check_changelog=False)
+    relative = result.ids.get(instrument_id)
+    if relative is None:
+        click.echo(f"error: unknown instrument {instrument_id}", err=True)
+        sys.exit(1)
+
+    parsed = parse_note(root / relative, root)
+    if parsed is None:
+        click.echo(f"error: {relative} has no frontmatter", err=True)
+        sys.exit(1)
+    raw = parsed.metadata.get("provisions") or []
+    provisions = raw if isinstance(raw, list) else [raw]
+    provisions = [str(item) for item in provisions if str(item).strip()]
+    if not provisions:
+        click.echo(f"error: {instrument_id} has no provisions list", err=True)
+        sys.exit(1)
+
+    parsed_ids: list[tuple[str, str, int, str]] = []
+    for provision_id in provisions:
+        try:
+            code, title, section = parse_provision_id(provision_id)
+        except (ValueError, ProvisionError) as exc:
+            click.echo(f"error: {provision_id}: {exc}", err=True)
+            sys.exit(1)
+        if code != "usc":
+            click.echo(
+                f"error: {provision_id}: no fetcher for code {code!r}",
+                err=True,
+            )
+            sys.exit(1)
+        parsed_ids.append((provision_id, code, title, section))
+
+    cache_dir = cache or (root / ".vault" / "usc")
+    today = date.today().isoformat()
+    xml_by_title: dict[int, Path] = {}
+    for title in sorted({item[2] for item in parsed_ids}):
+        try:
+            xml_by_title[title] = fetch_title_xml(title, cache_dir=cache_dir)
+        except (ProvisionError, OSError) as exc:
+            click.echo(f"error: title {title}: {exc}", err=True)
+            sys.exit(1)
+
+    for provision_id, _code, title, _section in parsed_ids:
+        try:
+            outcome = write_provision(
+                root,
+                xml_by_title[title],
+                provision_id,
+                instrument_id,
+                today,
+            )
+        except (ProvisionError, ValueError) as exc:
+            click.echo(f"error: {provision_id}: {exc}", err=True)
+            sys.exit(1)
+        label = getattr(outcome, "status", None) or getattr(outcome, "action", "wrote")
+        dest = getattr(outcome, "relative", None) or getattr(outcome, "path", provision_id)
+        click.echo(f"{label} {dest}")
 
 
 def echo_diff(diff: str) -> None:

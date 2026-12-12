@@ -376,6 +376,455 @@ def test_edge_with_enforcement_passes(tmp_path: Path) -> None:
     assert result.ok, [f"{i.relative}: {i.message}" for i in result.errors]
 
 
+def _meta(
+    note_id: str,
+    kind: str,
+    first: str,
+    second: str,
+    *,
+    territory: str | None = None,
+    **extra: object,
+) -> dict:
+    if territory is None:
+        territory = "global" if kind in ("concept", "moc") else "US"
+    meta: dict = {
+        "id": note_id,
+        "title": note_id,
+        "kind": kind,
+        "first-order": first,
+        "second-order": second,
+        "aliases": [note_id],
+        "territory": territory,
+        "status": "draft",
+        "sources": [],
+        "related": [],
+        "last-updated": "2026-12-12",
+    }
+    meta.update(extra)
+    return meta
+
+
+def _source_text(
+    note_id: str, title: str, *, provisions: list[str] | None = None
+) -> str:
+    extra = "authority: definitional\n"
+    if provisions is not None:
+        extra += "provisions:\n" + "".join(f"  - {item}\n" for item in provisions)
+    return _note(note_id, title, "source", "sources", "definitional", extra=extra)
+
+
+def _provision_text(note_id: str, title: str, instrument: str) -> str:
+    extra = f"instrument: {instrument}\nlast-checked: 2026-12-12\n"
+    return _note(
+        note_id, title, "provision", "sources", "provisions", extra=extra
+    )
+
+
+def test_provision_accepts_draft_without_authority() -> None:
+    note, err = validate_frontmatter(
+        _meta(
+            "provision/17-usc-102",
+            "provision",
+            "sources",
+            "provisions",
+            instrument="source/copyright-act-us-1976",
+            **{"last-checked": "2026-12-12"},
+        )
+    )
+    assert err is None
+    assert note is not None
+    assert note.kind.value == "provision"
+    assert note.instrument == "source/copyright-act-us-1976"
+    assert note.last_checked == "2026-12-12"
+    assert note.authority is None
+    assert note.status.value == "draft"
+    assert note.territory == "US"
+
+
+@pytest.mark.parametrize("territory", ["US", "UK", "global"])
+def test_provision_territory_is_not_forced(territory: str) -> None:
+    _, err = validate_frontmatter(
+        _meta(
+            "provision/17-usc-102",
+            "provision",
+            "sources",
+            "provisions",
+            territory=territory,
+            instrument="source/copyright-act-us-1976",
+            **{"last-checked": "2026-12-12"},
+        )
+    )
+    assert err is None
+
+
+def test_provision_requires_instrument() -> None:
+    _, err = validate_frontmatter(
+        _meta(
+            "provision/17-usc-102",
+            "provision",
+            "sources",
+            "provisions",
+            **{"last-checked": "2026-12-12"},
+        )
+    )
+    assert err is not None
+    assert "provision notes require instrument" in err
+
+
+def test_provision_rejects_blank_instrument() -> None:
+    _, err = validate_frontmatter(
+        _meta(
+            "provision/17-usc-102",
+            "provision",
+            "sources",
+            "provisions",
+            instrument="  ",
+            **{"last-checked": "2026-12-12"},
+        )
+    )
+    assert err is not None
+    assert "provision notes require instrument" in err
+
+
+def test_provision_requires_last_checked() -> None:
+    _, err = validate_frontmatter(
+        _meta(
+            "provision/17-usc-102",
+            "provision",
+            "sources",
+            "provisions",
+            instrument="source/copyright-act-us-1976",
+        )
+    )
+    assert err is not None
+    assert "provision notes require last-checked" in err
+
+
+def test_provision_last_checked_is_a_date() -> None:
+    _, err = validate_frontmatter(
+        _meta(
+            "provision/17-usc-102",
+            "provision",
+            "sources",
+            "provisions",
+            instrument="source/copyright-act-us-1976",
+            **{"last-checked": "12/12/2026"},
+        )
+    )
+    assert err is not None
+    assert "YYYY-MM-DD" in err
+
+
+def test_provision_id_uses_provision_prefix() -> None:
+    _, err = validate_frontmatter(
+        _meta(
+            "source/17-usc-102",
+            "provision",
+            "sources",
+            "provisions",
+            instrument="source/copyright-act-us-1976",
+            **{"last-checked": "2026-12-12"},
+        )
+    )
+    assert err is not None
+    assert "provision/" in err
+
+
+@pytest.mark.parametrize(
+    ("kind", "first", "second", "extra"),
+    [
+        ("source", "sources", "definitional", {"authority": "definitional"}),
+        ("concept", "objects", "digital", {}),
+    ],
+)
+def test_instrument_forbidden_off_provision(
+    kind: str, first: str, second: str, extra: dict
+) -> None:
+    _, err = validate_frontmatter(
+        _meta(
+            f"{kind}/tagged",
+            kind,
+            first,
+            second,
+            instrument="source/copyright-act-us-1976",
+            **extra,
+        )
+    )
+    assert err is not None
+    assert "instrument is only allowed on provision notes" in err
+
+
+def test_provisions_string_coerces_on_source() -> None:
+    note, err = validate_frontmatter(
+        _meta(
+            "source/copyright-act-us-1976",
+            "source",
+            "sources",
+            "definitional",
+            authority="definitional",
+            provisions="provision/17-usc-102",
+        )
+    )
+    assert err is None
+    assert note is not None
+    assert note.provisions == ["provision/17-usc-102"]
+
+
+def test_source_may_omit_provisions() -> None:
+    note, err = validate_frontmatter(
+        _meta(
+            "source/copyright-act-us-1976",
+            "source",
+            "sources",
+            "definitional",
+            authority="definitional",
+        )
+    )
+    assert err is None
+    assert note is not None
+    assert note.provisions is None
+
+
+@pytest.mark.parametrize(
+    ("kind", "first", "second", "extra"),
+    [
+        ("concept", "objects", "digital", {}),
+        (
+            "provision",
+            "sources",
+            "provisions",
+            {
+                "instrument": "source/copyright-act-us-1976",
+                "last-checked": "2026-12-12",
+            },
+        ),
+    ],
+)
+def test_provisions_forbidden_off_source(
+    kind: str, first: str, second: str, extra: dict
+) -> None:
+    _, err = validate_frontmatter(
+        _meta(
+            f"{kind}/tagged",
+            kind,
+            first,
+            second,
+            provisions=["provision/17-usc-102"],
+            **extra,
+        )
+    )
+    assert err is not None
+    assert "provisions is only allowed on source notes" in err
+
+
+def test_provision_rejects_subject_and_enforcement() -> None:
+    _, subject_err = validate_frontmatter(
+        _meta(
+            "provision/17-usc-102",
+            "provision",
+            "sources",
+            "provisions",
+            instrument="source/copyright-act-us-1976",
+            subject="concept/composition",
+            **{"last-checked": "2026-12-12"},
+        )
+    )
+    assert subject_err is not None
+    assert "not allowed" in subject_err
+
+    _, enforcement_err = validate_frontmatter(
+        _meta(
+            "provision/17-usc-102",
+            "provision",
+            "sources",
+            "provisions",
+            instrument="source/copyright-act-us-1976",
+            enforcement="concept/required",
+            **{"last-checked": "2026-12-12"},
+        )
+    )
+    assert enforcement_err is not None
+    assert "only allowed on edges" in enforcement_err
+
+
+def test_provision_linked_to_its_instrument_passes(tmp_path: Path) -> None:
+    _write(
+        tmp_path,
+        "sources/copyright-act-us-1976.md",
+        _source_text(
+            "source/copyright-act-us-1976",
+            "Copyright Act",
+            provisions=["provision/17-usc-102"],
+        ),
+    )
+    _write(
+        tmp_path,
+        "sources/provisions/17-usc-102.md",
+        _provision_text(
+            "provision/17-usc-102",
+            "Section 102",
+            "source/copyright-act-us-1976",
+        ),
+    )
+    result = validate_vault(tmp_path)
+    assert result.ok, [f"{i.relative}: {i.message}" for i in result.errors]
+
+
+def test_source_without_provisions_passes(tmp_path: Path) -> None:
+    _write(
+        tmp_path,
+        "sources/copyright-act-us-1976.md",
+        _source_text("source/copyright-act-us-1976", "Copyright Act"),
+    )
+    result = validate_vault(tmp_path)
+    assert result.ok, [f"{i.relative}: {i.message}" for i in result.errors]
+
+
+def test_provision_path_requires_instrument(tmp_path: Path) -> None:
+    _write(
+        tmp_path,
+        "sources/provisions/17-usc-102.md",
+        _note(
+            "provision/17-usc-102",
+            "Section 102",
+            "provision",
+            "sources",
+            "provisions",
+            extra="last-checked: 2026-12-12\n",
+        ),
+    )
+    result = validate_vault(tmp_path)
+    assert not result.ok
+    messages = _messages(result, "sources/provisions/17-usc-102.md")
+    assert any("provision notes require instrument" in message for message in messages)
+    assert any("path rule requires 'instrument'" in message for message in messages)
+
+
+def test_instrument_must_point_at_a_source(tmp_path: Path) -> None:
+    _write(
+        tmp_path,
+        "objects/digital/composition.md",
+        _note("concept/composition", "Composition", "concept", "objects", "digital"),
+    )
+    _write(
+        tmp_path,
+        "sources/provisions/17-usc-102.md",
+        _provision_text("provision/17-usc-102", "Section 102", "concept/composition"),
+    )
+    result = validate_vault(tmp_path)
+    assert not result.ok
+    assert any(
+        "does not point at a source note" in message
+        for message in _messages(result, "sources/provisions/17-usc-102.md")
+    )
+
+
+def test_instrument_unknown_id_fails(tmp_path: Path) -> None:
+    _write(
+        tmp_path,
+        "sources/provisions/17-usc-102.md",
+        _provision_text("provision/17-usc-102", "Section 102", "source/missing"),
+    )
+    result = validate_vault(tmp_path)
+    assert not result.ok
+    assert any(
+        "instrument references unknown id 'source/missing'" in message
+        for message in _messages(result, "sources/provisions/17-usc-102.md")
+    )
+
+
+def test_provisions_must_point_at_provision_notes(tmp_path: Path) -> None:
+    _write(
+        tmp_path,
+        "objects/digital/composition.md",
+        _note("concept/composition", "Composition", "concept", "objects", "digital"),
+    )
+    _write(
+        tmp_path,
+        "sources/copyright-act-us-1976.md",
+        _source_text(
+            "source/copyright-act-us-1976",
+            "Copyright Act",
+            provisions=["concept/composition"],
+        ),
+    )
+    result = validate_vault(tmp_path)
+    assert not result.ok
+    assert any(
+        "does not point at a provision note" in message
+        for message in _messages(result, "sources/copyright-act-us-1976.md")
+    )
+
+
+def test_provisions_instrument_must_match_source(tmp_path: Path) -> None:
+    _write(
+        tmp_path,
+        "sources/other-act.md",
+        _source_text("source/other-act", "Other Act"),
+    )
+    _write(
+        tmp_path,
+        "sources/copyright-act-us-1976.md",
+        _source_text(
+            "source/copyright-act-us-1976",
+            "Copyright Act",
+            provisions=["provision/17-usc-102"],
+        ),
+    )
+    _write(
+        tmp_path,
+        "sources/provisions/17-usc-102.md",
+        _provision_text("provision/17-usc-102", "Section 102", "source/other-act"),
+    )
+    result = validate_vault(tmp_path)
+    assert not result.ok
+    messages = _messages(result, "sources/copyright-act-us-1976.md")
+    assert any("instrument is 'source/other-act'" in message for message in messages)
+    assert any("expected 'source/copyright-act-us-1976'" in message for message in messages)
+    assert _messages(result, "sources/provisions/17-usc-102.md") == []
+
+
+def test_provisions_unknown_id_fails(tmp_path: Path) -> None:
+    _write(
+        tmp_path,
+        "sources/copyright-act-us-1976.md",
+        _source_text(
+            "source/copyright-act-us-1976",
+            "Copyright Act",
+            provisions=["provision/missing"],
+        ),
+    )
+    result = validate_vault(tmp_path)
+    assert not result.ok
+    assert any(
+        "provisions references unknown id 'provision/missing'" in message
+        for message in _messages(result, "sources/copyright-act-us-1976.md")
+    )
+
+
+def test_provision_kind_rejected_outside_provisions_folder(tmp_path: Path) -> None:
+    _write(
+        tmp_path,
+        "sources/copyright-act-us-1976.md",
+        _source_text("source/copyright-act-us-1976", "Copyright Act"),
+    )
+    _write(
+        tmp_path,
+        "sources/17-usc-102.md",
+        _provision_text(
+            "provision/17-usc-102",
+            "Section 102",
+            "source/copyright-act-us-1976",
+        ),
+    )
+    result = validate_vault(tmp_path)
+    assert not result.ok
+    assert any(
+        "not allowed here" in message
+        for message in _messages(result, "sources/17-usc-102.md")
+    )
+
+
 def test_non_rights_note_rejects_subject(tmp_path: Path) -> None:
     _write(
         tmp_path,

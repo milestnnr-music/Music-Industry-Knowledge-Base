@@ -55,7 +55,7 @@ Every flag is optional. With no flags, the command checks frontmatter, path rule
 | Flag | Role | What it changes |
 |------|------|-----------------|
 | `--warnings` | Optional | Warnings fail the command as well as errors |
-| `--no-refs` | Optional | Skip id checks. This includes `subject`, `use`, each `sides` entry, whether `use` is a uses note, and whether `subject` is one of that use's `sides`. Presence of those fields is still checked. |
+| `--no-refs` | Optional | Skip id checks. This includes `subject`, `use`, each `sides` entry, `instrument`, each `provisions` entry, whether `use` is a uses note, whether `subject` is one of that use's `sides`, whether `instrument` is a source, and whether each provision's `instrument` is this source. Presence of those fields is still checked. |
 | `--no-changelog` | Optional | Skip the `## Changelog` body check |
 | `--rules PATH` | Optional | Read path rules from `PATH` instead of `schema/rules.yaml` |
 | `--root PATH` | Optional | Vault root. Default is the repository root. |
@@ -81,14 +81,14 @@ Hooks run `vault validate` on commit.
 
 ## What is checked
 
-1. **Frontmatter** (Pydantic): required fields per `kind`, `territory` rules, `edge`/`source` extensions, conditional `subject` / `use` / `sides`, `id` in `aliases`, id prefix conventions. An `enforcement` value, when present, must be one of the four mode ids, and only an edge may carry it.
-2. **Path rules**: `first-order`, `second-order`, and allowed `kind` for the file path. `require` on the matched rule, and top-level `edge-requirements`, are enforced. Every edge must have `enforcement`. License and payment edges must also have `subject` and `use`.
-3. **References**: `related`, `sources`, `implements`, `from`, `to`, `subject`, `use`, `enforcement`, and each `sides` entry point at existing `id`s. `use` must be a uses note, and `subject` must be one of that use's `sides`. `enforcement` must be an enforcements note.
+1. **Frontmatter** (Pydantic): required fields per `kind`, `territory` rules, `edge`/`source`/`provision` extensions, conditional `subject` / `use` / `sides`, `id` in `aliases`, id prefix conventions. An `enforcement` value, when present, must be one of the four mode ids, and only an edge may carry it. Kind `provision` is one numbered unit of enacted text at `sources/provisions/{slug}.md`, with id `provision/{slug}`. It requires `instrument` (the `source` reading note for the whole instrument) and `last-checked` (the retrieval date). It does not require `authority`. `instrument` is forbidden on every other kind. `provisions` is allowed only on a `source`.
+2. **Path rules**: `first-order`, `second-order`, and allowed `kind` for the file path. `require` on the matched rule, and top-level `edge-requirements`, are enforced. Every edge must have `enforcement`. License and payment edges must also have `subject` and `use`. `sources/provisions/*.md` requires `instrument`.
+3. **References**: `related`, `sources`, `implements`, `from`, `to`, `subject`, `use`, `enforcement`, `instrument`, `provisions`, and each `sides` entry point at existing `id`s. `use` must be a uses note, and `subject` must be one of that use's `sides`. `enforcement` must be an enforcements note. `instrument` must be a `source` note. Each `provisions` id must be a `provision` note whose `instrument` equals this source.
 4. **Warnings**: missing frontmatter, unmatched path rules, missing `## Changelog`.
 
 ### `vault new`
 
-Creates a markdown file with **valid frontmatter** for the target folder (`title` empty by default). The body comes from [`templates/{kind}.md`](../templates/) for `concept`, `example`, `edge`, and `source`: same headings and prompts as the template, with the date filled in, the top heading taken from `--title` or a readable form of the slug, example territory filled in, and edge endpoints filled in. `moc` has no template file, so those notes get a title heading and `## Changelog`. `--no-changelog` writes frontmatter only.
+Creates a markdown file with **valid frontmatter** for the target folder (`title` empty by default). The body comes from [`templates/{kind}.md`](../templates/) for `concept`, `example`, `edge`, `source`, and `provision`: same headings and prompts as the template, with the date filled in, the top heading taken from `--title` or a readable form of the slug, example territory filled in, and edge endpoints filled in. `moc` has no template file, so those notes get a title heading and `## Changelog`. `--no-changelog` writes frontmatter only.
 
 Pass either `-f` / `--folder` or `-p` / `--path`. The other flags below are required only for the note you are creating.
 
@@ -96,11 +96,11 @@ Pass either `-f` / `--folder` or `-p` / `--path`. The other flags below are requ
 |--------|------|
 | `-f` / `--folder` | One of `--folder` or `--path` is required. Directory under the vault root (e.g. `rights/monetary`). |
 | `-p` / `--path` | One of `--folder` or `--path` is required. Full relative path instead of `folder/slug.md`. |
-| `-k` / `--kind` | Optional. `concept`, `example`, `edge`, `source`, `moc`. Inferred from the folder when omitted. |
+| `-k` / `--kind` | Optional. `concept`, `example`, `edge`, `source`, `provision`, `moc`. Inferred from the folder when omitted. A `provision` note lives at `sources/provisions/{slug}.md`. |
 | `--index` | Optional. Write `folder/_index.md`. |
 | `--id` | Optional. Override the stable `id`. |
 | `--title` | Optional. Empty by default. |
-| `--territory` | Optional. Concepts default to `global`; examples, edges, and sources default to `US`. |
+| `--territory` | Optional. Concepts default to `global`; examples, edges, sources, and provisions default to `US`. |
 | `--edge-type`, `--from`, `--to` | Required together for every `edge`. `--edge-type` is `regulates`, `licenses`, `collects-for`, `owns`, `pays`, or `partners-with`. |
 | `--subject`, `--use` | Required together for a rights note (`rights/monetary`, `rights/executive`) and for an edge whose `--edge-type` is `licenses` or `pays`. The command refuses to write the file without both. They are stored as the ids you pass. `--subject` is `concept/composition` or `concept/sound-recording`. `--use` is the id of a note under `uses/`. |
 | `--sides` | Optional, and only on a uses concept. Repeat once per subject. Omitted, the note lists both `concept/composition` and `concept/sound-recording`. |
@@ -170,7 +170,9 @@ The two use commands above are dry-runs of notes already in the vault. Dropping 
 vault new 2026-12-07-headline -f inbox --inbox --dry-run
 ```
 
-**Id defaults:** `concept/{slug}` (or `entity/{slug}` for org-type stubs under `entities/organizations/`), `example/{slug}`, `edge/{slug}`, `source/{slug}`, `moc/...` from path (`moc/org-type-label`, etc.).
+**Id defaults:** `concept/{slug}` (or `entity/{slug}` for org-type stubs under `entities/organizations/`), `example/{slug}`, `edge/{slug}`, `source/{slug}`, `provision/{slug}`, `moc/...` from path (`moc/org-type-label`, etc.).
+
+Kind `provision` is one numbered unit of enacted text. The file path is `sources/provisions/{slug}.md`. `instrument` names the source reading note for that instrument, and `last-checked` is the retrieval date. There is no flag for `instrument`. `vault new` checks frontmatter before it writes, so that field has to be present for the note to validate.
 
 **Edge filenames** follow `{edge-type}--{from-slug}--{to-slug}.md` when `-f actions/associative` and endpoints are set.
 
@@ -180,7 +182,30 @@ Reads one note and turns plaintext titles, aliases, and ids of other notes into 
 
 Matching is case-insensitive and exact: whole words and whole phrases, with no plural or possessive variants. The longest match wins. A content note wins over a `moc` that shares the same text. If two content notes still match, that span stays plain text and the summary lists the ids. The main title, any line that starts with a single `#`, is left alone. Mentions of the file itself are left alone. Existing wikilinks, embeds, markdown links, inline code, fenced code, and `http(s)` URLs are left alone.
 
-The default is a preview (unified diff and a summary). `--write` updates the body and appends newly linked ids to `related`, in order of first appearance. Other frontmatter lines, including `last-updated`, stay as they are. Running the command again changes nothing.
+The default is a preview (unified diff and a summary). `--write` updates the body and appends newly linked ids, in order of first appearance. A `provision` id is appended to `sources`. Every other kind is appended to `related`. Other frontmatter lines, including `last-updated`, stay as they are. Running the command again changes nothing.
+
+The command refuses a note that `vault validate` already rejects. Each entry in `sources` and `related` is a note id, such as `provision/17-usc-102` or `source/copyright-act-us-1976`, not a file path such as `sources/copyright-act-us-1976`. For a statute, leave `sources` empty, write the citation in the prose, and run `vault link` with `--write`. The command fills in the provision id.
+
+A provision is matched on its aliases and its id, not on its title, so a caption such as "Definitions" stays plain text.
+
+**How to cite a section.** Write the title, the code, the section sign, and the section number. Any of these match the same note, and the link label keeps the spelling you typed:
+
+- `17 U.S.C. § 102`
+- `17 U.S.C § 102` (no period after the C)
+- `17 USC § 102`
+- `17 U.S.C. §102` (no space after the section sign)
+
+A designation follows the section number and becomes the heading. `17 U.S.C § 102(a)(7)` links to `sources/provisions/17-usc-102#(a)(7)`, the file path plus the heading. Obsidian treats a slash before `#` as a path, so `provision/17-usc-102#(a)(7)` looks for a file that is not there. A citation with no designation still uses the id, `[[provision/17-usc-102|17 U.S.C. § 102]]`, which resolves through the alias. `sources` still records that id. One space before `(a)(7)` is fine. Running `vault link --write` again rewrites an older id-and-heading link to the file path. `§ 102` alone, `Section 102`, and `section 102 of the Copyright Act` stay plain text, because those strings are not unique once a second title or the C.F.R. is in the vault. The same shapes work for a C.F.R. provision (`37 C.F.R. § 210`, `37 CFR § 210`). The provision note has to exist first. `vault sync` creates the Title 17 notes.
+
+### `vault sync`
+
+Reads the `provisions` list on a source note and writes or refreshes each provision from the current official U.S. Code. The code token in the id selects the fetcher. Only `usc` is implemented. An id such as `provision/37-cfr-385-21` stops with an error.
+
+```bash
+vault sync source/copyright-act-us-1976
+```
+
+The downloaded title XML is cached under `.vault/usc`. Pass `--cache` to use another directory. The first write sets `status: draft`. A later run keeps the existing status and any extra aliases. `last-checked` moves forward on every run. The note's `## Changelog` gains a line only when the enacted text, amendments, or footnotes changed.
 
 ### `vault placement`
 

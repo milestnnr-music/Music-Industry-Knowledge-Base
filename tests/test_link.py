@@ -9,9 +9,14 @@ from vault.link import (
     LinkOutcome,
     Phrase,
     Target,
+    TargetNote,
     append_related,
+    append_sources,
     find_spans,
+    format_summary,
     link_note,
+    link_text,
+    passing_notes,
     render_diff,
     resolve_targets,
 )
@@ -32,6 +37,7 @@ def write_note(
     second: str,
     territory: str = "global",
     related: list[str] | None = None,
+    sources: list[str] | None = None,
     subject: str | None = None,
     use: str | None = None,
     sides: list[str] | None = None,
@@ -41,6 +47,10 @@ def write_note(
         related_block = "related:\n" + "\n".join(f"  - {item}" for item in related)
     else:
         related_block = "related: []"
+    if sources:
+        sources_block = "sources:\n" + "\n".join(f"  - {item}" for item in sources)
+    else:
+        sources_block = "sources: []"
     rendered_title = '""' if title == "" else title
     if first == "rights":
         if subject is None:
@@ -64,7 +74,7 @@ aliases:
 {alias_lines}
 territory: {territory}
 status: draft
-sources: []
+{sources_block}
 {extra}{related_block}
 last-updated: 2026-12-07
 ---
@@ -316,6 +326,13 @@ def test_link_story_rewrites_mentions_and_related(tmp_path: Path) -> None:
     assert outcome.self_skips == 0
     assert outcome.ambiguities == []
     assert "last-updated: 2026-12-07" in outcome.updated
+    summary = format_summary(outcome).splitlines()
+    assert summary[1] == (
+        "related appended: entity/mechanical-licensing-collective, "
+        "entity/label, entity/digital-service-provider, "
+        "entity/performance-rights-organization, concept/mechanical-royalty"
+    )
+    assert summary[2] == "sources appended: (none)"
 
 
 def test_second_pass_changes_nothing(tmp_path: Path) -> None:
@@ -442,6 +459,8 @@ def test_cli_dry_run_does_not_write_and_write_applies(tmp_path: Path) -> None:
     assert preview.exit_code == 0, preview.output
     assert path.read_text(encoding="utf-8") == original
     assert "links added: 8" in preview.output
+    assert "related appended:" in preview.output
+    assert "sources appended: (none)" in preview.output
     assert "[[entity/label|Record Label]]" in preview.output
 
     written = runner.invoke(
@@ -605,3 +624,408 @@ def test_real_label_note_can_be_linked() -> None:
 def test_real_template_is_rejected() -> None:
     with pytest.raises(LinkError, match="not checked"):
         link_note(ROOT, "templates/concept.md")
+
+
+def make_target(
+    root: Path,
+    relative: str,
+    *,
+    note_id: str,
+    title: str,
+    kind: str,
+    aliases: list[str],
+    related: list[str] | None = None,
+    sources: list[str] | None = None,
+) -> TargetNote:
+    return TargetNote(
+        relative=relative,
+        path=root / relative,
+        id=note_id,
+        kind=kind,
+        title=title,
+        aliases=aliases,
+        related=list(related or []),
+        sources=list(sources or []),
+    )
+
+
+def test_provision_title_is_plain_and_citation_links_split_lists(
+    tmp_path: Path,
+) -> None:
+    seed_vault(tmp_path)
+    path = write_note(
+        tmp_path,
+        "rights/monetary/cites.md",
+        note_id="concept/cites",
+        title="Cites",
+        kind="concept",
+        aliases=["concept/cites"],
+        first="rights",
+        second="monetary",
+        body=(
+            "Definitions appear in 17 U.S.C. § 101 while the MLC applies "
+            "17 U.S.C. § 115(c)(1)(A).\n\n## Changelog\n\n- fixture\n"
+        ),
+    )
+    notes, errors = passing_notes(tmp_path)
+    assert "rights/monetary/cites.md" not in errors
+    host = next(note for note in notes if note.relative == "rights/monetary/cites.md")
+    provisions = [
+        make_target(
+            tmp_path,
+            "provisions/17-usc-101.md",
+            note_id="provision/17-usc-101",
+            title="Definitions",
+            kind="provision",
+            aliases=["17 U.S.C. § 101", "provision/17-usc-101"],
+        ),
+        make_target(
+            tmp_path,
+            "provisions/17-usc-115.md",
+            note_id="provision/17-usc-115",
+            title="Scope of exclusive rights in nondramatic musical works",
+            kind="provision",
+            aliases=["17 U.S.C. § 115", "provision/17-usc-115"],
+        ),
+    ]
+    outcome = link_text(host, path.read_text(encoding="utf-8"), [*notes, *provisions])
+    assert (
+        "Definitions appear in [[provision/17-usc-101|17 U.S.C. § 101]] while the "
+        "[[entity/mechanical-licensing-collective|MLC]] applies "
+        "[[provisions/17-usc-115#(c)(1)(A)|17 U.S.C. § 115(c)(1)(A)]]."
+    ) in outcome.updated
+    assert "[[provision/17-usc-101|Definitions]]" not in outcome.updated
+    assert "provision/17-usc-101#" not in outcome.updated
+    assert outcome.appended_ids == ["entity/mechanical-licensing-collective"]
+    assert outcome.appended_source_ids == [
+        "provision/17-usc-101",
+        "provision/17-usc-115",
+    ]
+    assert (
+        "\nsources:\n  - provision/17-usc-101\n  - provision/17-usc-115\n"
+    ) in outcome.updated
+    related = outcome.updated.split("related:", 1)[1].split("last-updated:", 1)[0]
+    assert "entity/mechanical-licensing-collective" in related
+    assert "provision/" not in related
+    summary = format_summary(outcome)
+    assert (
+        "related appended: entity/mechanical-licensing-collective" in summary
+    )
+    assert (
+        "sources appended: provision/17-usc-101, provision/17-usc-115" in summary
+    )
+
+
+def test_citation_spelling_variants_link_the_same_section(tmp_path: Path) -> None:
+    path = tmp_path / "sound-recording.md"
+    host = make_target(
+        tmp_path,
+        "objects/digital/sound-recording.md",
+        note_id="concept/sound-recording",
+        title="Sound recording",
+        kind="concept",
+        aliases=["concept/sound-recording", "sound recording"],
+    )
+    path.write_text(
+        "---\nid: concept/sound-recording\nsources: []\nrelated: []\n---\n"
+        "As per 17 U.S.C § 102(a)(7), this is separated from compositions.\n"
+        "Also 17 USC § 102 (a)(7) and Section 102 stay distinct.\n"
+        "\n## Changelog\n\n- fixture\n",
+        encoding="utf-8",
+    )
+    provision = make_target(
+        tmp_path,
+        "provisions/17-usc-102.md",
+        note_id="provision/17-usc-102",
+        title="Subject matter of copyright: In general",
+        kind="provision",
+        aliases=["17 U.S.C. § 102", "provision/17-usc-102"],
+    )
+    outcome = link_text(host, path.read_text(encoding="utf-8"), [host, provision])
+    assert (
+        "[[provisions/17-usc-102#(a)(7)|17 U.S.C § 102(a)(7)]]" in outcome.updated
+    )
+    assert (
+        "[[provisions/17-usc-102#(a)(7)|17 USC § 102 (a)(7)]]" in outcome.updated
+    )
+    assert "Section 102" in outcome.updated
+    assert "[[provision/17-usc-102|Section 102]]" not in outcome.updated
+    assert outcome.appended_source_ids == ["provision/17-usc-102"]
+
+
+def test_existing_provision_heading_link_uses_the_file_path(tmp_path: Path) -> None:
+    path = tmp_path / "sound-recording.md"
+    host = make_target(
+        tmp_path,
+        "objects/digital/sound-recording.md",
+        note_id="concept/sound-recording",
+        title="Sound recording",
+        kind="concept",
+        aliases=["concept/sound-recording"],
+    )
+    path.write_text(
+        "---\nid: concept/sound-recording\nsources:\n  - provision/17-usc-102\nrelated: []\n---\n"
+        "As per [[provision/17-usc-102#(a)(7)|17 U.S.C. § 102(a)(7)]], "
+        "and [[provision/17-usc-102|17 U.S.C. § 102]] without a heading.\n"
+        "\n## Changelog\n\n- fixture\n",
+        encoding="utf-8",
+    )
+    provision = make_target(
+        tmp_path,
+        "sources/provisions/17-usc-102.md",
+        note_id="provision/17-usc-102",
+        title="Subject matter of copyright: In general",
+        kind="provision",
+        aliases=["17 U.S.C. § 102", "provision/17-usc-102"],
+    )
+    outcome = link_text(host, path.read_text(encoding="utf-8"), [host, provision])
+    assert (
+        "[[sources/provisions/17-usc-102#(a)(7)|17 U.S.C. § 102(a)(7)]]"
+        in outcome.updated
+    )
+    assert "[[provision/17-usc-102|17 U.S.C. § 102]]" in outcome.updated
+    assert "[[provision/17-usc-102#" not in outcome.updated
+
+
+def test_non_provision_does_not_swallow_designation(tmp_path: Path) -> None:
+    seed_vault(tmp_path)
+    write_note(
+        tmp_path,
+        "objects/digital/section-115.md",
+        note_id="concept/section-115",
+        title="Section 115 concept",
+        kind="concept",
+        aliases=["concept/section-115", "17 U.S.C. § 115"],
+        first="objects",
+        second="digital",
+        body="# Section 115 concept\n\n## Changelog\n\n- fixture\n",
+    )
+    write_note(
+        tmp_path,
+        "rights/monetary/cite.md",
+        note_id="concept/cite",
+        title="Cite",
+        kind="concept",
+        aliases=["concept/cite"],
+        first="rights",
+        second="monetary",
+        body="Read 17 U.S.C. § 115(c) now.\n\n## Changelog\n\n- fixture\n",
+    )
+    outcome = link_note(tmp_path, "rights/monetary/cite.md")
+    assert "[[concept/section-115|17 U.S.C. § 115]](c) now." in outcome.updated
+    assert "#(c)" not in outcome.updated
+    assert outcome.appended_ids == ["concept/section-115"]
+    assert outcome.appended_source_ids == []
+    assert "\nsources: []\n" in outcome.updated
+
+
+def test_provision_id_does_not_grow_a_heading(tmp_path: Path) -> None:
+    path = write_note(
+        tmp_path,
+        "rights/monetary/bare.md",
+        note_id="concept/bare",
+        title="Bare id",
+        kind="concept",
+        aliases=["concept/bare"],
+        first="rights",
+        second="monetary",
+        body="See provision/17-usc-115(c) today.\n\n## Changelog\n\n- fixture\n",
+    )
+    host = make_target(
+        tmp_path,
+        "rights/monetary/bare.md",
+        note_id="concept/bare",
+        title="Bare id",
+        kind="concept",
+        aliases=["concept/bare"],
+    )
+    provision = make_target(
+        tmp_path,
+        "provisions/17-usc-115.md",
+        note_id="provision/17-usc-115",
+        title="Definitions",
+        kind="provision",
+        aliases=["17 U.S.C. § 115", "provision/17-usc-115"],
+    )
+    outcome = link_text(host, path.read_text(encoding="utf-8"), [host, provision])
+    assert "[[provision/17-usc-115|provision/17-usc-115]](c) today." in outcome.updated
+    assert "provision/17-usc-115#" not in outcome.updated
+    assert outcome.appended_source_ids == ["provision/17-usc-115"]
+    assert outcome.appended_ids == []
+
+
+def test_provision_self_mention_is_not_linked(tmp_path: Path) -> None:
+    path = write_note(
+        tmp_path,
+        "provisions/17-usc-115.md",
+        note_id="provision/17-usc-115",
+        title="Definitions",
+        kind="provision",
+        aliases=["17 U.S.C. § 115", "provision/17-usc-115"],
+        first="objects",
+        second="digital",
+        body="17 U.S.C. § 115(c)(1) repeats here.\n",
+    )
+    note = make_target(
+        tmp_path,
+        "provisions/17-usc-115.md",
+        note_id="provision/17-usc-115",
+        title="Definitions",
+        kind="provision",
+        aliases=["17 U.S.C. § 115", "provision/17-usc-115"],
+    )
+    original = path.read_text(encoding="utf-8")
+    outcome = link_text(note, original, [note])
+    assert outcome.updated == original
+    assert outcome.links_added == 0
+    assert outcome.self_skips == 1
+    assert outcome.appended_source_ids == []
+    assert outcome.appended_ids == []
+
+
+def test_ambiguous_provision_citation_is_not_extended(tmp_path: Path) -> None:
+    path = write_note(
+        tmp_path,
+        "rights/monetary/ambiguous-cite.md",
+        note_id="concept/ambiguous-cite",
+        title="Ambiguous cite",
+        kind="concept",
+        aliases=["concept/ambiguous-cite"],
+        first="rights",
+        second="monetary",
+        body="See 17 U.S.C. § 115(c)(1) for the rule.\n\n## Changelog\n\n- fixture\n",
+    )
+    host = make_target(
+        tmp_path,
+        "rights/monetary/ambiguous-cite.md",
+        note_id="concept/ambiguous-cite",
+        title="Ambiguous cite",
+        kind="concept",
+        aliases=["concept/ambiguous-cite"],
+    )
+    provisions = [
+        make_target(
+            tmp_path,
+            "provisions/17-usc-115.md",
+            note_id="provision/17-usc-115",
+            title="Definitions",
+            kind="provision",
+            aliases=["17 U.S.C. § 115", "provision/17-usc-115"],
+        ),
+        make_target(
+            tmp_path,
+            "provisions/17-usc-115-b.md",
+            note_id="provision/17-usc-115-b",
+            title="Other",
+            kind="provision",
+            aliases=["17 U.S.C. § 115", "provision/17-usc-115-b"],
+        ),
+    ]
+    original = path.read_text(encoding="utf-8")
+    outcome = link_text(host, original, [host, *provisions])
+    assert outcome.updated == original
+    assert outcome.links_added == 0
+    assert outcome.appended_source_ids == []
+    assert outcome.ambiguities[0].text == "17 U.S.C. § 115"
+    assert outcome.ambiguities[0].ids == [
+        "provision/17-usc-115",
+        "provision/17-usc-115-b",
+    ]
+
+
+def test_existing_source_id_is_not_repeated(tmp_path: Path) -> None:
+    path = write_note(
+        tmp_path,
+        "rights/monetary/sourced.md",
+        note_id="concept/sourced",
+        title="Sourced",
+        kind="concept",
+        aliases=["concept/sourced"],
+        first="rights",
+        second="monetary",
+        sources=["provision/17-usc-115"],
+        body="See 17 U.S.C. § 115 again.\n\n## Changelog\n\n- fixture\n",
+    )
+    host = make_target(
+        tmp_path,
+        "rights/monetary/sourced.md",
+        note_id="concept/sourced",
+        title="Sourced",
+        kind="concept",
+        aliases=["concept/sourced"],
+        sources=["provision/17-usc-115"],
+    )
+    provision = make_target(
+        tmp_path,
+        "provisions/17-usc-115.md",
+        note_id="provision/17-usc-115",
+        title="Definitions",
+        kind="provision",
+        aliases=["17 U.S.C. § 115", "provision/17-usc-115"],
+    )
+    outcome = link_text(host, path.read_text(encoding="utf-8"), [host, provision])
+    assert "[[provision/17-usc-115|17 U.S.C. § 115]] again." in outcome.updated
+    assert outcome.appended_source_ids == []
+    assert outcome.updated.count("- provision/17-usc-115\n") == 1
+
+
+def test_cfr_citation_grows_a_heading(tmp_path: Path) -> None:
+    path = write_note(
+        tmp_path,
+        "rights/monetary/cfr.md",
+        note_id="concept/cfr-cite",
+        title="CFR cite",
+        kind="concept",
+        aliases=["concept/cfr-cite"],
+        first="rights",
+        second="monetary",
+        body="See 37 C.F.R. § 210(b)(2).\n\n## Changelog\n\n- fixture\n",
+    )
+    host = make_target(
+        tmp_path,
+        "rights/monetary/cfr.md",
+        note_id="concept/cfr-cite",
+        title="CFR cite",
+        kind="concept",
+        aliases=["concept/cfr-cite"],
+    )
+    provision = make_target(
+        tmp_path,
+        "provisions/37-cfr-210.md",
+        note_id="provision/37-cfr-210",
+        title="Definitions",
+        kind="provision",
+        aliases=["37 C.F.R. § 210", "provision/37-cfr-210"],
+    )
+    outcome = link_text(host, path.read_text(encoding="utf-8"), [host, provision])
+    assert (
+        "[[provisions/37-cfr-210#(b)(2)|37 C.F.R. § 210(b)(2)]]" in outcome.updated
+    )
+    assert outcome.appended_source_ids == ["provision/37-cfr-210"]
+    assert outcome.appended_ids == []
+
+
+def test_append_sources_expands_empty_flow_and_block() -> None:
+    empty = "sources: []\nlast-updated: 2026-12-07\n"
+    expanded = append_sources(empty, ["provision/17-usc-115"])
+    assert expanded == (
+        "sources:\n  - provision/17-usc-115\nlast-updated: 2026-12-07\n"
+    )
+
+    flow = "sources: [source/title-17]\nlast-updated: 2026-12-07\n"
+    appended = append_sources(flow, ["provision/17-usc-115"])
+    assert appended == (
+        "sources: [source/title-17, provision/17-usc-115]\n"
+        "last-updated: 2026-12-07\n"
+    )
+    again = append_sources(appended, ["provision/17-usc-115"])
+    assert again == appended
+
+    block = "sources:\n  - source/title-17\nlast-updated: 2026-12-07\n"
+    blocked = append_sources(block, ["provision/17-usc-101"])
+    assert blocked == (
+        "sources:\n"
+        "  - source/title-17\n"
+        "  - provision/17-usc-101\n"
+        "last-updated: 2026-12-07\n"
+    )

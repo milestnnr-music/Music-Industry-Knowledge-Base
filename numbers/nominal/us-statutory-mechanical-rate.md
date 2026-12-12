@@ -11,29 +11,35 @@ status: draft
 implements: concept/mechanical-royalty
 sources:
   - source/copyright-act-us-1976
+  - provision/17-usc-115
 related:
   - concept/mechanical-royalty
   - edge/dsp-remits-mechanicals-mlc
+  - source/copyright-act-us-1976
+  - moc/uses
+  - entity/mechanical-licensing-collective
+  - concept/blanket-license
+  - entity/digital-service-provider
 last-updated: 2026-12-07
 ---
 
 # U.S. statutory mechanical rate (CRB — illustrative)
 
-Territory-specific instance of [[concept/mechanical-royalty|mechanical royalty]] rates set through the U.S. Copyright Royalty Board process under the Copyright Act. Rates differ by **use type** (e.g. physical/download vs certain digital uses); this note anchors the concept—verify live figures before relying on them commercially.
+Territory-specific instance of [[concept/mechanical-royalty|mechanical royalty]] rates set through the U.S. Copyright Royalty Board process under the [[source/copyright-act-us-1976|Copyright Act]]. Rates differ by **use type** (e.g. physical/download vs certain digital [[moc/uses|uses]]); this note anchors the concept—verify live figures before relying on them commercially.
 
 ## Facts
 
 | Field | Value |
 |-------|-------|
 | Territory | US |
-| Legal basis | 17 U.S.C. § 115; CRB determinations |
+| Legal basis | [[provision/17-usc-115|17 U.S.C. § 115]]; CRB determinations |
 | Rate shape | Per-unit and/or percentage formulas depending on product and period |
 | Digital services | Many interactive streaming mechanicals flow through [[entity/mechanical-licensing-collective|MLC]] under blanket licensing (see edge note) |
 
 ## Notes
 
 - **Physical / permanent downloads:** Historically stated as a **per-song** statutory amount adjusted by CRB phases (penny-rate narrative familiar in U.S. industry).
-- **Interactive streaming:** Rates and reporting are commonly implemented via the MLC blanket license rather than per-DSP negotiation with every publisher.
+- **Interactive streaming:** Rates and reporting are commonly implemented via the [[entity/mechanical-licensing-collective|MLC]] [[concept/blanket-license|blanket license]] rather than per-[[entity/digital-service-provider|DSP]] negotiation with every publisher.
 - Paraphrase only; cite the applicable Federal Register / CRB determination for the period in question.
 
 ## Changelog

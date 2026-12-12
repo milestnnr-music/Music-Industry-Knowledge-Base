@@ -11,12 +11,12 @@ status: draft
 sources: []
 related:
   - moc/inbox
-last-updated: 2026-12-07
+last-updated: 2026-12-12
 ---
 
 # Sources
 
-One note per statute, treatise, docket, report, feed, or newsletter. Use `authority: historical | definitional | speculative | feed` and cite by `id` from concept and example notes—not raw URLs alone.
+One note per statute, treatise, docket, report, feed, or newsletter. Section text lives as provision notes under `sources/provisions/`; the reading note stays one note per instrument. Use `authority: historical | definitional | speculative | feed` and cite by `id` from concept and example notes—not raw URLs alone.
 
 ## Definitional / statutory
 
@@ -30,3 +30,4 @@ One note per statute, treatise, docket, report, feed, or newsletter. Use `author
 ## Changelog
 
 - 2026-12-07 — Sources MOC scaffold.
+- 2026-12-12 — Section text lives as provision notes under sources/provisions/.

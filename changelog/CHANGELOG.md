@@ -21,6 +21,12 @@ User-facing summary of meaningful changes to the industry model in this vault—
 - Added a Copyright Alliance source note on licenses and royalties.
 - Package **0.3.0**. Every action records one enforcement mode: negociated, required, regular, or standard. `vault validate` errors when `enforcement` is missing. `vault new` does not ask for it. The MLC license and the DSP mechanical payment are `required`.
 
+## 2026-12-12
+
+- Package **0.4.0**: Addition of the Copyright Act of 1976 as a searchable/linkable text, with only the important sections included + tools to sync changes and additions to source note repositiories.
+- A provision note is one section of enacted text. The Copyright Act reading note lists twenty Title 17 sections, and `vault sync` fills them from the current official U.S. Code. A citation such as `17 U.S.C. § 115(c)(1)` links to that heading, and the provision id is recorded in `sources`.
+- Additions of some definitions and concepts such as phonorecords, distribution etc.
+
 ## Template (monthly)
 
 ### YYYY-MM

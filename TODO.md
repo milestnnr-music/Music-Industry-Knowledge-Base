@@ -1,28 +1,33 @@
 General TODO board:
 ---
 **Organizational**
-- Start canonicalizing terms
-    - Making a distinction between strict legal definitions and common terms
+
+- Clear up distinction between "RIGHTS" and the "LICENSES" that can be used to 'exploit' those rights
+    - Separate named folders?
+    - Separate data types?
 
 - Make sure sources folder has separations between definitions
     - Add some type which is regular -- not definition or speculation, but something in between
 
+- Spec out different/optional headers for specific types?
+
 **Code**
+- Vault validate should check that we have the right headers on every file
+- A recursive link option - walk every file, let me know about which files have references to notes but don't have links, don't write or show diffs
 - Summarizing recent commits and major changes into 1 changelog item - once per day/editing session, very general updates (put it into a table rather than just text? make sure it's in order!)
 - Have the option for second-order types to be optional for folders that don't need them - sources or uses etc.
 - Remove duplication in sources: second-order and authority
-- Someway to refer to statutes of laws in line? 
-    - Either adding certain text as files in the vault and linking to them?
 
 **Adding information**
 
-- Fill out the uses and enforcement types more
-
-- Adding definitions defining the central split between composition and recording
+- Adding definitions and notes relate to the rights that copyright gives
+- Adding more definitions defining the central split between composition and recording
+    - Citing statuatory splits
+    - Citing more common sense definitions in Circular 56A
 
 - Adding definitive/authoritative sources on legal definitions and typical licences and contracts
-    - Appropriate sections of the Copyright Act of 76
     - Appropriate case law
+    - Other statutes like CFR
 
 - Adding entities
     - Start with organizations
@@ -31,6 +36,8 @@ General TODO board:
 
 - Adding types of licences of use and remuneration
     - Who is licensee/licensor
+
+- Adding citations to legal definitions
 
 - Adding relationships as 'edges', adding those edges to networks
 
@@ -51,7 +58,10 @@ Uses name which copyrights they apply to. Rights notes and license or payment ed
 0.3.0 - DONE
 Every action records one enforcement mode. Validate requires the field. New notes leave it for the author to fill in.
 
-0.3.1 - PLANNED
+0.6.0 - INPROGRESS
+Adding in a legal provision data type, and tools to search and sync files in that type
+
+0.5.0 - PLANNED
 Simplying the `vault new` command to streamline note creation for human users.
 
 ...

@@ -400,5 +400,22 @@ Connections in various networks, rather than mere related topics are represented
 
 These edges are compiled into "networks" in the [[../networks/]] folder. The nature of the edges and the direction of the relationship is formalized in the 'from' and 'to' and 'edge types'.
 
+## Note Style Guide
 
+Go for a clear and consise manner of speaking for the starts of sections, as a "bottom line up front" approach. As more nuance needs to be represented, the language should reflect that, and links should be provided.
 
+Stay at one level of abstraction, unless providing an example and when in doubt, link it to a more specific note. 
+Talking about the concept of a record label needn't discuss the vagaries of their licenses or negociations with artists, but linking it to a more specific note is good. If the concept is unfamiliar or confusing to the average non-expert, only then provide and link a specific example
+
+Explanations should assume general knowledge of basic technology and principles of business, but aim to be as specific and rigorous in defining their eccentricities to those who are not familiar.
+
+Whenever notes mention specific concepts which are important to it, simply writing it's name or any aliases will suffice - so `vault link` grabs them and turns them into wiki links.
+
+Notes should use the definitions and terms provided in those linked notes. Only when a reasonable person could be confused between a common term and a legal/statuatory term, should there be a mention to both.
+
+If a legal term is especially pervasive and not common, it should be mentioned (i.e CDs and vinyls as 'phonorecords')
+
+When legal terms are used which do not have a commonsense definition, a link should be placed to a statuatory definition to them.
+
+**Note to self:**
+This means go on using normal words / words I've been using so far. But when done writing, check for any vagueness.

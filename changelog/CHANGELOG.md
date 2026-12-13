@@ -35,6 +35,7 @@ User-facing summary of meaningful changes to the industry model in this vault—
 - The MLC example has Facts and Notes, and the MLC blanket-license edge has Mechanism and Diagrams.
 - Package **0.4.2**. A wikilink points at the note's file path, so Obsidian opens the note that already exists. `vault link` writes that path. Ids stay in `related` and `sources`.
 - Existing id links, such as `concept/composition` on the mechanical royalty note, now point at those files.
+- Package **0.4.3**. A citation can name a defined term in parentheses, so `17 U.S.C. § 101 ("created")` opens that heading. The word alone stays plain text.
 
 ## Template (monthly)
 

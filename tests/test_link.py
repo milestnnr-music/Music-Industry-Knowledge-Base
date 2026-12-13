@@ -753,6 +753,48 @@ def test_citation_spelling_variants_link_the_same_section(tmp_path: Path) -> Non
     assert outcome.appended_source_ids == ["provision/17-usc-102"]
 
 
+def test_quoted_term_after_citation_links_that_heading(tmp_path: Path) -> None:
+    path = tmp_path / "sound-recording.md"
+    host = make_target(
+        tmp_path,
+        "objects/digital/sound-recording.md",
+        note_id="concept/sound-recording",
+        title="Sound recording",
+        kind="concept",
+        aliases=["concept/sound-recording", "sound recording"],
+    )
+    path.write_text(
+        "---\nid: concept/sound-recording\nsources: []\nrelated: []\n---\n"
+        "A work is fixed when it is 17 U.S.C. § 101 (\"Created\").\n"
+        "The word created stays plain, and 17 U.S.C. § 101 (\"nope\") does too.\n"
+        "\n## Changelog\n\n- fixture\n",
+        encoding="utf-8",
+    )
+    provision_path = tmp_path / "sources/provisions/17-usc-101.md"
+    provision_path.parent.mkdir(parents=True)
+    provision_path.write_text(
+        "---\nid: provision/17-usc-101\n---\n# Definitions\n\n## created\n\nA work is created.\n",
+        encoding="utf-8",
+    )
+    provision = make_target(
+        tmp_path,
+        "sources/provisions/17-usc-101.md",
+        note_id="provision/17-usc-101",
+        title="Definitions",
+        kind="provision",
+        aliases=["17 U.S.C. § 101", "provision/17-usc-101"],
+    )
+    outcome = link_text(host, path.read_text(encoding="utf-8"), [host, provision])
+    assert (
+        '[[sources/provisions/17-usc-101#created|17 U.S.C. § 101 ("Created")]]'
+        in outcome.updated
+    )
+    assert "The word created stays plain" in outcome.updated
+    assert "[[sources/provisions/17-usc-101#created|created]]" not in outcome.updated
+    assert '[[sources/provisions/17-usc-101|17 U.S.C. § 101]] ("nope")' in outcome.updated
+    assert outcome.appended_source_ids == ["provision/17-usc-101"]
+
+
 def test_existing_provision_heading_link_uses_the_file_path(tmp_path: Path) -> None:
     path = tmp_path / "sound-recording.md"
     host = make_target(

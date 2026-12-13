@@ -1,7 +1,9 @@
 """Turn plaintext titles, aliases, and ids into Obsidian wikilinks.
 
 Provision notes match aliases and ids, not titles. A citation alias on a
-provision also consumes a following designation chain such as ``(c)(1)(A)``.
+provision also consumes a following designation. ``(c)(1)(A)`` is a numbered
+heading. ``("created")`` is a defined-term heading whose text matches a
+heading in that provision.
 The heading link uses the note's file path (``sources/provisions/17-usc-115#(c)``),
 because Obsidian treats a slash before ``#`` as a path and will not resolve an
 alias there. A citation with no designation still links the id. Provision ids
@@ -42,6 +44,10 @@ _CFR_ALIAS = re.compile(
     re.IGNORECASE,
 )
 _DESIGNATION_CHAIN = re.compile(r"[ \t]*((?:\([0-9A-Za-z]+\))+)")
+_QUOTED_HEADING = re.compile(
+    r"[ \t]*\(\s*(?:\"([^\"”]+)\"|\u201c([^\"”]+)\u201d)\)"
+)
+_MD_HEADING = re.compile(r"(?m)^#{1,6}[ \t]+(.+?)[ \t]*$")
 
 
 class LinkError(Exception):
@@ -139,6 +145,7 @@ def link_text(
     phrases = build_phrases(targets)
     spans = find_spans(body, phrases, protected_ranges(body))
     link_paths = note_link_paths(targets)
+    headings_by_id = provision_headings(targets)
 
     replacements: list[tuple[int, int, str]] = []
     ambiguities: list[Ambiguity] = []
@@ -170,6 +177,10 @@ def link_text(
         heading = ""
         if kind == "provision" and _is_citation(phrase):
             raw_designation, heading = _designation_at(body, end)
+            if not heading:
+                raw_designation, heading = _quoted_heading_at(
+                    body, end, headings_by_id.get(winner, [])
+                )
         visible = f"{chunk}{raw_designation}"
         base = link_paths.get(winner) or winner
         target = f"{base}#{heading}" if heading else base
@@ -576,6 +587,64 @@ def _extra_citation_forms(keys: list[str]) -> list[str]:
             seen.add(fold)
             extra.append(form)
     return extra
+
+
+def provision_headings(notes: list[TargetNote]) -> dict[str, list[str]]:
+    """Headings in each provision file, in document order."""
+    found: dict[str, list[str]] = {}
+    for note in notes:
+        if note.kind != "provision" or note.id in found:
+            continue
+        if not note.path.is_file():
+            found[note.id] = []
+            continue
+        found[note.id] = _headings_in(note.path.read_text(encoding="utf-8"))
+    return found
+
+
+def _headings_in(text: str) -> list[str]:
+    body = text
+    if text.startswith("---"):
+        end = text.find("\n---", 3)
+        if end != -1:
+            body = text[end + 4 :]
+    return [
+        match.group(1).strip()
+        for match in _MD_HEADING.finditer(body)
+        if match.group(1).strip()
+    ]
+
+
+def _heading_for_term(headings: list[str], term: str) -> str | None:
+    fold = term.casefold()
+    matches = [heading for heading in headings if heading.casefold() == fold]
+    if not matches:
+        return None
+    for heading in matches:
+        if heading == term:
+            return heading
+    return matches[0]
+
+
+def _quoted_heading_at(
+    text: str, end: int, headings: list[str]
+) -> tuple[str, str]:
+    """``("created")`` after a citation, when that word is a heading.
+
+    The first value is the raw slice, including a leading space. The second
+    is the heading text as written in the provision, so the fragment matches
+    Obsidian. A term that is not a heading is left outside the link.
+    """
+    found = _QUOTED_HEADING.match(text, end)
+    if found is None:
+        return "", ""
+    term = (found.group(1) or found.group(2) or "").strip()
+    if not term or any(char in term for char in "#|[]\n\r"):
+        return "", ""
+    heading = _heading_for_term(headings, term)
+    if heading is None:
+        return "", ""
+    return found.group(0), heading
 
 
 def _designation_at(text: str, end: int) -> tuple[str, str]:

@@ -49,24 +49,24 @@ last-updated: 2026-12-12
 
 # U.S. Copyright Act of 1976 (as amended)
 
-Primary U.S. statute for [[concept/mechanical-royalty|mechanical royalties]], [[concept/reproduction|reproduction]] and [[concept/distribution|distribution]] of musical works, and related compulsory-license mechanics.
+Primary U.S. statute for [[rights/monetary/mechanical-royalty|mechanical royalties]], [[uses/reproduction|reproduction]] and [[uses/distribution|distribution]] of musical works, and related compulsory-license mechanics.
 
 ## Good for
 
 - Statutory definitions of musical works, sound recordings, and exclusive rights
-- Mechanical compulsory license framework ([[provision/17-usc-115|17 U.S.C. § 115]])
+- Mechanical compulsory license framework ([[sources/provisions/17-usc-115|17 U.S.C. § 115]])
 - Historical context for rate-setting via the Copyright Royalty Board
 
 ## Do not use for
 
 - Current per-unit rates without cross-checking CRB determinations and implementing regulations
-- Streaming-specific business rules without also reading [[entity/mechanical-licensing-collective|MLC]] and [[entity/digital-service-provider|DSP]] license terms
+- Streaming-specific business rules without also reading [[entities/organizations/mechanical-licensing-collective|MLC]] and [[entities/organizations/digital-service-provider|DSP]] license terms
 
 ## Takeaways
 
-1. Songwriters/composers hold rights in **musical works**; mechanical royalties compensate authorized [[concept/reproduction|reproduction]]/[[concept/distribution|distribution]] of those works.
+1. Songwriters/composers hold rights in **musical works**; mechanical royalties compensate authorized [[uses/reproduction|reproduction]]/[[uses/distribution|distribution]] of those works.
 2. Section 115 allows a **compulsory mechanical license** when statutory conditions are met, subject to rates and terms set through the rate process.
-3. Later amendments (including the Music Modernization Act) changed how [[moc/org-type-dsp|digital service providers]] clear and pay mechanicals for many [[moc/uses|uses]].
+3. Later amendments (including the Music Modernization Act) changed how [[entities/organizations/digital-service-providers/_index|digital service providers]] clear and pay mechanicals for many [[uses/_index|uses]].
 
 ## Changelog
 

@@ -28,23 +28,23 @@ last-updated: 2026-12-11
 
 # Mechanical royalty
 
-A **mechanical royalty** is money owed for permission to reproduce and distribute a **[[concept/composition|musical work]]** (the underlying song: melody and lyrics) on a carrier or via certain digital delivery models. It is distinct from royalties tied to the **[[concept/sound-recording|sound recording]]** (the master), which usually flow to performers, [[moc/org-type-label|labels]], or [[moc/org-type-distributor|distributors]] depending on the deal and territory.
+A **mechanical royalty** is money owed for permission to reproduce and distribute a **[[objects/digital/composition|musical work]]** (the underlying song: melody and lyrics) on a carrier or via certain digital delivery models. It is distinct from royalties tied to the **[[objects/digital/sound-recording|sound recording]]** (the master), which usually flow to performers, [[entities/organizations/labels/_index|labels]], or [[entities/organizations/distributors/_index|distributors]] depending on the deal and territory.
 
 Lay summary: when a copy of a song is made and distributed—vinyl, download, or many on-demand streams—the writer side often earns a mechanical royalty for use of the composition.
 
 ## Scope
 
-- **Includes:** Reproduction/distribution of the composition; statutory or negotiated mechanical rates; collection via [[moc/org-type-publisher|publishers]], administrators, or collective licensors (territory-specific).
+- **Includes:** Reproduction/distribution of the composition; statutory or negotiated mechanical rates; collection via [[entities/organizations/publishers/_index|publishers]], administrators, or collective licensors (territory-specific).
 - **Excludes:** Master-use fees for the recording itself; public performance royalties to PROs for broadcasts (separate right in many territories); sync fees for film/TV/advertising (negotiated).
 
 ## Related rights and objects
 
-- [[concept/composition]] — the work being licensed
-- [[concept/sound-recording]] — often exploited together but remunerated on separate tracks
+- [[objects/digital/composition]] — the work being licensed
+- [[objects/digital/sound-recording]] — often exploited together but remunerated on separate tracks
 
 ## Territory examples
 
-- [[example/us-statutory-mechanical-rate|U.S. statutory mechanical rate (example)]]
+- [[numbers/nominal/us-statutory-mechanical-rate|U.S. statutory mechanical rate (example)]]
 
 ## Open questions
 
@@ -54,4 +54,4 @@ Lay summary: when a copy of a song is made and distributed—vinyl, download, or
 ## Changelog
 
 - 2026-12-11 — Set subject to composition and use to reproduction.
-- 2026-12-07 — Initial concept note; linked U.S. example, source, and [[entity/digital-service-provider|DSP]]→[[entity/mechanical-licensing-collective|MLC]] edge stub.
+- 2026-12-07 — Initial concept note; linked U.S. example, source, and [[entities/organizations/digital-service-provider|DSP]]→[[entities/organizations/mechanical-licensing-collective|MLC]] edge stub.

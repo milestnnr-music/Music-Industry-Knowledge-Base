@@ -33,22 +33,22 @@ last-updated: 2026-12-07
 
 | Type | Concept | Examples folder |
 |------|---------|-----------------|
-| Regulator | [[entity/regulator]] | [regulators/](regulators/_index.md) |
-| Rights holder | [[entity/rights-holder]] | [rights-holders/](rights-holders/_index.md) |
-| Record label | [[entity/label]] | [labels/](labels/_index.md) |
-| Music publisher | [[entity/publisher]] | [publishers/](publishers/_index.md) |
-| Distributor | [[entity/distributor]] | [distributors/](distributors/_index.md) |
-| Digital service provider | [[entity/digital-service-provider]] | [digital-service-providers/](digital-service-providers/_index.md) |
-| Terrestrial radio provider | [[entity/terrestrial-radio-provider]] | [terrestrial-radio-providers/](terrestrial-radio-providers/_index.md) |
-| Web radio provider | [[entity/web-radio-provider]] | [web-radio-providers/](web-radio-providers/_index.md) |
-| Performance rights organization | [[entity/performance-rights-organization]] | [performance-rights-organizations/](performance-rights-organizations/_index.md) |
-| Equity holder | [[entity/equity-holder]] | [equity-holders/](equity-holders/_index.md) |
+| Regulator | [[entities/organizations/regulator]] | [regulators/](regulators/_index.md) |
+| Rights holder | [[entities/organizations/rights-holder]] | [rights-holders/](rights-holders/_index.md) |
+| Record label | [[entities/organizations/label]] | [labels/](labels/_index.md) |
+| Music publisher | [[entities/organizations/publisher]] | [publishers/](publishers/_index.md) |
+| Distributor | [[entities/organizations/distributor]] | [distributors/](distributors/_index.md) |
+| Digital service provider | [[entities/organizations/digital-service-provider]] | [digital-service-providers/](digital-service-providers/_index.md) |
+| Terrestrial radio provider | [[entities/organizations/terrestrial-radio-provider]] | [terrestrial-radio-providers/](terrestrial-radio-providers/_index.md) |
+| Web radio provider | [[entities/organizations/web-radio-provider]] | [web-radio-providers/](web-radio-providers/_index.md) |
+| Performance rights organization | [[entities/organizations/performance-rights-organization]] | [performance-rights-organizations/](performance-rights-organizations/_index.md) |
+| Equity holder | [[entities/organizations/equity-holder]] | [equity-holders/](equity-holders/_index.md) |
 
 ## Related (not in spec org list)
 
 | Note | Kind | Folder |
 |------|------|--------|
-| [[mechanical-licensing-collective]] | example (US) | [mechanical-licensing-collectives/](mechanical-licensing-collectives/_index.md) |
+| [[entities/organizations/mechanical-licensing-collective]] | example (US) | [mechanical-licensing-collectives/](mechanical-licensing-collectives/_index.md) |
 
 ## Changelog
 

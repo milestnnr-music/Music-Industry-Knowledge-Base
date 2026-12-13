@@ -26,8 +26,8 @@ One grant to reproduce many compositions in a catalog, rather than a separate li
 
 ## Related rights and objects
 
-- [[concept/composition]] — subject of the grant
-- [[concept/reproduction]] — use the grant covers
+- [[objects/digital/composition]] — subject of the grant
+- [[uses/reproduction]] — use the grant covers
 
 ## Open questions
 

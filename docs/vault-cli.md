@@ -204,7 +204,7 @@ Kind `provision` is one numbered unit of enacted text. The file path is `sources
 
 ### `vault link`
 
-Reads one note and turns plaintext titles, aliases, and ids of other notes into Obsidian links of the form `[[id|original prose]]`. The note must be one that `vault validate` checks, and it must currently have no errors. Targets are that same set of passing notes.
+Reads one note and turns plaintext titles, aliases, and ids of other notes into Obsidian links. The target is the note's vault path without `.md`, and the label is the original prose: `[[objects/digital/composition|musical work]]`. Obsidian treats the text before `|` as a file path, so an id such as `concept/composition` looks for a file that is not there. `related` and `sources` still store the id. The note must be one that `vault validate` checks, and it must currently have no errors. Targets are that same set of passing notes.
 
 Matching is case-insensitive and exact: whole words and whole phrases, with no plural or possessive variants. The longest match wins. A content note wins over a `moc` that shares the same text. If two content notes still match, that span stays plain text and the summary lists the ids. The main title, any line that starts with a single `#`, is left alone. Mentions of the file itself are left alone. Existing wikilinks, embeds, markdown links, inline code, fenced code, and `http(s)` URLs are left alone.
 
@@ -221,7 +221,7 @@ A provision is matched on its aliases and its id, not on its title, so a caption
 - `17 USC § 102`
 - `17 U.S.C. §102` (no space after the section sign)
 
-A designation follows the section number and becomes the heading. `17 U.S.C § 102(a)(7)` links to `sources/provisions/17-usc-102#(a)(7)`, the file path plus the heading. Obsidian treats a slash before `#` as a path, so `provision/17-usc-102#(a)(7)` looks for a file that is not there. A citation with no designation still uses the id, `[[provision/17-usc-102|17 U.S.C. § 102]]`, which resolves through the alias. `sources` still records that id. One space before `(a)(7)` is fine. Running `vault link --write` again rewrites an older id-and-heading link to the file path. `§ 102` alone, `Section 102`, and `section 102 of the Copyright Act` stay plain text, because those strings are not unique once a second title or the C.F.R. is in the vault. The same shapes work for a C.F.R. provision (`37 C.F.R. § 210`, `37 CFR § 210`). The provision note has to exist first. `vault sync` creates the Title 17 notes.
+A designation follows the section number and becomes the heading. `17 U.S.C § 102(a)(7)` links to `sources/provisions/17-usc-102#(a)(7)`, the file path plus the heading. A citation with no designation uses that same file path, `[[sources/provisions/17-usc-102|17 U.S.C. § 102]]`. `sources` still records the id `provision/17-usc-102`. One space before `(a)(7)` is fine. Running `vault link --write` again rewrites an older id link to the file path. `§ 102` alone, `Section 102`, and `section 102 of the Copyright Act` stay plain text, because those strings are not unique once a second title or the C.F.R. is in the vault. The same shapes work for a C.F.R. provision (`37 C.F.R. § 210`, `37 CFR § 210`). The provision note has to exist first. `vault sync` creates the Title 17 notes.
 
 ### `vault sync`
 

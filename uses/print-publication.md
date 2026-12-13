@@ -19,7 +19,7 @@ last-updated: 2026-12-13
 
 # Print publication
 
-Publishing a [[concept/composition|composition]] in print, such as sheet music.
+Publishing a [[objects/digital/composition|composition]] in print, such as sheet music.
 
 ## Scope
 
@@ -27,7 +27,7 @@ Publishing a [[concept/composition|composition]] in print, such as sheet music.
 
 ## Related rights and objects
 
-- [[concept/composition]]
+- [[objects/digital/composition]]
 
 ## Open questions
 

@@ -36,11 +36,11 @@ last-checked: '2026-12-11'
 
 ## Takeaways
 
-1. All copyrights split into two parts, recording and [[concept/composition|composition]]
-2. [[concept/performance|Public performance]] is one use, only applies to recordings
-3. Mechanical [[concept/reproduction|reproduction]] could either be reproducing or distributing specific master recordings or re-recordings of existing compositions
-4. Using music in AV stuff requires a [[concept/sound-recording|master recording]] license (recording) and a sync licence ([[concept/composition|composition]])
-5. Certain [[moc/entities-organizations|organizations]] administer special subsets of these [[moc/uses|uses]]
+1. All copyrights split into two parts, recording and [[objects/digital/composition|composition]]
+2. [[uses/performance|Public performance]] is one use, only applies to recordings
+3. Mechanical [[uses/reproduction|reproduction]] could either be reproducing or distributing specific master recordings or re-recordings of existing compositions
+4. Using music in AV stuff requires a [[objects/digital/sound-recording|master recording]] license (recording) and a sync licence ([[objects/digital/composition|composition]])
+5. Certain [[entities/organizations/_index|organizations]] administer special subsets of these [[uses/_index|uses]]
 
 ## Changelog
 

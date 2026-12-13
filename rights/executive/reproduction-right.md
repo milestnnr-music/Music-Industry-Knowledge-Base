@@ -27,9 +27,9 @@ last-updated: 2026-12-13
 
 # Reproduction right
 
-The exclusive right to reproduce a copyrighted work in copies or phonorecords. Under [[provision/17-usc-106|17 U.S.C. § 106(1)]] this right extends to every kind of copyrighted work, so it attaches to both a [[concept/composition|composition]] and a [[concept/sound-recording|sound recording]].
+The exclusive right to reproduce a copyrighted work in copies or phonorecords. Under [[sources/provisions/17-usc-106|17 U.S.C. § 106(1)]] this right extends to every kind of copyrighted work, so it attaches to both a [[objects/digital/composition|composition]] and a [[objects/digital/sound-recording|sound recording]].
 
-The owner of each copyright holds the right in that work only. A [[concept/mechanical-royalty|mechanical royalty]] is payment for reproducing the composition. Reproducing the sound recording is a separate exercise of the same statutory right. [[provision/17-usc-114|17 U.S.C. § 114]] limits the sound-recording right to the actual sounds fixed in the recording.
+The owner of each copyright holds the right in that work only. A [[rights/monetary/mechanical-royalty|mechanical royalty]] is payment for reproducing the composition. Reproducing the sound recording is a separate exercise of the same statutory right. [[sources/provisions/17-usc-114|17 U.S.C. § 114]] limits the sound-recording right to the actual sounds fixed in the recording.
 
 ## Scope
 
@@ -38,8 +38,8 @@ The owner of each copyright holds the right in that work only. A [[concept/mecha
 
 ## Related rights and objects
 
-- [[concept/reproduction]] — the activity this right controls
-- [[concept/composition]] and [[concept/sound-recording]] — the works it covers
+- [[uses/reproduction]] — the activity this right controls
+- [[objects/digital/composition]] and [[objects/digital/sound-recording]] — the works it covers
 
 ## Open questions
 

@@ -20,9 +20,9 @@ last-updated: 2026-12-13
 
 # Composition
 
-The underlying song: melody, harmony, and lyrics (and sometimes arrangement elements where protected), as distinct from a particular [[concept/sound-recording|sound recording]] fixation of that work.
+The underlying song: melody, harmony, and lyrics (and sometimes arrangement elements where protected), as distinct from a particular [[objects/digital/sound-recording|sound recording]] fixation of that work.
 
-Per the [[source/copyright-act-us-1976|Copyright Act]], this is called a 'musical work'. ([[sources/provisions/17-usc-102#(a)(2)|17 U.S.C. § 102(a)(2)]])
+Per the [[sources/copyright-act-us-1976|Copyright Act]], this is called a 'musical work'. ([[sources/provisions/17-usc-102#(a)(2)|17 U.S.C. § 102(a)(2)]])
 
 ## Scope
 
@@ -31,8 +31,8 @@ Per the [[source/copyright-act-us-1976|Copyright Act]], this is called a 'musica
 
 ## Related rights and objects
 
-- [[concept/sound-recording]] — the fixation this concept is distinct from
-- [[concept/mechanical-royalty]]
+- [[objects/digital/sound-recording]] — the fixation this concept is distinct from
+- [[rights/monetary/mechanical-royalty]]
 
 ## Open questions
 
@@ -41,4 +41,4 @@ Per the [[source/copyright-act-us-1976|Copyright Act]], this is called a 'musica
 ## Changelog
 
 - 2026-12-13 — Added the concept template headings.
-- 2026-12-07 — Stub for [[concept/mechanical-royalty|mechanical royalty]] chain linking.
+- 2026-12-07 — Stub for [[rights/monetary/mechanical-royalty|mechanical royalty]] chain linking.

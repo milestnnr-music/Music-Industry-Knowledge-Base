@@ -28,8 +28,8 @@ An **actor type**: over-the-air broadcasters (AM, FM, and related terrestrial se
 
 ## Related rights and objects
 
-- [[entity/performance-rights-organization]]
-- [[moc/monetary-network]]
+- [[entities/organizations/performance-rights-organization]]
+- [[networks/monetary]]
 
 ## Open questions
 

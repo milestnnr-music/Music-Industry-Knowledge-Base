@@ -30,7 +30,7 @@ TODO: Point out common qualities, and objects that could be confused by
 
 ## Related rights and objects
 
-- [[concept/sound-recording|Sound recording]]
+- [[objects/digital/sound-recording|Sound recording]]
 
 ## Open questions
 

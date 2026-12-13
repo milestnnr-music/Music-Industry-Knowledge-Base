@@ -17,7 +17,7 @@ last-updated: 2026-12-07
 
 # Web radio providers
 
-**Examples** of internet radio and programmed streamers. Global type: [[entity/web-radio-provider]].
+**Examples** of internet radio and programmed streamers. Global type: [[entities/organizations/web-radio-provider]].
 
 ## Examples
 

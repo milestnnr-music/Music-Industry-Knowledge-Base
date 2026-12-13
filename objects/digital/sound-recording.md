@@ -21,11 +21,11 @@ last-updated: 2026-12-13
 
 # Sound recording
 
-A particular recorded [[concept/performance|performance]]/fixation of a [[concept/composition|composition]]; the "master" in industry speech. 
+A particular recorded [[uses/performance|performance]]/fixation of a [[objects/digital/composition|composition]]; the "master" in industry speech. 
 
 As per [[sources/provisions/17-usc-102#(a)(7)|17 U.S.C. § 102(a)(7)]], this is separated from compositions, which are a different term.
 
-Revenue and rights are allocated separately from [[concept/composition|composition]]-side [[concept/mechanical-royalty|mechanical royalties]] in many deals.
+Revenue and rights are allocated separately from [[objects/digital/composition|composition]]-side [[rights/monetary/mechanical-royalty|mechanical royalties]] in many deals.
 
 ## Scope
 
@@ -34,9 +34,9 @@ Revenue and rights are allocated separately from [[concept/composition|compositi
 
 ## Related rights and objects
 
-- [[concept/composition]]
-- [[concept/performance]]
-- [[concept/mechanical-royalty]]
+- [[objects/digital/composition]]
+- [[uses/performance]]
+- [[rights/monetary/mechanical-royalty]]
 
 ## Open questions
 
@@ -45,4 +45,4 @@ Revenue and rights are allocated separately from [[concept/composition|compositi
 ## Changelog
 
 - 2026-12-13 — Added the concept template headings.
-- 2026-12-07 — Stub for [[concept/mechanical-royalty|mechanical royalty]] chain linking.
+- 2026-12-07 — Stub for [[rights/monetary/mechanical-royalty|mechanical royalty]] chain linking.

@@ -23,10 +23,10 @@ Entry points for the four network types in [spec.md](../spec.md). Each hub will 
 
 | Network | Hub | Focus |
 |---------|-----|--------|
-| Monetary | [[moc/monetary-network|Monetary]] | Revenue and royalty flows |
-| Regulatory | [[moc/regulatory-network|Regulatory]] | Who regulates whom |
-| Contractual | [[moc/contractual-network|Contractual]] | Negotiated obligations between actors |
-| Interchange | [[moc/interchange-network|Interchange]] | Metadata and data exchange |
+| Monetary | [[networks/monetary|Monetary]] | Revenue and royalty flows |
+| Regulatory | [[networks/regulatory|Regulatory]] | Who regulates whom |
+| Contractual | [[networks/contractual|Contractual]] | Negotiated obligations between actors |
+| Interchange | [[networks/interchange|Interchange]] | Metadata and data exchange |
 
 Suggested reading order for the content spine: monetary → actors in [[entities/organizations/_index|organizations]] → rights → regulatory → interchange (standards).
 

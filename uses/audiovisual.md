@@ -21,7 +21,7 @@ last-updated: 2026-12-13
 
 # Audiovisual
 
-Using a [[concept/composition|composition]] or a [[concept/sound-recording|sound recording]] in audiovisual media.
+Using a [[objects/digital/composition|composition]] or a [[objects/digital/sound-recording|sound recording]] in audiovisual media.
 
 ## Scope
 
@@ -29,8 +29,8 @@ Using a [[concept/composition|composition]] or a [[concept/sound-recording|sound
 
 ## Related rights and objects
 
-- [[concept/composition]]
-- [[concept/sound-recording]]
+- [[objects/digital/composition]]
+- [[objects/digital/sound-recording]]
 
 ## Open questions
 

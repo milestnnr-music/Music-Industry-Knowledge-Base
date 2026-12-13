@@ -28,7 +28,7 @@ TODO: add examples
 
 ## Related rights and objects
 
-- [[concept/sound-recording|Sound recording]]
+- [[objects/digital/sound-recording|Sound recording]]
 
 ## Open questions
 

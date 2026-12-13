@@ -23,15 +23,15 @@ enforcement: concept/required
 
 # The MLC issues blanket licenses to Digital Service Providers
 
-**[[entity/mechanical-licensing-collective|The MLC]]** *licenses* **[[entity/digital-service-provider|digital service providers]]**.
+**[[entities/organizations/mechanical-licensing-collective|The MLC]]** *licenses* **[[entities/organizations/digital-service-provider|digital service providers]]**.
 
 ## Mechanism
 
-**[[entity/digital-service-providers|Digital Service Providers]]** are allowed to reproduce and serve music to the public because of agencies like the **[[entity/mechanical-licensing-collective|MLC]]**, which makes the provider pay by *issuing* a **[[concept/blanket-license|blanket license]]** to use catalogs of music and redirects the collected money to songwriters who have signed up with the [[entity/mechanical-licensing-collective|MLC]].
+**[[entities/organizations/digital-service-provider|Digital Service Providers]]** are allowed to reproduce and serve music to the public because of agencies like the **[[entities/organizations/mechanical-licensing-collective|MLC]]**, which makes the provider pay by *issuing* a **[[licenses/musical/blanket-license|blanket license]]** to use catalogs of music and redirects the collected money to songwriters who have signed up with the [[entities/organizations/mechanical-licensing-collective|MLC]].
 
 ## Diagrams
 
-Link from [[moc/monetary-network|Monetary network]] (`networks/monetary.md`). The hub diagram does not draw this blanket-license edge yet.
+Link from [[networks/monetary|Monetary network]] (`networks/monetary.md`). The hub diagram does not draw this blanket-license edge yet.
 
 ## Changelog
 

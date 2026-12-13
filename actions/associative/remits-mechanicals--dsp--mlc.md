@@ -29,17 +29,17 @@ last-updated: 2026-12-11
 
 # DSP remits mechanical royalties via MLC (U.S.)
 
-**[[entity/digital-service-provider|Digital service providers]]** *pay* (via [[concept/blanket-license|blanket license]] mechanics) **[[entity/mechanical-licensing-collective|MLC]]** for many **[[concept/mechanical-royalty|mechanical royalties]]** on eligible interactive streaming uses in the United States.
+**[[entities/organizations/digital-service-provider|Digital service providers]]** *pay* (via [[licenses/musical/blanket-license|blanket license]] mechanics) **[[entities/organizations/mechanical-licensing-collective|MLC]]** for many **[[rights/monetary/mechanical-royalty|mechanical royalties]]** on eligible interactive streaming uses in the United States.
 
 ## Mechanism
 
 1. DSPs operate under a blanket mechanical licensing framework for qualifying interactive streams.
-2. DSPs report usage and remit royalties (and related information) to the [[entity/mechanical-licensing-collective|MLC]].
-3. The [[entity/mechanical-licensing-collective|MLC]] pools and distributes to [[moc/org-type-publisher|publishers]], administrators, and self-administered songwriters per its distribution policies and claimed works data.
+2. DSPs report usage and remit royalties (and related information) to the [[entities/organizations/mechanical-licensing-collective|MLC]].
+3. The [[entities/organizations/mechanical-licensing-collective|MLC]] pools and distributes to [[entities/organizations/publishers/_index|publishers]], administrators, and self-administered songwriters per its distribution policies and claimed works data.
 
 ## Diagrams
 
-When `networks/monetary.md` exists, this edge should appear on the listener → [[entity/digital-service-provider|DSP]] → [[entity/mechanical-licensing-collective|MLC]] → songwriter subgraph.
+When `networks/monetary.md` exists, this edge should appear on the listener → [[entities/organizations/digital-service-provider|DSP]] → [[entities/organizations/mechanical-licensing-collective|MLC]] → songwriter subgraph.
 
 ## Changelog
 

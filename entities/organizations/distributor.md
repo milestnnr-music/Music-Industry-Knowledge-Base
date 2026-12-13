@@ -28,7 +28,7 @@ Distinct from **DSPs** (which serve listeners) and **publishers** (which focus o
 
 ## Related rights and objects
 
-- [[entity/label]]
+- [[entities/organizations/label]]
 
 ## Open questions
 

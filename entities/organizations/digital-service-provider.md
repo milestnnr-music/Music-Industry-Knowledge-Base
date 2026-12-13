@@ -29,7 +29,7 @@ Often paid for from listeners via flat fee subscription model.
 
 ## Related rights and objects
 
-- [[concept/mechanical-royalty]]
+- [[rights/monetary/mechanical-royalty]]
 
 ## Open questions
 

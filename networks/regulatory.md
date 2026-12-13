@@ -30,7 +30,7 @@ flowchart TB
 
 ## Organization types
 
-- [[moc/org-type-regulator|Regulators]] (examples by territory)
+- [[entities/organizations/regulators/_index|Regulators]] (examples by territory)
 
 ## Open questions
 

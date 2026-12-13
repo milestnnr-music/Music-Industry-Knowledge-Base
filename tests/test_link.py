@@ -242,7 +242,7 @@ See concept/mechanical-royalty and not concept/mechanical-royalty-extra.
 
 Mechanical Licensing Collective (MLC) and the MLC.
 
-**MLC** sits in [[entity/label|record label]] already.
+**MLC** sits in [[entities/organizations/label|record label]] already.
 
 Use `DSP` literally.
 
@@ -283,13 +283,13 @@ last-updated: 2026-12-07
 
 # Story note
 
-The [[entity/mechanical-licensing-collective|MLC]], a [[entity/label|Record Label]], and a [[entity/digital-service-provider|DSP]] provide a [[entity/performance-rights-organization|pro]].
+The [[entities/organizations/mechanical-licensing-collective|MLC]], a [[entities/organizations/label|Record Label]], and a [[entities/organizations/digital-service-provider|DSP]] provide a [[entities/organizations/performance-rights-organization|pro]].
 
-See [[concept/mechanical-royalty|concept/mechanical-royalty]] and not concept/mechanical-royalty-extra.
+See [[rights/monetary/mechanical-royalty|concept/mechanical-royalty]] and not concept/mechanical-royalty-extra.
 
-[[entity/mechanical-licensing-collective|Mechanical Licensing Collective (MLC)]] and the [[entity/mechanical-licensing-collective|MLC]].
+[[entities/organizations/mechanical-licensing-collective|Mechanical Licensing Collective (MLC)]] and the [[entities/organizations/mechanical-licensing-collective|MLC]].
 
-**[[entity/mechanical-licensing-collective|MLC]]** sits in [[entity/label|record label]] already.
+**[[entities/organizations/mechanical-licensing-collective|MLC]]** sits in [[entities/organizations/label|record label]] already.
 
 Use `DSP` literally.
 
@@ -374,7 +374,7 @@ def test_ambiguous_span_does_not_block_other_links(tmp_path: Path) -> None:
     assert "widget met" in outcome.updated
     assert "[[concept/widget-a|widget]]" not in outcome.updated
     assert "[[concept/widget-b|widget]]" not in outcome.updated
-    assert "[[entity/mechanical-licensing-collective|MLC]]" in outcome.updated
+    assert "[[entities/organizations/mechanical-licensing-collective|MLC]]" in outcome.updated
     assert outcome.appended_ids == ["entity/mechanical-licensing-collective"]
     assert len(outcome.ambiguities) == 1
     assert outcome.ambiguities[0].text == "widget"
@@ -461,7 +461,7 @@ def test_cli_dry_run_does_not_write_and_write_applies(tmp_path: Path) -> None:
     assert "links added: 8" in preview.output
     assert "related appended:" in preview.output
     assert "sources appended: (none)" in preview.output
-    assert "[[entity/label|Record Label]]" in preview.output
+    assert "[[entities/organizations/label|Record Label]]" in preview.output
 
     written = runner.invoke(
         main,
@@ -561,7 +561,7 @@ def test_link_preview_colors_diff_lines(tmp_path: Path) -> None:
     assert "\x1b[36m--- " in colored.output
     assert "\x1b[36m@@ " in colored.output
     assert "\x1b[31m-" in colored.output
-    assert "\x1b[32m+The [[entity/mechanical-licensing-collective|MLC]]" in colored.output
+    assert "\x1b[32m+The [[entities/organizations/mechanical-licensing-collective|MLC]]" in colored.output
 
 
 def test_render_diff_separates_lines_when_file_has_no_trailing_newline() -> None:
@@ -610,8 +610,8 @@ def test_h1_line_is_not_linked(tmp_path: Path) -> None:
     )
     outcome = link_note(tmp_path, "rights/monetary/overview.md")
     assert "# The MLC\n" in outcome.updated
-    assert "[[entity/mechanical-licensing-collective|MLC]] collects." in outcome.updated
-    assert "## The [[entity/mechanical-licensing-collective|MLC]] section" in outcome.updated
+    assert "[[entities/organizations/mechanical-licensing-collective|MLC]] collects." in outcome.updated
+    assert "## The [[entities/organizations/mechanical-licensing-collective|MLC]] section" in outcome.updated
     assert outcome.links_added == 2
 
 
@@ -690,8 +690,8 @@ def test_provision_title_is_plain_and_citation_links_split_lists(
     ]
     outcome = link_text(host, path.read_text(encoding="utf-8"), [*notes, *provisions])
     assert (
-        "Definitions appear in [[provision/17-usc-101|17 U.S.C. § 101]] while the "
-        "[[entity/mechanical-licensing-collective|MLC]] applies "
+        "Definitions appear in [[provisions/17-usc-101|17 U.S.C. § 101]] while the "
+        "[[entities/organizations/mechanical-licensing-collective|MLC]] applies "
         "[[provisions/17-usc-115#(c)(1)(A)|17 U.S.C. § 115(c)(1)(A)]]."
     ) in outcome.updated
     assert "[[provision/17-usc-101|Definitions]]" not in outcome.updated
@@ -783,8 +783,9 @@ def test_existing_provision_heading_link_uses_the_file_path(tmp_path: Path) -> N
         "[[sources/provisions/17-usc-102#(a)(7)|17 U.S.C. § 102(a)(7)]]"
         in outcome.updated
     )
-    assert "[[provision/17-usc-102|17 U.S.C. § 102]]" in outcome.updated
+    assert "[[sources/provisions/17-usc-102|17 U.S.C. § 102]]" in outcome.updated
     assert "[[provision/17-usc-102#" not in outcome.updated
+    assert "[[provision/17-usc-102|" not in outcome.updated
 
 
 def test_non_provision_does_not_swallow_designation(tmp_path: Path) -> None:
@@ -812,7 +813,7 @@ def test_non_provision_does_not_swallow_designation(tmp_path: Path) -> None:
         body="Read 17 U.S.C. § 115(c) now.\n\n## Changelog\n\n- fixture\n",
     )
     outcome = link_note(tmp_path, "rights/monetary/cite.md")
-    assert "[[concept/section-115|17 U.S.C. § 115]](c) now." in outcome.updated
+    assert "[[objects/digital/section-115|17 U.S.C. § 115]](c) now." in outcome.updated
     assert "#(c)" not in outcome.updated
     assert outcome.appended_ids == ["concept/section-115"]
     assert outcome.appended_source_ids == []
@@ -848,7 +849,7 @@ def test_provision_id_does_not_grow_a_heading(tmp_path: Path) -> None:
         aliases=["17 U.S.C. § 115", "provision/17-usc-115"],
     )
     outcome = link_text(host, path.read_text(encoding="utf-8"), [host, provision])
-    assert "[[provision/17-usc-115|provision/17-usc-115]](c) today." in outcome.updated
+    assert "[[provisions/17-usc-115|provision/17-usc-115]](c) today." in outcome.updated
     assert "provision/17-usc-115#" not in outcome.updated
     assert outcome.appended_source_ids == ["provision/17-usc-115"]
     assert outcome.appended_ids == []
@@ -964,7 +965,7 @@ def test_existing_source_id_is_not_repeated(tmp_path: Path) -> None:
         aliases=["17 U.S.C. § 115", "provision/17-usc-115"],
     )
     outcome = link_text(host, path.read_text(encoding="utf-8"), [host, provision])
-    assert "[[provision/17-usc-115|17 U.S.C. § 115]] again." in outcome.updated
+    assert "[[provisions/17-usc-115|17 U.S.C. § 115]] again." in outcome.updated
     assert outcome.appended_source_ids == []
     assert outcome.updated.count("- provision/17-usc-115\n") == 1
 

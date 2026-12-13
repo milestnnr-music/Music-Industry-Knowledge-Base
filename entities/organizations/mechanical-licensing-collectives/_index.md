@@ -17,11 +17,11 @@ last-updated: 2026-12-07
 
 # Mechanical licensing collectives
 
-Collectors and administrators for mechanical royalties (U.S. example: [[entity/mechanical-licensing-collective|MLC]]). Other territories may use different collective structures—add as `kind: example` here.
+Collectors and administrators for mechanical royalties (U.S. example: [[entities/organizations/mechanical-licensing-collective|MLC]]). Other territories may use different collective structures—add as `kind: example` here.
 
 ## Examples
 
-- Concept at parent level: [[entity/mechanical-licensing-collective]]
+- Concept at parent level: [[entities/organizations/mechanical-licensing-collective]]
 
 ## Changelog
 

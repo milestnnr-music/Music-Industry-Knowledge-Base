@@ -1,6 +1,6 @@
 # Note schema (base contract)
 
-Every vault note uses YAML frontmatter. Stable **`id`** values are path-like identifiers (for example `concept/mechanical-royalty`). They do not have to match the file path; use **`aliases`** so Obsidian links resolve when you prefer `[[concept/mechanical-royalty]]`.
+Every vault note uses YAML frontmatter. Stable **`id`** values are path-like identifiers (for example `concept/mechanical-royalty`). They do not have to match the file path. **`aliases`** lists the id and the phrases `vault link` matches. Obsidian resolves a wikilink by file path, so the link target is the note's path without `.md`, not the id.
 
 ## Required (all kinds)
 
@@ -115,7 +115,7 @@ Every edge records one `enforcement` id. The note it points at has `first-order:
 
 ## Linking
 
-- In prose: `[[concept/mechanical-royalty|mechanical royalty]]` (alias) or filename wikilink.
+- In prose: `[[rights/monetary/mechanical-royalty|mechanical royalty]]` (file path, then the visible label).
 - Edge filenames: `{edge-type}--{from-slug}--{to-slug}.md` for sortability.
 - Each note should include a `## Changelog` section in the body.
 

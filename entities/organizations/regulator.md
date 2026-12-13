@@ -25,7 +25,7 @@ An **actor type**: government agencies, courts, competition authorities, and sim
 
 ## Related rights and objects
 
-- [[moc/regulatory-network]]
+- [[networks/regulatory]]
 
 ## Open questions
 

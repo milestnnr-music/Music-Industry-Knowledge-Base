@@ -27,12 +27,12 @@ _WIKILINK = re.compile(r"!?\[\[.*?\]\]", re.S)
 _MARKDOWN_LINK = re.compile(r"!?\[[^\]\n]+\]\([^)\s]+\)")
 _URL = re.compile(r"https?://[^\s<>)\]]+")
 _H1 = re.compile(r"(?m)^#(?!#)[^\n]*")
+_WIKILINK_TARGET = re.compile(
+    r"(!?\[\[)([^\]|#\n]+)(#[^\]|\n]*)?(\|[^\]]*)?(\]\])"
+)
 _RELATED_LINE = re.compile(r"^related:[ \t]*(.*)$")
 _SOURCES_LINE = re.compile(r"^sources:[ \t]*(.*)$")
 _LIST_ITEM = re.compile(r"^[ \t]+-[ \t]+\S")
-_PROVISION_HEADING_LINK = re.compile(
-    r"(?<!!)\[\[(provision/[^\]|#]+)#([^\]|#]+)(\|[^\]]*)?\]\]"
-)
 _USC_ALIAS = re.compile(
     r"^(\d+)\s+U\.?S\.?C\.?\s*§\s*(\d+[A-Za-z]?)$",
     re.IGNORECASE,
@@ -138,7 +138,7 @@ def link_text(
     frontmatter, body, body_start = split_frontmatter(original)
     phrases = build_phrases(targets)
     spans = find_spans(body, phrases, protected_ranges(body))
-    provision_paths = _provision_paths(targets)
+    link_paths = note_link_paths(targets)
 
     replacements: list[tuple[int, int, str]] = []
     ambiguities: list[Ambiguity] = []
@@ -171,11 +171,8 @@ def link_text(
         if kind == "provision" and _is_citation(phrase):
             raw_designation, heading = _designation_at(body, end)
         visible = f"{chunk}{raw_designation}"
-        if heading:
-            base = provision_paths.get(winner) or winner
-            target = f"{base}#{heading}"
-        else:
-            target = winner
+        base = link_paths.get(winner) or winner
+        target = f"{base}#{heading}" if heading else base
         end += len(raw_designation)
         replacements.append((start, end, f"[[{target}|{visible}]]"))
         consumed = end
@@ -187,9 +184,9 @@ def link_text(
             already_related.add(winner)
             related_ids.append(winner)
 
-    updated_body = _retarget_provision_headings(
+    updated_body = retarget_wikilinks(
         apply_replacements(body, replacements),
-        provision_paths,
+        link_paths,
     )
     updated_frontmatter = frontmatter
     if source_ids:
@@ -497,12 +494,15 @@ def _append_list(
     raise LinkError(f"{key} key missing from frontmatter")
 
 
-def _provision_paths(notes: list[TargetNote]) -> dict[str, str]:
-    """Map a provision id to the vault path Obsidian can open, without ``.md``."""
+def note_link_paths(notes: list[TargetNote]) -> dict[str, str]:
+    """Map a note id to the vault path Obsidian opens, without ``.md``.
+
+    The text before ``|`` in a wikilink is a file path. An id such as
+    ``concept/composition`` is not that path; the file is
+    ``objects/digital/composition.md``. A duplicate id maps to nothing.
+    """
     found: dict[str, str | None] = {}
     for note in notes:
-        if note.kind != "provision":
-            continue
         path = note.relative[:-3] if note.relative.endswith(".md") else note.relative
         if note.id not in found:
             found[note.id] = path
@@ -511,21 +511,20 @@ def _provision_paths(notes: list[TargetNote]) -> dict[str, str]:
     return {note_id: path for note_id, path in found.items() if path}
 
 
-def _retarget_provision_headings(body: str, paths: dict[str, str]) -> str:
-    """Point an existing ``[[id#heading]]`` at the provision file.
-
-    Obsidian reads ``provision/17-usc-102#(a)(7)`` as a path. The file is
-    ``sources/provisions/17-usc-102.md``.
-    """
+def retarget_wikilinks(body: str, paths: dict[str, str]) -> str:
+    """Point wikilinks whose target is a note id at that note's file path."""
+    fences = [(match.start(), match.end()) for match in _FENCE.finditer(body)]
 
     def replace(match: re.Match[str]) -> str:
-        note_id, heading, label = match.group(1), match.group(2), match.group(3) or ""
-        path = paths.get(note_id)
-        if path is None or path == note_id:
+        if any(start <= match.start() < end for start, end in fences):
             return match.group(0)
-        return f"[[{path}#{heading}{label}]]"
+        bang, target, heading, label, close = match.groups()
+        path = paths.get(target.strip())
+        if path is None or path == target.strip():
+            return match.group(0)
+        return f"{bang}{path}{heading or ''}{label or ''}{close}"
 
-    return _PROVISION_HEADING_LINK.sub(replace, body)
+    return _WIKILINK_TARGET.sub(replace, body)
 
 
 def _kind_of(targets: list[Target], winner_id: str) -> str:

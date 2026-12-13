@@ -29,9 +29,9 @@ An **actor type**: collective licensing bodies (or similar societies) that licen
 
 ## Related rights and objects
 
-- [[concept/composition]]
-- [[moc/monetary-network]]
-- [[moc/regulatory-network]]
+- [[objects/digital/composition]]
+- [[networks/monetary]]
+- [[networks/regulatory]]
 
 ## Open questions
 

@@ -38,13 +38,13 @@ _Nodes are **types**, not single companies. Replace coarse edges when labeled ed
 
 ## Seed concepts (spine)
 
-- [[concept/composition]], [[concept/sound-recording]]
-- [[concept/mechanical-royalty]]
-- [[entity/digital-service-provider]], [[entity/mechanical-licensing-collective]]
+- [[objects/digital/composition]], [[objects/digital/sound-recording]]
+- [[rights/monetary/mechanical-royalty]]
+- [[entities/organizations/digital-service-provider]], [[entities/organizations/mechanical-licensing-collective]]
 
 ## Edge notes
 
-- [[edge/dsp-remits-mechanicals-mlc|DSP remits mechanicals → MLC]]
+- [[actions/associative/remits-mechanicals--dsp--mlc|DSP remits mechanicals → MLC]]
 
 ## Changelog
 

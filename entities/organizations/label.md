@@ -28,9 +28,9 @@ Organizations that finance, market, and distribute **sound recordings**, usually
 
 ## Related rights and objects
 
-- [[concept/sound-recording]]
-- [[moc/contractual-network]]
-- [[moc/monetary-network]]
+- [[objects/digital/sound-recording]]
+- [[networks/contractual]]
+- [[networks/monetary]]
 
 ## Open questions
 

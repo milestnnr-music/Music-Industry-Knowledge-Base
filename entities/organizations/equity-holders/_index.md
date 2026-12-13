@@ -17,7 +17,7 @@ last-updated: 2026-12-07
 
 # Equity holders
 
-**Examples** of investors and parent companies. Global type: [[entity/equity-holder]].
+**Examples** of investors and parent companies. Global type: [[entities/organizations/equity-holder]].
 
 ## Examples
 

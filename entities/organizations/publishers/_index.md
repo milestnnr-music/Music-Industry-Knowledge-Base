@@ -19,7 +19,7 @@ last-updated: 2026-12-07
 
 # Publishers
 
-**Examples** of named music publishers. Global type: [[entity/publisher]].
+**Examples** of named music publishers. Global type: [[entities/organizations/publisher]].
 
 ## Examples
 

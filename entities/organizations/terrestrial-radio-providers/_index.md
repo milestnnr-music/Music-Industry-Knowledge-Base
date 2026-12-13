@@ -17,7 +17,7 @@ last-updated: 2026-12-07
 
 # Terrestrial radio providers
 
-**Examples** of AM/FM broadcasters and station groups. Global type: [[entity/terrestrial-radio-provider]].
+**Examples** of AM/FM broadcasters and station groups. Global type: [[entities/organizations/terrestrial-radio-provider]].
 
 ## Examples
 

@@ -17,7 +17,7 @@ last-updated: 2026-12-07
 
 # Digital service providers (DSPs)
 
-Global concept: [[entity/digital-service-provider]].
+Global concept: [[entities/organizations/digital-service-provider]].
 
 Named platforms (`kind: example`, e.g. Spotify, Apple Music) belong in this folder.
 

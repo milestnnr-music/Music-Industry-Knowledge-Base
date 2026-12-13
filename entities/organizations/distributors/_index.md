@@ -17,7 +17,7 @@ last-updated: 2026-12-07
 
 # Distributors
 
-**Examples** of physical and digital distributors. Global type: [[entity/distributor]].
+**Examples** of physical and digital distributors. Global type: [[entities/organizations/distributor]].
 
 ## Examples
 

@@ -33,6 +33,8 @@ User-facing summary of meaningful changes to the industry model in this vault—
 - Package **0.4.1**. A rights note may list more than one `subject` or `use`. Every listed subject must be allowed by every listed use. The reproduction right in 17 U.S.C. § 106(1) covers both a composition and a sound recording. A musical license, and a license or payment edge, still names exactly one of each.
 - Concept notes that lacked the template headings now have Scope, Related rights and objects, and Open questions. The definition already in the note stays above those sections.
 - The MLC example has Facts and Notes, and the MLC blanket-license edge has Mechanism and Diagrams.
+- Package **0.4.2**. A wikilink points at the note's file path, so Obsidian opens the note that already exists. `vault link` writes that path. Ids stay in `related` and `sources`.
+- Existing id links, such as `concept/composition` on the mechanical royalty note, now point at those files.
 
 ## Template (monthly)
 

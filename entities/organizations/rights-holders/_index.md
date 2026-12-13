@@ -17,7 +17,7 @@ last-updated: 2026-12-07
 
 # Rights holders
 
-**Examples** of rights-holding organizations (often overlap with publishers or labels). Global type: [[entity/rights-holder]].
+**Examples** of rights-holding organizations (often overlap with publishers or labels). Global type: [[entities/organizations/rights-holder]].
 
 ## Examples
 

@@ -19,7 +19,7 @@ last-updated: 2026-12-07
 
 # Performance rights organizations (PROs)
 
-**Examples** of PROs and similar societies (e.g. ASCAP, BMI, PRS, GEMA). Global type: [[entity/performance-rights-organization]].
+**Examples** of PROs and similar societies (e.g. ASCAP, BMI, PRS, GEMA). Global type: [[entities/organizations/performance-rights-organization]].
 
 ## Examples
 

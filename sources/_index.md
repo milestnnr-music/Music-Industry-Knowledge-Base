@@ -20,7 +20,7 @@ One note per statute, treatise, docket, report, feed, or newsletter. Section tex
 
 ## Definitional / statutory
 
-- [[source/copyright-act-us-1976|U.S. Copyright Act of 1976]]
+- [[sources/copyright-act-us-1976|U.S. Copyright Act of 1976]]
 
 ## To add (spine)
 

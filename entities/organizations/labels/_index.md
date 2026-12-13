@@ -19,7 +19,7 @@ last-updated: 2026-12-07
 
 # Labels
 
-**Examples** of record labels and label groups. Global type: [[entity/label]].
+**Examples** of record labels and label groups. Global type: [[entities/organizations/label]].
 
 ## Examples
 

@@ -26,8 +26,8 @@ An **actor type**: organizations that acquire, administer, and exploit rights in
 
 ## Related rights and objects
 
-- [[concept/composition]]
-- [[moc/contractual-network]]
+- [[objects/digital/composition]]
+- [[networks/contractual]]
 
 ## Open questions
 

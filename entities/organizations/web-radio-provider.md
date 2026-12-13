@@ -28,8 +28,8 @@ An **actor type**: non-terrestrial services that stream programmed or semi-progr
 
 ## Related rights and objects
 
-- [[entity/digital-service-provider]]
-- [[entity/performance-rights-organization]]
+- [[entities/organizations/digital-service-provider]]
+- [[entities/organizations/performance-rights-organization]]
 
 ## Open questions
 

@@ -17,7 +17,7 @@ last-updated: 2026-12-07
 
 # Regulators
 
-**Examples** of agencies, courts, and boards. Global type: [[entity/regulator]]. Use **edge** notes for `regulates` links with dates and sources.
+**Examples** of agencies, courts, and boards. Global type: [[entities/organizations/regulator]]. Use **edge** notes for `regulates` links with dates and sources.
 
 ## Examples
 

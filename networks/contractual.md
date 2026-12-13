@@ -31,7 +31,7 @@ flowchart LR
 
 ## Actor types (spine)
 
-- [[moc/org-type-label|Labels]], [[moc/org-type-publisher|Publishers]]
+- [[entities/organizations/labels/_index|Labels]], [[entities/organizations/publishers/_index|Publishers]]
 - Individuals (songwriter, artist) under `entities/individuals/` when added
 
 ## Edge notes

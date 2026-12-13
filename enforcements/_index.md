@@ -21,10 +21,10 @@ last-updated: 2026-12-11
 
 How an action is mediated. Every action records one of these.
 
-- [[concept/negociated|Negociated]] — a contract between non-regulators
-- [[concept/required|Required]] — a legal mandate
-- [[concept/regular|Regular]] — common business practice
-- [[concept/standard|Standard]] — a technical standard
+- [[enforcements/negociated|Negociated]] — a contract between non-regulators
+- [[enforcements/required|Required]] — a legal mandate
+- [[enforcements/regular|Regular]] — common business practice
+- [[enforcements/standard|Standard]] — a technical standard
 
 ## Changelog
 

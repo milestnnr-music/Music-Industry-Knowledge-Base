@@ -27,7 +27,7 @@ Investors, funds, parent companies, and other parties that hold ownership stakes
 
 ## Related rights and objects
 
-- [[moc/contractual-network]]
+- [[networks/contractual]]
 
 ## Open questions
 

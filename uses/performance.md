@@ -21,7 +21,7 @@ last-updated: 2026-12-13
 
 # Performance
 
-Publicly performing a [[concept/composition|composition]], or publicly playing a [[concept/sound-recording|sound recording]].
+Publicly performing a [[objects/digital/composition|composition]], or publicly playing a [[objects/digital/sound-recording|sound recording]].
 
 ## Scope
 
@@ -29,8 +29,8 @@ Publicly performing a [[concept/composition|composition]], or publicly playing a
 
 ## Related rights and objects
 
-- [[concept/composition]]
-- [[concept/sound-recording]]
+- [[objects/digital/composition]]
+- [[objects/digital/sound-recording]]
 
 ## Open questions
 

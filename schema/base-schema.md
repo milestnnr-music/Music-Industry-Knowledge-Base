@@ -98,12 +98,12 @@ Optional on those notes:
 
 | Field | Type | Meaning |
 |-------|------|---------|
-| `subject` | id | exactly `concept/composition` or `concept/sound-recording` |
-| `use` | id | a note whose `first-order` is `uses` |
+| `subject` | id, or a list of ids on a rights note | `concept/composition`, `concept/sound-recording`, or both. A musical license or a license/payment edge names exactly one. |
+| `use` | id, or a list of ids on a rights note | a note whose `first-order` is `uses`. A musical license or a license/payment edge names exactly one. |
 
 On a use (`first-order: uses`, `kind: concept`), require `sides` instead. Do not also set `subject` or `use`. `sides` is a non-empty list drawn only from those two ids. The uses map (`uses/_index.md`, `kind: moc`) does not carry `subject`, `use`, or `sides`.
 
-A rights note, a musical license, or a license/payment edge is invalid if its `subject` is not in the referenced use's `sides`.
+A rights note may list more than one `subject` or more than one `use`. Every listed subject must be one of the `sides` on every listed use. A musical license or a license/payment edge stays one subject and one use, and is invalid if that subject is not in the use's `sides`.
 
 On every other note, including a non-musical license (`licenses/nonmusical/`), `subject`, `use`, and `sides` are forbidden. `edge-type` stays `regulates`, `licenses`, `collects-for`, `owns`, `pays`, `partners-with`.
 

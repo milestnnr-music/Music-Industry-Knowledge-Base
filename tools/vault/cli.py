@@ -127,21 +127,19 @@ def placement_cmd(folder: str, index: bool, root: Path) -> None:
 @click.option("--to", "to_id", type=str, default=None, help="Edge to id")
 @click.option(
     "--subject",
-    type=str,
-    default=None,
+    multiple=True,
     help=(
-        "Copyright subject id (required on rights notes, musical license notes, "
-        "and licenses/pays edges)"
+        "Copyright subject id. Required on rights notes, musical license notes, "
+        "and licenses/pays edges. Repeat on a rights note to name more than one."
     ),
 )
 @click.option(
     "--use",
     "use_id",
-    type=str,
-    default=None,
+    multiple=True,
     help=(
-        "Use note id (required with --subject on rights notes, musical license "
-        "notes, and licenses/pays edges)"
+        "Use note id. Required with --subject on rights notes, musical license "
+        "notes, and licenses/pays edges. Repeat on a rights note to name more than one."
     ),
 )
 @click.option(
@@ -188,8 +186,8 @@ def new_cmd(
     edge_type: str | None,
     from_id: str | None,
     to_id: str | None,
-    subject: str | None,
-    use_id: str | None,
+    subject: tuple[str, ...],
+    use_id: tuple[str, ...],
     sides: tuple[str, ...],
     authority: str | None,
     inbox: bool,

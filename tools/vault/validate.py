@@ -4,7 +4,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from vault.discover import iter_note_paths, load_rules
-from vault.models import Kind, NoteFrontmatter, validate_frontmatter
+from vault.models import Kind, NoteFrontmatter, id_list, validate_frontmatter
 from vault.parse import parse_note
 from vault.path_rules import (
     check_edge_requirements,
@@ -63,10 +63,8 @@ def _collect_ref_ids(note: NoteFrontmatter) -> list[tuple[str, str]]:
         pairs.append(("from", note.from_id))
     if note.to_id:
         pairs.append(("to", note.to_id))
-    if note.subject:
-        pairs.append(("subject", note.subject))
-    if note.use:
-        pairs.append(("use", note.use))
+    pairs.extend(("subject", item) for item in id_list(note.subject))
+    pairs.extend(("use", item) for item in id_list(note.use))
     if note.enforcement:
         pairs.append(("enforcement", note.enforcement))
     for side in note.sides or []:
@@ -163,31 +161,35 @@ def validate_vault(
 
         notes_by_id = {note.id: note for _, note, _ in parsed_notes}
         for rel, note, _ in parsed_notes:
-            if not note.use:
+            uses = id_list(note.use)
+            subjects = id_list(note.subject)
+            if not uses:
                 continue
-            target = notes_by_id.get(note.use)
-            if target is None:
-                continue
-            if target.first_order != "uses":
-                result.issues.append(
-                    Issue(
-                        rel,
-                        f"use {note.use!r} does not point at a uses note "
-                        f"(first-order is {target.first_order!r})",
-                        "error",
+            for use_id in uses:
+                target = notes_by_id.get(use_id)
+                if target is None:
+                    continue
+                if target.first_order != "uses":
+                    result.issues.append(
+                        Issue(
+                            rel,
+                            f"use {use_id!r} does not point at a uses note "
+                            f"(first-order is {target.first_order!r})",
+                            "error",
+                        )
                     )
-                )
-                continue
-            allowed = list(target.sides or [])
-            if note.subject not in allowed:
-                result.issues.append(
-                    Issue(
-                        rel,
-                        f"subject {note.subject!r} is not allowed by {note.use} "
-                        f"(sides: {allowed})",
-                        "error",
-                    )
-                )
+                    continue
+                allowed = list(target.sides or [])
+                for subject in subjects:
+                    if subject not in allowed:
+                        result.issues.append(
+                            Issue(
+                                rel,
+                                f"subject {subject!r} is not allowed by {use_id} "
+                                f"(sides: {allowed})",
+                                "error",
+                            )
+                        )
 
         for rel, note, _ in parsed_notes:
             if not note.enforcement:

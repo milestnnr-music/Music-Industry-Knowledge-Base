@@ -174,6 +174,20 @@ def default_territory(kind: str, *, inbox_raw: bool = False) -> str:
     return "global"
 
 
+def _id_values(value: str | list[str] | tuple[str, ...] | None) -> list[str]:
+    if value is None or value == "":
+        return []
+    if isinstance(value, str):
+        return [value]
+    return [item for item in value if item]
+
+
+def _one_or_list(values: list[str]) -> str | list[str]:
+    if len(values) == 1:
+        return values[0]
+    return values
+
+
 def _needs_subject_use(
     first_order: str, second_order: str, kind: str, edge_type: str | None
 ) -> bool:
@@ -197,8 +211,8 @@ def build_frontmatter(
     to_id: str | None = None,
     authority: str | None = None,
     inbox_capture: bool = False,
-    subject: str | None = None,
-    use: str | None = None,
+    subject: str | list[str] | tuple[str, ...] | None = None,
+    use: str | list[str] | tuple[str, ...] | None = None,
     sides: list[str] | tuple[str, ...] | None = None,
 ) -> dict:
     rules_doc = load_rules()
@@ -252,15 +266,21 @@ def build_frontmatter(
         meta["from"] = from_id
         meta["to"] = to_id
 
+    subjects = _id_values(subject)
+    uses = _id_values(use)
     if _needs_subject_use(fo, so, kind, edge_type):
-        if not subject or not use:
+        if not subjects or not uses:
             raise ValueError(
                 "rights notes, musical license notes, and licenses/pays edges "
                 "require --subject and --use"
             )
-        meta["subject"] = subject
-        meta["use"] = use
-    elif subject or use:
+        if fo != "rights" and (len(subjects) > 1 or len(uses) > 1):
+            raise ValueError(
+                "only rights notes may repeat --subject or --use"
+            )
+        meta["subject"] = _one_or_list(subjects)
+        meta["use"] = _one_or_list(uses)
+    elif subjects or uses:
         raise ValueError(
             "--subject and --use are only for rights notes, musical license notes, "
             "and licenses/pays edges"
@@ -414,8 +434,8 @@ def plan_new_note(
     authority: str | None = None,
     inbox_capture: bool = False,
     bare_body: bool = False,
-    subject: str | None = None,
-    use: str | None = None,
+    subject: str | list[str] | tuple[str, ...] | None = None,
+    use: str | list[str] | tuple[str, ...] | None = None,
     sides: list[str] | tuple[str, ...] | None = None,
 ) -> NewNotePlan:
     slug = slugify(slug)

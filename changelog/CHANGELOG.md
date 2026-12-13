@@ -30,6 +30,7 @@ User-facing summary of meaningful changes to the industry model in this vault—
 ## 2026-12-13
 
 - Licenses are their own type. Notes live under `licenses/musical` or `licenses/nonmusical`. The blanket license moved out of `rights/monetary`; its id stays `concept/blanket-license`. A musical license names one `subject` and one `use`. A non-musical license does not.
+- Package **0.4.1**. A rights note may list more than one `subject` or `use`. Every listed subject must be allowed by every listed use. The reproduction right in 17 U.S.C. § 106(1) covers both a composition and a sound recording. A musical license, and a license or payment edge, still names exactly one of each.
 
 ## Template (monthly)
 

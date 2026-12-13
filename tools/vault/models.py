@@ -76,6 +76,15 @@ _ENFORCEMENT_IDS = frozenset(ENFORCEMENT_IDS)
 _LICENSE_OR_PAY = frozenset({EdgeType.licenses, EdgeType.pays})
 
 
+def id_list(value: str | list[str] | None) -> list[str]:
+    """One id, or several. A blank string counts as none."""
+    if value is None or value == "":
+        return []
+    if isinstance(value, str):
+        return [value]
+    return [item for item in value if item]
+
+
 def _coerce_list(value: Any) -> list:
     if value is None:
         return []
@@ -105,8 +114,8 @@ class NoteFrontmatter(BaseModel):
     edge_type: EdgeType | None = Field(default=None, alias="edge-type")
     from_id: str | None = Field(default=None, alias="from")
     to_id: str | None = Field(default=None, alias="to")
-    subject: str | None = None
-    use: str | None = None
+    subject: str | list[str] | None = None
+    use: str | list[str] | None = None
     sides: list[str] | None = None
     enforcement: str | None = None
     since: str | int | None = None
@@ -218,15 +227,25 @@ class NoteFrontmatter(BaseModel):
         use_concept = self.first_order == "uses" and self.kind == Kind.concept
 
         if pair:
-            if not self.subject or not self.use:
+            subjects = id_list(self.subject)
+            uses = id_list(self.use)
+            if not subjects or not uses:
                 raise ValueError(
                     "rights notes, musical license notes, and licenses/pays edges "
                     "require subject and use"
                 )
-            if self.subject not in _LEGAL_SUBJECTS:
+            rights = self.first_order == "rights"
+            if not rights and (
+                isinstance(self.subject, list) or isinstance(self.use, list)
+            ):
+                raise ValueError(
+                    "only rights notes may list more than one subject or use"
+                )
+            invalid = [item for item in subjects if item not in _LEGAL_SUBJECTS]
+            if invalid:
                 raise ValueError(
                     "subject must be concept/composition or concept/sound-recording, "
-                    f"got {self.subject!r}"
+                    f"got {invalid!r}"
                 )
             if self.sides is not None:
                 raise ValueError(

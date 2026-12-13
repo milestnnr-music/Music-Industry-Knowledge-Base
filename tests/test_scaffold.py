@@ -332,6 +332,39 @@ def test_new_nonmusical_license_scaffold_validates() -> None:
     assert note is not None
 
 
+def test_new_rights_note_repeats_subject() -> None:
+    plan = plan_new_note(
+        ROOT,
+        slug="reproduction-right",
+        folder="rights/executive",
+        kind="concept",
+        subject=["concept/composition", "concept/sound-recording"],
+        use="concept/reproduction",
+        bare_body=True,
+    )
+    assert plan.meta["subject"] == [
+        "concept/composition",
+        "concept/sound-recording",
+    ]
+    assert plan.meta["use"] == "concept/reproduction"
+    note, err = validate_frontmatter(plan.meta)
+    assert err is None
+    assert note is not None
+
+
+def test_new_license_rejects_repeated_subject() -> None:
+    with pytest.raises(ValueError, match="only rights notes may repeat"):
+        plan_new_note(
+            ROOT,
+            slug="both",
+            folder="licenses/musical",
+            kind="concept",
+            subject=["concept/composition", "concept/sound-recording"],
+            use="concept/reproduction",
+            bare_body=True,
+        )
+
+
 def test_new_rights_note_requires_subject_and_use() -> None:
     with pytest.raises(ValueError, match="--subject and --use"):
         plan_new_note(

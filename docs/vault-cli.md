@@ -212,6 +212,16 @@ The default is a preview (unified diff and a summary). `--write` updates the bod
 
 The command refuses a note that `vault validate` already rejects. Each entry in `sources` and `related` is a note id, such as `provision/17-usc-102` or `source/copyright-act-us-1976`, not a file path such as `sources/copyright-act-us-1976`. For a statute, leave `sources` empty, write the citation in the prose, and run `vault link` with `--write`. The command fills in the provision id.
 
+More than one source has to be a YAML list. A single id on the `sources:` line is a string, and `--write` cannot add further ids beside it. Use a block list, including when there is only one id today:
+
+```yaml
+sources:
+  - source/copyright-act-us-1976
+  - provision/17-usc-106
+```
+
+An empty list is `sources: []`. `related` uses the same shape.
+
 A provision is matched on its aliases and its id, not on its title, so a caption such as "Definitions" stays plain text.
 
 **How to cite a section.** Write the title, the code, the section sign, and the section number. Any of these match the same note, and the link label keeps the spelling you typed:

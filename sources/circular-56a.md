@@ -39,6 +39,7 @@ last-checked: '2026-12-12'
 
 1. Songs are really two completely different works
 2. Applications for copyrights largely happen online
+3. If the songwriter is also recording it, they can fill out one form only.
 
 ## Changelog
 

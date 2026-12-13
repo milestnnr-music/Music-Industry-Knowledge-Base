@@ -2,14 +2,12 @@ General TODO board:
 ---
 **Organizational**
 
-- Clear up distinction between "RIGHTS" and the "LICENSES" that can be used to 'exploit' those rights
-    - Separate named folders?
-    - Separate data types?
-
 - Make sure sources folder has separations between definitions
     - Add some type which is regular -- not definition or speculation, but something in between
 
 - Spec out different/optional headers for specific types?
+
+- How to organize laws/rights in other countries/global scope?
 
 **Code**
 - Vault validate should check that we have the right headers on every file
@@ -58,7 +56,7 @@ Uses name which copyrights they apply to. Rights notes and license or payment ed
 0.3.0 - DONE
 Every action records one enforcement mode. Validate requires the field. New notes leave it for the author to fill in.
 
-0.6.0 - INPROGRESS
+0.4.0 - DONE
 Adding in a legal provision data type, and tools to search and sync files in that type
 
 0.5.0 - PLANNED

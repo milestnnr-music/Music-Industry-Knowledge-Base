@@ -129,14 +129,20 @@ def placement_cmd(folder: str, index: bool, root: Path) -> None:
     "--subject",
     type=str,
     default=None,
-    help="Copyright subject id (required on rights notes and licenses/pays edges)",
+    help=(
+        "Copyright subject id (required on rights notes, musical license notes, "
+        "and licenses/pays edges)"
+    ),
 )
 @click.option(
     "--use",
     "use_id",
     type=str,
     default=None,
-    help="Use note id (required with --subject on rights notes and licenses/pays edges)",
+    help=(
+        "Use note id (required with --subject on rights notes, musical license "
+        "notes, and licenses/pays edges)"
+    ),
 )
 @click.option(
     "--sides",

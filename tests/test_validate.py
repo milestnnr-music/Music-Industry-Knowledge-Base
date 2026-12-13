@@ -12,6 +12,10 @@ def test_vault_validate_passes() -> None:
     result = validate_vault(ROOT)
     assert result.ok, [f"{i.relative}: {i.message}" for i in result.errors]
     assert len(result.ids) >= 30
+    assert (
+        result.ids["concept/blanket-license"]
+        == "licenses/musical/blanket-license.md"
+    )
 
 
 def _write(root: Path, relative: str, text: str) -> None:
@@ -108,6 +112,67 @@ def _seed_subjects(root: Path) -> None:
             ),
         ),
     )
+
+
+def test_musical_license_missing_subject_and_use_fails(tmp_path: Path) -> None:
+    _write(
+        tmp_path,
+        "licenses/musical/bare.md",
+        _note("concept/bare-license", "Bare", "concept", "licenses", "musical"),
+    )
+    result = validate_vault(tmp_path)
+    assert not result.ok
+    messages = _messages(result, "licenses/musical/bare.md")
+    assert any("require subject and use" in message for message in messages)
+    assert any("path rule requires 'subject'" in message for message in messages)
+    assert any("path rule requires 'use'" in message for message in messages)
+
+
+def test_musical_license_subject_must_match_use_sides(tmp_path: Path) -> None:
+    _seed_subjects(tmp_path)
+    _write(
+        tmp_path,
+        "licenses/musical/sheet.md",
+        _note(
+            "concept/sheet-license",
+            "Sheet license",
+            "concept",
+            "licenses",
+            "musical",
+            extra=(
+                "subject: concept/sound-recording\n"
+                "use: concept/print-publication\n"
+            ),
+        ),
+    )
+    result = validate_vault(tmp_path)
+    assert not result.ok
+    assert any(
+        "is not allowed by" in message and "concept/sound-recording" in message
+        for message in _messages(result, "licenses/musical/sheet.md")
+    )
+
+
+def test_nonmusical_license_rejects_subject() -> None:
+    _, err = validate_frontmatter(
+        {
+            "id": "concept/likeness",
+            "title": "Likeness",
+            "kind": "concept",
+            "first-order": "licenses",
+            "second-order": "nonmusical",
+            "aliases": ["concept/likeness"],
+            "territory": "global",
+            "status": "draft",
+            "sources": [],
+            "related": [],
+            "last-updated": "2026-12-13",
+            "subject": "concept/composition",
+            "use": "concept/reproduction",
+        }
+    )
+    assert err is not None
+    assert "not allowed on this note" in err
 
 
 def test_rights_note_missing_subject_and_use_fails(tmp_path: Path) -> None:

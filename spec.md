@@ -139,9 +139,30 @@ Entitlements to money
 - Master Recording royalties
 - Syncronization royalties
 
+- Artist advances
+- Other artist fees
+
 #### Executive
 
 Entitlements to controlling usage of music
+
+- Controlling first usage
+- Right of distribution etc.
+
+### Licenses
+
+Documents or agreements designed to 'exploit' the various rights/entitlements an entity may have, or transferring those rights to another entity. Folder: `/licenses`. A musical license names one `subject` and one `use`. A non-musical license does not.
+
+#### Musical
+
+Licenses which deal with musical material only
+
+#### Non-musical
+
+Licenses which deal with non-musical subjects.
+
+- An artist's image and likeness
+- Etc.
 
 ### Regulations
 
@@ -360,6 +381,7 @@ Starting with first order data types:
 /objects
 /standards
 /rights
+/licenses
 /uses
 /regulations
 /standards
@@ -378,6 +400,9 @@ And then entering in more specific types:
 /rights
     /monetary
     /executive
+/licenses
+    /musical
+    /nonmusical
 /uses
     /activity
 /enforcements
@@ -385,7 +410,7 @@ And then entering in more specific types:
 
 etc.
 
-A use (folder `/uses`, second-order `activity`) lists which subjects that activity can attach to (`concept/composition`, `concept/sound-recording`, or both). A right, or a license or payment action, names one `subject` and one `use`. The industry name stays on the rights note. The activity stays on the use note.
+A use (folder `/uses`, second-order `activity`) lists which subjects that activity can attach to (`concept/composition`, `concept/sound-recording`, or both). A right, a musical license, or a license or payment action, names one `subject` and one `use`. A non-musical license does not. The industry name stays on the rights or license note. The activity stays on the use note.
 
 Every action names one enforcement mode (`concept/negociated`, `concept/required`, `concept/regular`, or `concept/standard`). The contract, regulation, or technical standard that carries it stays a source or a related note.
 

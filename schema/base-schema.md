@@ -90,10 +90,11 @@ Optional on those notes:
 
 ### Subject, use, and sides
 
-`subject` and `use` are required together when either:
+`subject` and `use` are required together when any of these hold:
 
 - `kind: edge` and `edge-type` is `licenses` or `pays`
 - `first-order: rights` (concepts and examples)
+- `first-order: licenses` and `second-order: musical` (concepts under `licenses/musical/`)
 
 | Field | Type | Meaning |
 |-------|------|---------|
@@ -102,9 +103,9 @@ Optional on those notes:
 
 On a use (`first-order: uses`, `kind: concept`), require `sides` instead. Do not also set `subject` or `use`. `sides` is a non-empty list drawn only from those two ids. The uses map (`uses/_index.md`, `kind: moc`) does not carry `subject`, `use`, or `sides`.
 
-A rights note or a license/payment edge is invalid if its `subject` is not in the referenced use's `sides`.
+A rights note, a musical license, or a license/payment edge is invalid if its `subject` is not in the referenced use's `sides`.
 
-On every other note, `subject`, `use`, and `sides` are forbidden. `edge-type` stays `regulates`, `licenses`, `collects-for`, `owns`, `pays`, `partners-with`.
+On every other note, including a non-musical license (`licenses/nonmusical/`), `subject`, `use`, and `sides` are forbidden. `edge-type` stays `regulates`, `licenses`, `collects-for`, `owns`, `pays`, `partners-with`.
 
 ### Enforcement
 
@@ -124,7 +125,7 @@ vault link slug --write
 
 ## Templates
 
-Body headings live in [`../templates/`](../templates/): `concept.md`, `example.md`, `edge.md`, `source.md`, `provision.md`. `vault new` copies that body into the new note and fills the title, date, territory, and edge endpoints. Rights notes and licenses or payment edges also require `subject` and `use`. A uses note gets `sides` (both subject ids when `--sides` is omitted).
+Body headings live in [`../templates/`](../templates/): `concept.md`, `example.md`, `edge.md`, `source.md`, `provision.md`. `vault new` copies that body into the new note and fills the title, date, territory, and edge endpoints. Rights notes, musical license notes, and licenses or payment edges also require `subject` and `use`. A uses note gets `sides` (both subject ids when `--sides` is omitted). A non-musical license does not take `subject` or `use`.
 
 Worked chain demonstrating all four kinds: see [`../example_item.md`](../example_item.md).
 
@@ -139,7 +140,9 @@ vault new issue-sync -f actions/associative --kind edge --edge-type licenses --f
 vault new remit-mechanicals -f actions/associative --kind edge --edge-type pays --from entity/digital-service-provider --to entity/mechanical-licensing-collective --subject concept/composition --use concept/reproduction --dry-run
 vault new my-use -f uses --kind concept --dry-run
 vault new my-print-use -f uses --kind concept --sides concept/composition --dry-run
-vault link rights/monetary/blanket-license.md
+vault new my-license -f licenses/musical --kind concept --subject concept/composition --use concept/reproduction --dry-run
+vault new my-likeness -f licenses/nonmusical --kind concept --dry-run
+vault link licenses/musical/blanket-license.md
 ```
 
 Flag-by-flag rules and one example of each case: [`../docs/vault-cli.md`](../docs/vault-cli.md).

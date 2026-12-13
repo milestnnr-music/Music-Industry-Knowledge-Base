@@ -42,8 +42,9 @@ source "/Users/milestanner/Desktop/Music Industry Knowledge Base/bin/enter"
 ```bash
 vault validate
 vault placement rights/monetary
-vault link rights/monetary/blanket-license.md
-vault link rights/monetary/blanket-license.md --write
+vault placement licenses/musical
+vault link licenses/musical/blanket-license.md
+vault link licenses/musical/blanket-license.md --write
 ```
 
 Examples for `vault new`, including required and optional subject flags, are under [`vault new`](#vault-new) below.
@@ -81,8 +82,8 @@ Hooks run `vault validate` on commit.
 
 ## What is checked
 
-1. **Frontmatter** (Pydantic): required fields per `kind`, `territory` rules, `edge`/`source`/`provision` extensions, conditional `subject` / `use` / `sides`, `id` in `aliases`, id prefix conventions. An `enforcement` value, when present, must be one of the four mode ids, and only an edge may carry it. Kind `provision` is one numbered unit of enacted text at `sources/provisions/{slug}.md`, with id `provision/{slug}`. It requires `instrument` (the `source` reading note for the whole instrument) and `last-checked` (the retrieval date). It does not require `authority`. `instrument` is forbidden on every other kind. `provisions` is allowed only on a `source`.
-2. **Path rules**: `first-order`, `second-order`, and allowed `kind` for the file path. `require` on the matched rule, and top-level `edge-requirements`, are enforced. Every edge must have `enforcement`. License and payment edges must also have `subject` and `use`. `sources/provisions/*.md` requires `instrument`.
+1. **Frontmatter** (Pydantic): required fields per `kind`, `territory` rules, `edge`/`source`/`provision` extensions, conditional `subject` / `use` / `sides`, `id` in `aliases`, id prefix conventions. An `enforcement` value, when present, must be one of the four mode ids, and only an edge may carry it. Kind `provision` is one numbered unit of enacted text at `sources/provisions/{slug}.md`, with id `provision/{slug}`. It requires `instrument` (the `source` reading note for the whole instrument) and `last-checked` (the retrieval date). It does not require `authority`. `instrument` is forbidden on every other kind. `provisions` is allowed only on a `source`. A musical license (`first-order: licenses`, `second-order: musical`) requires `subject` and `use`. A non-musical license must not set them.
+2. **Path rules**: `first-order`, `second-order`, and allowed `kind` for the file path. `require` on the matched rule, and top-level `edge-requirements`, are enforced. Every edge must have `enforcement`. License and payment edges, and notes under `licenses/musical/`, must also have `subject` and `use`. `sources/provisions/*.md` requires `instrument`.
 3. **References**: `related`, `sources`, `implements`, `from`, `to`, `subject`, `use`, `enforcement`, `instrument`, `provisions`, and each `sides` entry point at existing `id`s. `use` must be a uses note, and `subject` must be one of that use's `sides`. `enforcement` must be an enforcements note. `instrument` must be a `source` note. Each `provisions` id must be a `provision` note whose `instrument` equals this source.
 4. **Warnings**: missing frontmatter, unmatched path rules, missing `## Changelog`.
 
@@ -102,7 +103,7 @@ Pass either `-f` / `--folder` or `-p` / `--path`. The other flags below are requ
 | `--title` | Optional. Empty by default. |
 | `--territory` | Optional. Concepts default to `global`; examples, edges, sources, and provisions default to `US`. |
 | `--edge-type`, `--from`, `--to` | Required together for every `edge`. `--edge-type` is `regulates`, `licenses`, `collects-for`, `owns`, `pays`, or `partners-with`. |
-| `--subject`, `--use` | Required together for a rights note (`rights/monetary`, `rights/executive`) and for an edge whose `--edge-type` is `licenses` or `pays`. The command refuses to write the file without both. They are stored as the ids you pass. `--subject` is `concept/composition` or `concept/sound-recording`. `--use` is the id of a note under `uses/`. |
+| `--subject`, `--use` | Required together for a rights note (`rights/monetary`, `rights/executive`), a musical license (`licenses/musical`), and an edge whose `--edge-type` is `licenses` or `pays`. The command refuses to write the file without both. They are stored as the ids you pass. `--subject` is `concept/composition` or `concept/sound-recording`. `--use` is the id of a note under `uses/`. A non-musical license (`licenses/nonmusical`) must not set them. |
 | `--sides` | Optional, and only on a uses concept. Repeat once per subject. Omitted, the note lists both `concept/composition` and `concept/sound-recording`. |
 | `--authority` | Optional for a `source`. One of `historical`, `definitional`, `speculative`, `feed`. Default `definitional`. |
 | `--inbox` | Optional. Inbox capture (`status: inbox`, `confidence: low`). |
@@ -122,6 +123,21 @@ vault new performance-royalty -f rights/monetary --kind concept \
   --subject concept/composition \
   --use concept/performance \
   --dry-run
+```
+
+**Musical license.** Same flags. The file lands in `licenses/musical/` with `first-order: licenses` and `second-order: musical`.
+
+```bash
+vault new blanket-license -f licenses/musical --kind concept \
+  --subject concept/composition \
+  --use concept/reproduction \
+  --dry-run
+```
+
+**Non-musical license.** `--subject` and `--use` are refused. The file lands in `licenses/nonmusical/`.
+
+```bash
+vault new likeness -f licenses/nonmusical --kind concept --dry-run
 ```
 
 **License edge.** `--edge-type`, `--from`, `--to`, `--subject`, and `--use` are required. With `--folder` and those endpoints set, the filename becomes `{edge-type}--{from-slug}--{to-slug}.md`. The slug argument is still required and becomes the default `id` (`edge/{slug}`) unless you pass `--id`.

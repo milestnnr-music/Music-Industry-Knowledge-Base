@@ -244,6 +244,94 @@ def test_new_moc_index() -> None:
     assert plan.meta["id"] == "moc/org-type-test-type"
 
 
+def test_probe_placement_licenses() -> None:
+    musical = get_placement("licenses/musical")
+    assert musical is not None
+    assert musical.first_order == "licenses"
+    assert musical.second_order == "musical"
+    assert musical.allowed_kinds == ["concept"]
+    assert musical.default_kind() == "concept"
+
+    nonmusical = get_placement("licenses/nonmusical")
+    assert nonmusical is not None
+    assert nonmusical.first_order == "licenses"
+    assert nonmusical.second_order == "nonmusical"
+    assert nonmusical.allowed_kinds == ["concept"]
+
+
+def test_new_musical_license_requires_subject_and_use() -> None:
+    with pytest.raises(ValueError, match="--subject and --use"):
+        plan_new_note(
+            ROOT,
+            slug="sync-license",
+            folder="licenses/musical",
+            kind="concept",
+            bare_body=True,
+        )
+
+
+def test_new_musical_license_scaffold_validates() -> None:
+    plan = plan_new_note(
+        ROOT,
+        slug="sync-license",
+        folder="licenses/musical",
+        kind="concept",
+        subject="concept/composition",
+        use="concept/audiovisual",
+        bare_body=True,
+    )
+    assert plan.relative == "licenses/musical/sync-license.md"
+    assert plan.meta["first-order"] == "licenses"
+    assert plan.meta["second-order"] == "musical"
+    assert plan.meta["subject"] == "concept/composition"
+    assert plan.meta["use"] == "concept/audiovisual"
+    note, err = validate_frontmatter(plan.meta)
+    assert err is None
+    assert note is not None
+    rules = load_rules()["rules"]
+    rule = find_matching_rule(plan.relative, rules)
+    assert rule is not None
+    assert rule["require"] == ["subject", "use"]
+    assert not check_path_rule(
+        plan.relative,
+        note.kind.value,
+        note.first_order,
+        note.second_order,
+        rule,
+    )
+
+
+def test_new_nonmusical_license_rejects_subject() -> None:
+    with pytest.raises(ValueError, match="only for"):
+        plan_new_note(
+            ROOT,
+            slug="likeness",
+            folder="licenses/nonmusical",
+            kind="concept",
+            subject="concept/composition",
+            use="concept/reproduction",
+            bare_body=True,
+        )
+
+
+def test_new_nonmusical_license_scaffold_validates() -> None:
+    plan = plan_new_note(
+        ROOT,
+        slug="likeness",
+        folder="licenses/nonmusical",
+        kind="concept",
+        bare_body=True,
+    )
+    assert plan.relative == "licenses/nonmusical/likeness.md"
+    assert plan.meta["first-order"] == "licenses"
+    assert plan.meta["second-order"] == "nonmusical"
+    assert "subject" not in plan.meta
+    assert "use" not in plan.meta
+    note, err = validate_frontmatter(plan.meta)
+    assert err is None
+    assert note is not None
+
+
 def test_new_rights_note_requires_subject_and_use() -> None:
     with pytest.raises(ValueError, match="--subject and --use"):
         plan_new_note(

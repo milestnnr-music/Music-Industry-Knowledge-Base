@@ -27,6 +27,10 @@ User-facing summary of meaningful changes to the industry model in this vault—
 - A provision note is one section of enacted text. The Copyright Act reading note lists twenty Title 17 sections, and `vault sync` fills them from the current official U.S. Code. A citation such as `17 U.S.C. § 115(c)(1)` links to that heading, and the provision id is recorded in `sources`.
 - Additions of some definitions and concepts such as phonorecords, distribution etc.
 
+## 2026-12-13
+
+- Licenses are their own type. Notes live under `licenses/musical` or `licenses/nonmusical`. The blanket license moved out of `rights/monetary`; its id stays `concept/blanket-license`. A musical license names one `subject` and one `use`. A non-musical license does not.
+
 ## Template (monthly)
 
 ### YYYY-MM

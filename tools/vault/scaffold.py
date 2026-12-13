@@ -174,8 +174,12 @@ def default_territory(kind: str, *, inbox_raw: bool = False) -> str:
     return "global"
 
 
-def _needs_subject_use(first_order: str, kind: str, edge_type: str | None) -> bool:
+def _needs_subject_use(
+    first_order: str, second_order: str, kind: str, edge_type: str | None
+) -> bool:
     if first_order == "rights":
+        return True
+    if first_order == "licenses" and second_order == "musical":
         return True
     return kind == Kind.edge.value and edge_type in _LICENSE_OR_PAY
 
@@ -248,16 +252,18 @@ def build_frontmatter(
         meta["from"] = from_id
         meta["to"] = to_id
 
-    if _needs_subject_use(fo, kind, edge_type):
+    if _needs_subject_use(fo, so, kind, edge_type):
         if not subject or not use:
             raise ValueError(
-                "rights notes and licenses/pays edges require --subject and --use"
+                "rights notes, musical license notes, and licenses/pays edges "
+                "require --subject and --use"
             )
         meta["subject"] = subject
         meta["use"] = use
     elif subject or use:
         raise ValueError(
-            "--subject and --use are only for rights notes and licenses/pays edges"
+            "--subject and --use are only for rights notes, musical license notes, "
+            "and licenses/pays edges"
         )
 
     if fo == "uses" and kind == Kind.concept.value:

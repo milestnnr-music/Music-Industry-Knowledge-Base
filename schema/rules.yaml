@@ -79,6 +79,19 @@ rules:
     kinds: [concept, example]
     require: [subject, use]
 
+  # Musical notes name a copyright subject and a use.
+  # Non-musical notes (likeness and similar) do not.
+  - match: "licenses/musical/*.md"
+    first-order: licenses
+    second-order: musical
+    kinds: [concept]
+    require: [subject, use]
+
+  - match: "licenses/nonmusical/*.md"
+    first-order: licenses
+    second-order: nonmusical
+    kinds: [concept]
+
   - match: "entities/organizations/*/_index.md"
     first-order: entities
     second-order: organizations

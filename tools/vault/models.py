@@ -207,15 +207,21 @@ class NoteFrontmatter(BaseModel):
 
     @model_validator(mode="after")
     def subject_use_rules(self) -> NoteFrontmatter:
-        pair = self.first_order == "rights" or (
-            self.kind == Kind.edge and self.edge_type in _LICENSE_OR_PAY
+        musical_license = (
+            self.first_order == "licenses" and self.second_order == "musical"
+        )
+        pair = (
+            self.first_order == "rights"
+            or musical_license
+            or (self.kind == Kind.edge and self.edge_type in _LICENSE_OR_PAY)
         )
         use_concept = self.first_order == "uses" and self.kind == Kind.concept
 
         if pair:
             if not self.subject or not self.use:
                 raise ValueError(
-                    "rights notes and licenses/pays edges require subject and use"
+                    "rights notes, musical license notes, and licenses/pays edges "
+                    "require subject and use"
                 )
             if self.subject not in _LEGAL_SUBJECTS:
                 raise ValueError(
@@ -224,7 +230,8 @@ class NoteFrontmatter(BaseModel):
                 )
             if self.sides is not None:
                 raise ValueError(
-                    "rights notes and licenses/pays edges must not set sides"
+                    "rights notes, musical license notes, and licenses/pays edges "
+                    "must not set sides"
                 )
             return self
 

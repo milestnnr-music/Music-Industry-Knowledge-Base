@@ -2,8 +2,8 @@
 id: concept/blanket-license
 title: Blanket license
 kind: concept
-first-order: rights
-second-order: monetary
+first-order: licenses
+second-order: musical
 aliases:
   - concept/blanket-license
 territory: global
@@ -12,7 +12,7 @@ sources: []
 related: []
 subject: concept/composition
 use: concept/reproduction
-last-updated: 2026-12-11
+last-updated: 2026-12-13
 ---
 
 # Blanket license
@@ -21,5 +21,6 @@ One grant to reproduce many compositions in a catalog, rather than a separate li
 
 ## Changelog
 
+- 2026-12-13 — Moved from `rights/monetary/` to `licenses/musical/`. `first-order` is `licenses` and `second-order` is `musical`. The id is unchanged.
 - 2026-12-11 — Corrected the definition to a blanket grant of reproduction of compositions (`subject: concept/composition`, `use: concept/reproduction`). The previous text mixed sound recordings, streaming, and performance and is removed.
 - 2026-12-09 — Initial note.

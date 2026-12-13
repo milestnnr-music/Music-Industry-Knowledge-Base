@@ -13,7 +13,7 @@ sources: []
 related:
   - entity/label
   - moc/interchange-network
-last-updated: 2026-12-07
+last-updated: 2026-12-13
 ---
 
 # Distributor
@@ -21,6 +21,20 @@ last-updated: 2026-12-07
 Organizations that deliver recordings and related metadata to retailers, DSPs, and other outlets—often for labels or self-released artists. 
 Distinct from **DSPs** (which serve listeners) and **publishers** (which focus on compositions). 
 
+## Scope
+
+- **Includes:** organizations that deliver recordings and related metadata to retailers, DSPs, and other outlets, often for labels or self-released artists.
+- **Excludes:** DSPs, which serve listeners, and publishers, which focus on compositions.
+
+## Related rights and objects
+
+- [[entity/label]]
+
+## Open questions
+
+- TBD
+
 ## Changelog
 
+- 2026-12-13 — Added the concept template headings.
 - 2026-12-07 — Organization-type placeholder.

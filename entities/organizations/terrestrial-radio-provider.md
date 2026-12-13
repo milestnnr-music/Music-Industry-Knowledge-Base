@@ -14,13 +14,28 @@ sources: []
 related:
   - entity/performance-rights-organization
   - moc/monetary-network
-last-updated: 2026-12-07
+last-updated: 2026-12-13
 ---
 
 # Terrestrial radio provider
 
 An **actor type**: over-the-air broadcasters (AM, FM, and related terrestrial services) that perform music to the public. Licensing and royalty rules vary sharply by **territory** (e.g. composition performance vs. sound recording performance). Named **examples** in [terrestrial-radio-providers/](terrestrial-radio-providers/_index.md).
 
+## Scope
+
+- **Includes:** over-the-air broadcasters (AM, FM, and related terrestrial services) that perform music to the public.
+- Licensing and royalty rules vary by territory, including composition performance versus sound recording performance.
+
+## Related rights and objects
+
+- [[entity/performance-rights-organization]]
+- [[moc/monetary-network]]
+
+## Open questions
+
+- TBD
+
 ## Changelog
 
+- 2026-12-13 — Added the concept template headings.
 - 2026-12-07 — Organization-type placeholder.

@@ -16,7 +16,7 @@ related:
   - concept/composition
   - concept/mechanical-royalty
   - concept/performance
-last-updated: 2026-12-07
+last-updated: 2026-12-13
 ---
 
 # Sound recording
@@ -27,6 +27,22 @@ As per [[sources/provisions/17-usc-102#(a)(7)|17 U.S.C. § 102(a)(7)]], this is 
 
 Revenue and rights are allocated separately from [[concept/composition|composition]]-side [[concept/mechanical-royalty|mechanical royalties]] in many deals.
 
+## Scope
+
+- **Includes:** a particular recorded performance or fixation of a composition; the master in industry speech.
+- **Excludes:** the composition itself. Revenue and rights are allocated separately from composition-side mechanical royalties in many deals.
+
+## Related rights and objects
+
+- [[concept/composition]]
+- [[concept/performance]]
+- [[concept/mechanical-royalty]]
+
+## Open questions
+
+- TBD
+
 ## Changelog
 
+- 2026-12-13 — Added the concept template headings.
 - 2026-12-07 — Stub for [[concept/mechanical-royalty|mechanical royalty]] chain linking.

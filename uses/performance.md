@@ -16,13 +16,27 @@ related:
 sides:
   - concept/composition
   - concept/sound-recording
-last-updated: 2026-12-11
+last-updated: 2026-12-13
 ---
 
 # Performance
 
 Publicly performing a [[concept/composition|composition]], or publicly playing a [[concept/sound-recording|sound recording]].
 
+## Scope
+
+- **Includes:** publicly performing a composition, or publicly playing a sound recording.
+
+## Related rights and objects
+
+- [[concept/composition]]
+- [[concept/sound-recording]]
+
+## Open questions
+
+- TBD
+
 ## Changelog
 
+- 2026-12-13 — Added the concept template headings.
 - 2026-12-11 — Use note. Applies to composition and sound recording.

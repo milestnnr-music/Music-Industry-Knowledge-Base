@@ -14,13 +14,27 @@ sources:
 related:
   - concept/mechanical-royalty
   - edge/dsp-remits-mechanicals-mlc
-last-updated: 2026-12-07
+last-updated: 2026-12-13
 ---
 
 # Mechanical Licensing Collective (MLC)
 
 U.S. **example** collective administrator established under the Music Modernization Act framework to administer certain blanket mechanical licenses for eligible digital uses and distribute royalties to rightsholders, connected to [[concept/mechanical-royalty|mechanical royalties]] on interactive streaming.
 
+## Facts
+
+| Field | Value |
+|-------|-------|
+| Territory | US |
+| Framework | Music Modernization Act |
+| Role | Administers certain blanket mechanical licenses for eligible digital uses and distributes royalties to rightsholders |
+| Connected to | [[concept/mechanical-royalty|Mechanical royalties]] on interactive streaming |
+
+## Notes
+
+Example stub for the worked chain, not a full organization profile. See [[edge/dsp-remits-mechanicals-mlc]].
+
 ## Changelog
 
+- 2026-12-13 — Added the example template headings.
 - 2026-12-07 — Example entity stub for worked chain (not a full org profile).

@@ -13,13 +13,27 @@ sources: []
 related:
   - concept/composition
   - moc/contractual-network
-last-updated: 2026-12-07
+last-updated: 2026-12-13
 ---
 
 # Music publisher
 
 An **actor type**: organizations that acquire, administer, and exploit rights in **compositions** (songs), including collecting mechanical and performance income and licensing uses. Named **examples** in [publishers/](publishers/_index.md).
 
+## Scope
+
+- **Includes:** organizations that acquire, administer, and exploit rights in compositions, including collecting mechanical and performance income and licensing uses.
+
+## Related rights and objects
+
+- [[concept/composition]]
+- [[moc/contractual-network]]
+
+## Open questions
+
+- TBD
+
 ## Changelog
 
+- 2026-12-13 — Added the concept template headings.
 - 2026-12-07 — Organization-type placeholder.

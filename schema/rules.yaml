@@ -22,6 +22,7 @@ exclude:
     - suggestions/
     - .vault/
     - .venv/
+    - .cursor/
 
 # Not a path rule. `require` applies to every edge. `require-when` applies only
 # to the edge types listed in `when-edge-type`.

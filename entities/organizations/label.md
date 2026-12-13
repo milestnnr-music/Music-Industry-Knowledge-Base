@@ -14,13 +14,29 @@ related:
   - concept/sound-recording
   - moc/contractual-network
   - moc/monetary-network
-last-updated: 2026-12-07
+last-updated: 2026-12-13
 ---
 
 # Record label
 
 Organizations that finance, market, and distribute **sound recordings**, usually under contract with artists. They often control or share in master rights and royalty flows from DSPs and other licensees.
 
+## Scope
+
+- **Includes:** organizations that finance, market, and distribute sound recordings, usually under contract with artists.
+- **Includes:** control or a share of master rights and royalty flows from DSPs and other licensees.
+
+## Related rights and objects
+
+- [[concept/sound-recording]]
+- [[moc/contractual-network]]
+- [[moc/monetary-network]]
+
+## Open questions
+
+- TBD
+
 ## Changelog
 
+- 2026-12-13 — Added the concept template headings.
 - 2026-12-07 — Organization-type placeholder.

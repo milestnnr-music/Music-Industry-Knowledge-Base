@@ -31,6 +31,8 @@ User-facing summary of meaningful changes to the industry model in this vault—
 
 - Licenses are their own type. Notes live under `licenses/musical` or `licenses/nonmusical`. The blanket license moved out of `rights/monetary`; its id stays `concept/blanket-license`. A musical license names one `subject` and one `use`. A non-musical license does not.
 - Package **0.4.1**. A rights note may list more than one `subject` or `use`. Every listed subject must be allowed by every listed use. The reproduction right in 17 U.S.C. § 106(1) covers both a composition and a sound recording. A musical license, and a license or payment edge, still names exactly one of each.
+- Concept notes that lacked the template headings now have Scope, Related rights and objects, and Open questions. The definition already in the note stays above those sections.
+- The MLC example has Facts and Notes, and the MLC blanket-license edge has Mechanism and Diagrams.
 
 ## Template (monthly)
 

@@ -13,7 +13,7 @@ sources: []
 related:
   - edge/dsp-remits-mechanicals-mlc
   - concept/mechanical-royalty
-last-updated: 2026-12-07
+last-updated: 2026-12-13
 ---
 
 # Digital service provider (DSP)
@@ -22,6 +22,20 @@ Platforms that deliver music to listeners on demand or by program (streaming ser
 
 Often paid for from listeners via flat fee subscription model.
 
+## Scope
+
+- **Includes:** platforms that deliver music to listeners on demand or by program, such as streaming services and download stores.
+- **Includes:** in the U.S. mechanical example chain, participation in blanket licensing and remittance for many interactive streams.
+
+## Related rights and objects
+
+- [[concept/mechanical-royalty]]
+
+## Open questions
+
+- TBD
+
 ## Changelog
 
+- 2026-12-13 — Added the concept template headings.
 - 2026-12-07 —  Initial file

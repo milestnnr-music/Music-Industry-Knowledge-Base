@@ -37,6 +37,11 @@ User-facing summary of meaningful changes to the industry model in this vault—
 - Existing id links, such as `concept/composition` on the mechanical royalty note, now point at those files.
 - Package **0.4.3**. A citation can name a defined term in parentheses, so `17 U.S.C. § 101 ("created")` opens that heading. The word alone stays plain text.
 
+## 2026-12-14
+
+- Package **0.4.4**. Reading notes live in a second-order folder under `sources/`: `historical`, `summary`, `definitional`, `speculative`, `continuous-feeds`, or `other-web-or-mail`. Section text stays in `sources/provisions/`. Ids are unchanged.
+- `authority` on a source note is `definition`, `summary`, or `speculation`, most authoritative first. The Copyright Act, Circular 56A, and the Compendium use `definition`. The Copyright Alliance licenses note uses `summary`.
+
 ## Template (monthly)
 
 ### YYYY-MM

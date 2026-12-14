@@ -12,7 +12,7 @@ status: draft
 sources: []
 related: []
 last-updated: '2026-12-13'
-authority: definitional
+authority: definition
 url: https://www.copyright.gov/comp3/chap800/ch800-performing-arts.pdf
 last-checked: '2026-12-13'
 ---
@@ -37,3 +37,4 @@ last-checked: '2026-12-13'
 ## Changelog
 
 - 2026-12-13 — Created from source template.
+- 2026-12-14 — Moved from `sources/` to `sources/definitional/`. The id is unchanged. `authority` `definitional` is now `definition`.

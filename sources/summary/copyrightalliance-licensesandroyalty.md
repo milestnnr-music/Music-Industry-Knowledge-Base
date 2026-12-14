@@ -3,7 +3,7 @@ id: source/copyrightalliance-licensesandroyalty
 title: 'Copyright Alliance Blog : Licenses and Royalty'
 kind: source
 first-order: sources
-second-order: authoritative
+second-order: summary
 aliases:
 - source/copyrightalliance-licensesandroyalty
 territory: US
@@ -17,7 +17,7 @@ related:
   - moc/entities-organizations
   - moc/uses
 last-updated: '2026-12-11'
-authority: definitional
+authority: summary
 url: 'https://copyrightalliance.org/music-licenses-and-royalties/'
 last-checked: '2026-12-11'
 ---
@@ -45,3 +45,4 @@ last-checked: '2026-12-11'
 ## Changelog
 
 - 2026-12-11 — Initial note.
+- 2026-12-14 — Moved from `sources/` to `sources/summary/`. The id is unchanged. Stored `authority` was `definitional`. That word would become `definition`, but this note is a summary and says it is not for legal definitions, so `authority` is `summary`.

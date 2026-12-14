@@ -544,7 +544,7 @@ def _meta(
 def _source_text(
     note_id: str, title: str, *, provisions: list[str] | None = None
 ) -> str:
-    extra = "authority: definitional\n"
+    extra = "authority: definition\n"
     if provisions is not None:
         extra += "provisions:\n" + "".join(f"  - {item}\n" for item in provisions)
     return _note(note_id, title, "source", "sources", "definitional", extra=extra)
@@ -555,6 +555,69 @@ def _provision_text(note_id: str, title: str, instrument: str) -> str:
     return _note(
         note_id, title, "provision", "sources", "provisions", extra=extra
     )
+
+
+@pytest.mark.parametrize("authority", ["definition", "summary", "speculation"])
+def test_source_authority_scale(authority: str) -> None:
+    note, err = validate_frontmatter(
+        _meta(
+            "source/example",
+            "source",
+            "sources",
+            "definitional",
+            authority=authority,
+        )
+    )
+    assert err is None
+    assert note is not None
+    assert note.authority is not None
+    assert note.authority.value == authority
+
+
+@pytest.mark.parametrize(
+    "authority",
+    ["historical", "definitional", "speculative", "feed", "authoritative"],
+)
+def test_source_authority_rejects_retired_values(authority: str) -> None:
+    _, err = validate_frontmatter(
+        _meta(
+            "source/example",
+            "source",
+            "sources",
+            "definitional",
+            authority=authority,
+        )
+    )
+    assert err is not None
+
+
+def test_authority_forbidden_off_source() -> None:
+    _, err = validate_frontmatter(
+        _meta(
+            "provision/17-usc-102",
+            "provision",
+            "sources",
+            "provisions",
+            authority="definition",
+            instrument="source/copyright-act-us-1976",
+            **{"last-checked": "2026-12-12"},
+        )
+    )
+    assert err is not None
+    assert "authority is only allowed on source notes" in err
+
+
+def test_source_requires_authority() -> None:
+    _, err = validate_frontmatter(
+        _meta(
+            "source/example",
+            "source",
+            "sources",
+            "definitional",
+        )
+    )
+    assert err is not None
+    assert "source notes require authority" in err
 
 
 def test_provision_accepts_draft_without_authority() -> None:
@@ -670,7 +733,7 @@ def test_provision_id_uses_provision_prefix() -> None:
 @pytest.mark.parametrize(
     ("kind", "first", "second", "extra"),
     [
-        ("source", "sources", "definitional", {"authority": "definitional"}),
+        ("source", "sources", "definitional", {"authority": "definition"}),
         ("concept", "objects", "digital", {}),
     ],
 )
@@ -698,7 +761,7 @@ def test_provisions_string_coerces_on_source() -> None:
             "source",
             "sources",
             "definitional",
-            authority="definitional",
+            authority="definition",
             provisions="provision/17-usc-102",
         )
     )
@@ -714,7 +777,7 @@ def test_source_may_omit_provisions() -> None:
             "source",
             "sources",
             "definitional",
-            authority="definitional",
+            authority="definition",
         )
     )
     assert err is None
@@ -787,7 +850,7 @@ def test_provision_rejects_subject_and_enforcement() -> None:
 def test_provision_linked_to_its_instrument_passes(tmp_path: Path) -> None:
     _write(
         tmp_path,
-        "sources/copyright-act-us-1976.md",
+        "sources/definitional/copyright-act-us-1976.md",
         _source_text(
             "source/copyright-act-us-1976",
             "Copyright Act",
@@ -810,7 +873,7 @@ def test_provision_linked_to_its_instrument_passes(tmp_path: Path) -> None:
 def test_source_without_provisions_passes(tmp_path: Path) -> None:
     _write(
         tmp_path,
-        "sources/copyright-act-us-1976.md",
+        "sources/definitional/copyright-act-us-1976.md",
         _source_text("source/copyright-act-us-1976", "Copyright Act"),
     )
     result = validate_vault(tmp_path)
@@ -878,7 +941,7 @@ def test_provisions_must_point_at_provision_notes(tmp_path: Path) -> None:
     )
     _write(
         tmp_path,
-        "sources/copyright-act-us-1976.md",
+        "sources/definitional/copyright-act-us-1976.md",
         _source_text(
             "source/copyright-act-us-1976",
             "Copyright Act",
@@ -889,19 +952,19 @@ def test_provisions_must_point_at_provision_notes(tmp_path: Path) -> None:
     assert not result.ok
     assert any(
         "does not point at a provision note" in message
-        for message in _messages(result, "sources/copyright-act-us-1976.md")
+        for message in _messages(result, "sources/definitional/copyright-act-us-1976.md")
     )
 
 
 def test_provisions_instrument_must_match_source(tmp_path: Path) -> None:
     _write(
         tmp_path,
-        "sources/other-act.md",
+        "sources/definitional/other-act.md",
         _source_text("source/other-act", "Other Act"),
     )
     _write(
         tmp_path,
-        "sources/copyright-act-us-1976.md",
+        "sources/definitional/copyright-act-us-1976.md",
         _source_text(
             "source/copyright-act-us-1976",
             "Copyright Act",
@@ -915,7 +978,7 @@ def test_provisions_instrument_must_match_source(tmp_path: Path) -> None:
     )
     result = validate_vault(tmp_path)
     assert not result.ok
-    messages = _messages(result, "sources/copyright-act-us-1976.md")
+    messages = _messages(result, "sources/definitional/copyright-act-us-1976.md")
     assert any("instrument is 'source/other-act'" in message for message in messages)
     assert any("expected 'source/copyright-act-us-1976'" in message for message in messages)
     assert _messages(result, "sources/provisions/17-usc-102.md") == []
@@ -924,7 +987,7 @@ def test_provisions_instrument_must_match_source(tmp_path: Path) -> None:
 def test_provisions_unknown_id_fails(tmp_path: Path) -> None:
     _write(
         tmp_path,
-        "sources/copyright-act-us-1976.md",
+        "sources/definitional/copyright-act-us-1976.md",
         _source_text(
             "source/copyright-act-us-1976",
             "Copyright Act",
@@ -935,14 +998,28 @@ def test_provisions_unknown_id_fails(tmp_path: Path) -> None:
     assert not result.ok
     assert any(
         "provisions references unknown id 'provision/missing'" in message
-        for message in _messages(result, "sources/copyright-act-us-1976.md")
+        for message in _messages(result, "sources/definitional/copyright-act-us-1976.md")
+    )
+
+
+def test_flat_source_note_is_rejected(tmp_path: Path) -> None:
+    _write(
+        tmp_path,
+        "sources/some-statute.md",
+        _source_text("source/some-statute", "Some statute"),
+    )
+    result = validate_vault(tmp_path)
+    assert not result.ok
+    assert any(
+        "not allowed here" in message
+        for message in _messages(result, "sources/some-statute.md")
     )
 
 
 def test_provision_kind_rejected_outside_provisions_folder(tmp_path: Path) -> None:
     _write(
         tmp_path,
-        "sources/copyright-act-us-1976.md",
+        "sources/definitional/copyright-act-us-1976.md",
         _source_text("source/copyright-act-us-1976", "Copyright Act"),
     )
     _write(

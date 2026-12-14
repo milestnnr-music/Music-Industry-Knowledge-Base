@@ -7,7 +7,7 @@ second-order: definitional
 aliases:
   - source/REPLACE-SLUG
 territory: US
-authority: definitional
+authority: definition
 url: ""
 last-checked: {{date:YYYY-MM-DD}}
 status: draft

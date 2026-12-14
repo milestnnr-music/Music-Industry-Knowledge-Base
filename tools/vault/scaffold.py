@@ -93,8 +93,6 @@ def _default_index_second_order(relative: str) -> str:
 def _fallback_second_order(relative: str, first_order: str) -> str | None:
     if first_order == "inbox" and not relative.endswith("_index.md"):
         return "raw"
-    if first_order == "sources" and not relative.endswith("_index.md"):
-        return "definitional"
     return None
 
 
@@ -293,7 +291,7 @@ def build_frontmatter(
         raise ValueError("--sides is only for uses notes")
 
     if kind == Kind.source.value:
-        meta["authority"] = authority or "definitional"
+        meta["authority"] = authority or "definition"
         meta["url"] = ""
         meta["last-checked"] = _today()
 

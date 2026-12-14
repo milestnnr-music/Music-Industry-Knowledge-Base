@@ -38,7 +38,7 @@ Paths (where a file lives) and **`id`** (stable graph identity) are related but 
 - [tools/vault/scaffold.py](../tools/vault/scaffold.py) — update only when defaults are path-specific:
   - `_org_folder_singular` (org subfolder → `moc/org-type-*`)
   - `default_moc_id`, `default_id` (e.g. `entities/organizations/*.md` → `entity/{slug}`)
-  - `_fallback_second_order` (e.g. inbox → `raw`, flat `sources/` → `definitional`)
+  - `_fallback_second_order` (inbox → `raw`; a source note takes its second-order from `sources/{type}/`)
 - [tests/test_scaffold.py](../tests/test_scaffold.py) — add or adjust placement tests
 
 ## 4. Per-note updates (moved or reclassified notes)

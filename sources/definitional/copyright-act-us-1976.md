@@ -8,7 +8,7 @@ aliases:
   - source/copyright-act-us-1976
   - Copyright Act
 territory: US
-authority: definitional
+authority: definition
 url: https://uscode.house.gov/view.xhtml?path=/prelim@title17&edition=prelim
 last-checked: 2026-12-12
 status: reviewed
@@ -72,3 +72,4 @@ Primary U.S. statute for [[rights/monetary/mechanical-royalty|mechanical royalti
 
 - 2026-12-12 — Point the url at the official U.S. Code and list the provision notes the sync command fetches. The June 2020 Circular 92 PDF is a convenience copy and is not the text of those notes.
 - 2026-12-07 — Initial source note for worked example chain.
+- 2026-12-14 — Moved from `sources/` to `sources/definitional/`. The id is unchanged. `authority` `definitional` is now `definition`.

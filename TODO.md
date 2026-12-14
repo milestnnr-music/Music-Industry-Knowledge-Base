@@ -2,19 +2,13 @@ General TODO board:
 ---
 **Organizational**
 
-- Make sure sources folder has separations between definitions
-    - Add some type which is regular -- not definition or speculation, but something in between
-
 - Spec out different/optional headers for specific types?
-
 - How to organize laws/rights in other countries/global scope?
 
 **Code**
-- Vault validate should check that we have the right headers on every file
 - A recursive link option - walk every file, let me know about which files have references to notes but don't have links, don't write or show diffs
 - Summarizing recent commits and major changes into 1 changelog item - once per day/editing session, very general updates (put it into a table rather than just text? make sure it's in order!)
-- Have the option for second-order types to be optional for folders that don't need them - sources or uses etc.
-- Remove duplication in sources: second-order and authority
+- Have the option for second-order types to be optional for folders that don't need them, such as uses
 
 **Adding information**
 
@@ -61,6 +55,9 @@ Adding in a legal provision data type, and tools to search and sync files in tha
 
 0.5.0 - PLANNED
 Simplying the `vault new` command to streamline note creation for human users.
+
+0.6.0 - PLANNED
+Implementation of a vault changelog worker - a low parameter language model designed to read git diffs of the day or for a file, and summarize them into simple points on the change log to track changes in human readable formats
 
 ...
 

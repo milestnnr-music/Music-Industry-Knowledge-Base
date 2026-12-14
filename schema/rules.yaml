@@ -149,9 +149,41 @@ rules:
     kinds: [provision]
     require: [instrument]
 
+  # Reading notes. One folder per Data Sources type in spec.md.
+  # `sources/*.md` is the index only. List these before that rule.
+  - match: "sources/historical/*.md"
+    first-order: sources
+    second-order: historical
+    kinds: [source]
+
+  - match: "sources/summary/*.md"
+    first-order: sources
+    second-order: summary
+    kinds: [source]
+
+  - match: "sources/definitional/*.md"
+    first-order: sources
+    second-order: definitional
+    kinds: [source]
+
+  - match: "sources/speculative/*.md"
+    first-order: sources
+    second-order: speculative
+    kinds: [source]
+
+  - match: "sources/continuous-feeds/*.md"
+    first-order: sources
+    second-order: continuous-feeds
+    kinds: [source]
+
+  - match: "sources/other-web-or-mail/*.md"
+    first-order: sources
+    second-order: other-web-or-mail
+    kinds: [source]
+
   - match: "sources/*.md"
     first-order: sources
-    kinds: [source, moc]
+    kinds: [moc]
 
   - match: "inbox/*.md"
     first-order: inbox

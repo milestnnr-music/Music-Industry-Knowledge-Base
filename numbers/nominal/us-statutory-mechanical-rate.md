@@ -25,7 +25,7 @@ last-updated: 2026-12-07
 
 # U.S. statutory mechanical rate (CRB — illustrative)
 
-Territory-specific instance of [[rights/monetary/mechanical-royalty|mechanical royalty]] rates set through the U.S. Copyright Royalty Board process under the [[sources/copyright-act-us-1976|Copyright Act]]. Rates differ by **use type** (e.g. physical/download vs certain digital [[uses/_index|uses]]); this note anchors the concept—verify live figures before relying on them commercially.
+Territory-specific instance of [[rights/monetary/mechanical-royalty|mechanical royalty]] rates set through the U.S. Copyright Royalty Board process under the [[sources/definitional/copyright-act-us-1976|Copyright Act]]. Rates differ by **use type** (e.g. physical/download vs certain digital [[uses/_index|uses]]); this note anchors the concept—verify live figures before relying on them commercially.
 
 ## Facts
 

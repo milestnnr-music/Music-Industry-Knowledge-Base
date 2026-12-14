@@ -138,9 +138,12 @@ def test_new_source_uses_template_headings() -> None:
     plan = plan_new_note(
         ROOT,
         slug="some-statute",
-        folder="sources",
+        folder="sources/definitional",
         kind="source",
     )
+    assert plan.relative == "sources/definitional/some-statute.md"
+    assert plan.meta["second-order"] == "definitional"
+    assert plan.meta["authority"] == "definition"
     for heading in ("## Good for", "## Do not use for", "## Takeaways", "## Changelog"):
         assert heading in plan.content
     assert "# Some statute\n" in plan.content
@@ -467,17 +470,44 @@ def test_provision_scaffold_sets_last_checked_without_instrument() -> None:
 def test_provisions_path_rule_precedes_sources_glob() -> None:
     placement = get_placement("sources")
     assert placement is not None
-    assert placement.allowed_kinds == ["source", "moc"]
+    assert placement.allowed_kinds == ["moc"]
     rules = load_rules()["rules"]
     provision_rule = find_matching_rule("sources/provisions/17-usc-102.md", rules)
     assert provision_rule is not None
     assert provision_rule["kinds"] == ["provision"]
     assert provision_rule["second-order"] == "provisions"
     assert provision_rule["require"] == ["instrument"]
-    source_rule = find_matching_rule("sources/copyright-act-us-1976.md", rules)
+    source_rule = find_matching_rule(
+        "sources/definitional/copyright-act-us-1976.md", rules
+    )
     assert source_rule is not None
-    assert "source" in source_rule["kinds"]
-    assert "provision" not in source_rule["kinds"]
+    assert source_rule["kinds"] == ["source"]
+    assert source_rule["second-order"] == "definitional"
+    flat = find_matching_rule("sources/copyright-act-us-1976.md", rules)
+    assert flat is not None
+    assert flat["kinds"] == ["moc"]
+
+
+def test_source_type_folder_sets_second_order_and_authority() -> None:
+    placement = get_placement("sources/summary")
+    assert placement is not None
+    assert placement.allowed_kinds == ["source"]
+    assert placement.first_order == "sources"
+    assert placement.second_order == "summary"
+    assert placement.default_kind() == "source"
+    plan = plan_new_note(
+        ROOT,
+        slug="a-blog-post",
+        folder="sources/summary",
+        kind="source",
+        authority="summary",
+        bare_body=True,
+    )
+    assert plan.relative == "sources/summary/a-blog-post.md"
+    assert plan.meta["second-order"] == "summary"
+    assert plan.meta["authority"] == "summary"
+    note, err = validate_frontmatter(plan.meta)
+    assert err is None
 
 
 def test_new_use_index_omits_sides() -> None:

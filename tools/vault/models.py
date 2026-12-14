@@ -37,11 +37,10 @@ class Status(str, Enum):
 
 
 class Authority(str, Enum):
-    '''The types of note authority.'''
-    historical = "historical"
-    definitional = "definitional"
-    speculative = "speculative"
-    feed = "feed"
+    '''How far a source note can be trusted. Most authoritative first.'''
+    definition = "definition"
+    summary = "summary"
+    speculation = "speculation"
 
 
 class ChangeState(str, Enum):
@@ -181,8 +180,11 @@ class NoteFrontmatter(BaseModel):
             if not self.to_id:
                 raise ValueError("edge notes require to")
 
-        if self.kind == Kind.source and self.authority is None:
-            raise ValueError("source notes require authority")
+        if self.kind == Kind.source:
+            if self.authority is None:
+                raise ValueError("source notes require authority")
+        elif self.authority is not None:
+            raise ValueError("authority is only allowed on source notes")
 
         if self.kind == Kind.provision:
             if not self.instrument or not str(self.instrument).strip():

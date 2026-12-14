@@ -325,23 +325,47 @@ A user can search for definitions of terms that are not used in everyday speech,
 
 ## Data Sources
 
+Reading notes live under `/sources`. `first-order` is `sources`. `second-order` is the folder, one per type below.
+
+`authority` records how far a source note can be trusted. The values, most authoritative first, are `definition`, `summary`, and `speculation`. The same three values apply to every source type. `vault validate` rejects any other value. Provision notes under `sources/provisions/` are numbered units of an instrument and do not carry `authority`.
+
 ### Historical Sources
+
+Folder: `/sources/historical`. Second-order: `historical`.
 
 Authoritative books, legal proceedings and industry case studies.
 
+- Case studies
+- Legal notes
+- Popular or common music business books
+
+### Summary Sources
+
+Folder: `/sources/summary`. Second-order: `summary`.
+
+Online summaries of Historical or Definitional Sources
+
 ### Definitional Sources
+
+Folder: `/sources/definitional`. Second-order: `definitional`.
 
 Authoritiative definitions on jargon and other terms more generally.
 
 ### Speculative Sources
 
+Folder: `/sources/speculative`. Second-order: `speculative`.
+
 Non-Authoritiative sources which represent opinions, sentiments and other edge cases.
 
-### Contiuous Feeds
+### Continuous Feeds
+
+Folder: `/sources/continuous-feeds`. Second-order: `continuous-feeds`.
 
 Information delivered by RSS or other such feeds
 
 ### Other Web or Mail Sources
+
+Folder: `/sources/other-web-or-mail`. Second-order: `other-web-or-mail`.
 
 Regulatory or Industry mailing lists/distribution of information
 

@@ -13,7 +13,7 @@ status: draft
 sources: []
 related: []
 last-updated: '2026-12-12'
-authority: definitional
+authority: definition
 url: https://www.copyright.gov/circs/circ56a.pdf
 last-checked: '2026-12-12'
 ---
@@ -44,3 +44,4 @@ last-checked: '2026-12-12'
 ## Changelog
 
 - 2026-12-12 — Created from source template.
+- 2026-12-14 — Moved from `sources/` to `sources/definitional/`. The id is unchanged. `authority` `definitional` is now `definition`.

@@ -22,7 +22,7 @@ last-updated: 2026-12-13
 
 The underlying song: melody, harmony, and lyrics (and sometimes arrangement elements where protected), as distinct from a particular [[objects/digital/sound-recording|sound recording]] fixation of that work.
 
-Per the [[sources/copyright-act-us-1976|Copyright Act]], this is called a 'musical work'. ([[sources/provisions/17-usc-102#(a)(2)|17 U.S.C. § 102(a)(2)]])
+Per the [[sources/definitional/copyright-act-us-1976|Copyright Act]], this is called a 'musical work'. ([[sources/provisions/17-usc-102#(a)(2)|17 U.S.C. § 102(a)(2)]])
 
 ## Scope
 

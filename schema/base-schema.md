@@ -57,22 +57,24 @@ Optional:
 
 ### `source`
 
-Evidence and reading notes under `sources/`.
+Evidence and reading notes. Path: `sources/{second-order}/{slug}.md`. `second-order` is the folder: `historical`, `summary`, `definitional`, `speculative`, `continuous-feeds`, or `other-web-or-mail`. The sources map stays at `sources/_index.md`.
 
 Additional fields:
 
 | Field | Type |
 |-------|------|
-| `authority` | `historical` \| `definitional` \| `speculative` \| `feed` |
+| `authority` | `definition` \| `summary` \| `speculation` |
 | `url` | Canonical link if applicable |
 | `last-checked` | `YYYY-MM-DD` |
 | `provisions` | Optional list of `provision` ids for numbered units of this instrument |
+
+`authority` is required. The order in the table is most authoritative first. Any other value fails validation. `vault new` defaults it to `definition`.
 
 ### `provision`
 
 One numbered unit of enacted text. A U.S. Code section now; a CFR section later. Path: `sources/provisions/{slug}.md`. Id: `provision/{slug}` (for example `provision/17-usc-102`).
 
-`instrument` points at the `source` reading note for the whole instrument. `last-checked` is the retrieval date (`YYYY-MM-DD`). Both are required. `authority` is not required. Territory is the territory of the text (`US` for the U.S. Code). `status: draft` is allowed.
+`instrument` points at the `source` reading note for the whole instrument. `last-checked` is the retrieval date (`YYYY-MM-DD`). Both are required. `authority` must not be set. Territory is the territory of the text (`US` for the U.S. Code). `status: draft` is allowed.
 
 The body is the enacted text, then `## Amendments`, then footnote definitions, then `## Changelog`.
 
@@ -142,6 +144,7 @@ vault new my-use -f uses --kind concept --dry-run
 vault new my-print-use -f uses --kind concept --sides concept/composition --dry-run
 vault new my-license -f licenses/musical --kind concept --subject concept/composition --use concept/reproduction --dry-run
 vault new my-likeness -f licenses/nonmusical --kind concept --dry-run
+vault new my-source -f sources/definitional --kind source --dry-run
 vault link licenses/musical/blanket-license.md
 ```
 

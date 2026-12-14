@@ -13,7 +13,7 @@ Read in this order:
 
 | Step | Kind    | Note                                   | Role                              |                                              |
 | ---- | ------- | -------------------------------------- | --------------------------------- | -------------------------------------------- |
-| 1    | source  | [[copyright-act-us-1976]]       | U.S. Copyright Act of 1976]]      | Evidence for definitions and U.S. framing    |
+| 1    | source  | [[sources/definitional/copyright-act-us-1976|copyright-act-us-1976]]       | U.S. Copyright Act of 1976]]      | Evidence for definitions and U.S. framing    |
 | 2    | concept | [[concept/mechanical-royalty]]           | Mechanical royalty]]              | Global definition and scope                  |
 | 3    | example | [[example/us-statutory-mechanical-rate | U.S. statutory mechanical rate]]  | Territory-specific rate instance             |
 | 4    | edge    | [[edge/dsp-remits-mechanicals-mlc      | DSP → MLC mechanical remittance]] | Labeled relationship for networks / diagrams |

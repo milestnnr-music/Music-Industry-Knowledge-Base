@@ -11,16 +11,24 @@ status: draft
 sources: []
 related:
   - moc/inbox
-last-updated: 2026-12-12
+last-updated: 2026-12-14
 ---
 
 # Sources
 
-One note per statute, treatise, docket, report, feed, or newsletter. Section text lives as provision notes under `sources/provisions/`; the reading note stays one note per instrument. Use `authority: historical | definitional | speculative | feed` and cite by `id` from concept and example notes—not raw URLs alone.
+One note per statute, treatise, docket, report, feed, or newsletter. The folder is the second-order type: `historical`, `summary`, `definitional`, `speculative`, `continuous-feeds`, or `other-web-or-mail`. Section text lives as provision notes under `sources/provisions/`; the reading note stays one note per instrument.
 
-## Definitional / statutory
+`authority` is `definition`, `summary`, or `speculation`, most authoritative first. Cite by `id` from concept and example notes—not raw URLs alone.
 
-- [[sources/copyright-act-us-1976|U.S. Copyright Act of 1976]]
+## Definitional
+
+- [[sources/definitional/copyright-act-us-1976|U.S. Copyright Act of 1976]]
+- [[sources/definitional/circular-56a|Circular 56A]]
+- [[sources/definitional/copyright-compendium|Compendium of U.S. Copyright Practices, Chapter 800]]
+
+## Summary
+
+- [[sources/summary/copyrightalliance-licensesandroyalty|Copyright Alliance: Licenses and Royalty]]
 
 ## To add (spine)
 
@@ -31,3 +39,4 @@ One note per statute, treatise, docket, report, feed, or newsletter. Section tex
 
 - 2026-12-07 — Sources MOC scaffold.
 - 2026-12-12 — Section text lives as provision notes under sources/provisions/.
+- 2026-12-14 — Reading notes live in second-order folders. Authority is definition, summary, or speculation.

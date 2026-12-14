@@ -6,6 +6,7 @@ from pathlib import Path
 import click
 
 from vault.link import LinkError, format_summary, link_note, render_diff
+from vault.models import Authority
 from vault.scaffold import get_placement, plan_new_note, probe_relative, write_new_note
 from vault.validate import validate_vault
 
@@ -152,9 +153,9 @@ def placement_cmd(folder: str, index: bool, root: Path) -> None:
 )
 @click.option(
     "--authority",
-    type=click.Choice(["historical", "definitional", "speculative", "feed"]),
+    type=click.Choice([item.value for item in Authority]),
     default=None,
-    help="Source authority (default definitional)",
+    help="Source authority, most authoritative first (default definition)",
 )
 @click.option(
     "--inbox",

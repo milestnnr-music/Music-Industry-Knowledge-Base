@@ -82,8 +82,8 @@ Hooks run `vault validate` on commit.
 
 ## What is checked
 
-1. **Frontmatter** (Pydantic): required fields per `kind`, `territory` rules, `edge`/`source`/`provision` extensions, conditional `subject` / `use` / `sides`, `id` in `aliases`, id prefix conventions. An `enforcement` value, when present, must be one of the four mode ids, and only an edge may carry it. Kind `provision` is one numbered unit of enacted text at `sources/provisions/{slug}.md`, with id `provision/{slug}`. It requires `instrument` (the `source` reading note for the whole instrument) and `last-checked` (the retrieval date). It does not require `authority`. `instrument` is forbidden on every other kind. `provisions` is allowed only on a `source`. A musical license (`first-order: licenses`, `second-order: musical`) requires `subject` and `use`. A non-musical license must not set them.
-2. **Path rules**: `first-order`, `second-order`, and allowed `kind` for the file path. `require` on the matched rule, and top-level `edge-requirements`, are enforced. Every edge must have `enforcement`. License and payment edges, and notes under `licenses/musical/`, must also have `subject` and `use`. `sources/provisions/*.md` requires `instrument`.
+1. **Frontmatter** (Pydantic): required fields per `kind`, `territory` rules, `edge`/`source`/`provision` extensions, conditional `subject` / `use` / `sides`, `id` in `aliases`, id prefix conventions. An `enforcement` value, when present, must be one of the four mode ids, and only an edge may carry it. Kind `provision` is one numbered unit of enacted text at `sources/provisions/{slug}.md`, with id `provision/{slug}`. It requires `instrument` (the `source` reading note for the whole instrument) and `last-checked` (the retrieval date). It must not set `authority`. A `source` requires `authority`: `definition`, `summary`, or `speculation`, most authoritative first. Any other value is invalid. `instrument` is forbidden on every other kind. `provisions` is allowed only on a `source`. A musical license (`first-order: licenses`, `second-order: musical`) requires `subject` and `use`. A non-musical license must not set them.
+2. **Path rules**: `first-order`, `second-order`, and allowed `kind` for the file path. `require` on the matched rule, and top-level `edge-requirements`, are enforced. Every edge must have `enforcement`. License and payment edges, and notes under `licenses/musical/`, must also have `subject` and `use`. `sources/provisions/*.md` requires `instrument`. A reading note lives in `sources/historical/`, `sources/summary/`, `sources/definitional/`, `sources/speculative/`, `sources/continuous-feeds/`, or `sources/other-web-or-mail/`. `second-order` is that folder name. `sources/*.md` is the index (`kind: moc`).
 3. **References**: `related`, `sources`, `implements`, `from`, `to`, each `subject`, each `use`, `enforcement`, `instrument`, `provisions`, and each `sides` entry point at existing `id`s. Each `use` must be a uses note, and each `subject` must be one of that use's `sides`. A rights note may list several subjects or uses; every subject must be allowed by every listed use. `enforcement` must be an enforcements note. `instrument` must be a `source` note. Each `provisions` id must be a `provision` note whose `instrument` equals this source.
 4. **Warnings**: missing frontmatter, unmatched path rules, missing `## Changelog`.
 
@@ -105,7 +105,7 @@ Pass either `-f` / `--folder` or `-p` / `--path`. The other flags below are requ
 | `--edge-type`, `--from`, `--to` | Required together for every `edge`. `--edge-type` is `regulates`, `licenses`, `collects-for`, `owns`, `pays`, or `partners-with`. |
 | `--subject`, `--use` | Required together for a rights note (`rights/monetary`, `rights/executive`), a musical license (`licenses/musical`), and an edge whose `--edge-type` is `licenses` or `pays`. The command refuses to write the file without both. `--subject` is `concept/composition` or `concept/sound-recording`. `--use` is the id of a note under `uses/`. Repeat either flag on a rights note to list more than one. A musical license or a license/payment edge takes exactly one of each. A non-musical license (`licenses/nonmusical`) must not set them. |
 | `--sides` | Optional, and only on a uses concept. Repeat once per subject. Omitted, the note lists both `concept/composition` and `concept/sound-recording`. |
-| `--authority` | Optional for a `source`. One of `historical`, `definitional`, `speculative`, `feed`. Default `definitional`. |
+| `--authority` | Optional for a `source`. One of `definition`, `summary`, `speculation`, most authoritative first. Default `definition`. |
 | `--inbox` | Optional. Inbox capture (`status: inbox`, `confidence: low`). |
 | `--no-changelog` | Optional. Frontmatter only; skip the template body. |
 | `--dry-run` | Optional. Print the file without writing it. |
@@ -193,6 +193,8 @@ The two use commands above are dry-runs of notes already in the vault. Dropping 
 **Other notes.** An edge whose `--edge-type` is `regulates`, `collects-for`, `owns`, or `partners-with` takes `--edge-type`, `--from`, and `--to` only. `--subject`, `--use`, and `--sides` apply to the cases above.
 
 ```bash
+vault new some-statute -f sources/definitional --kind source --dry-run
+vault new a-blog-post -f sources/summary --kind source --authority summary --dry-run
 vault new 2026-12-07-headline -f inbox --inbox --dry-run
 ```
 
@@ -210,7 +212,7 @@ Matching is case-insensitive and exact: whole words and whole phrases, with no p
 
 The default is a preview (unified diff and a summary). `--write` updates the body and appends newly linked ids, in order of first appearance. A `provision` id is appended to `sources`. Every other kind is appended to `related`. Other frontmatter lines, including `last-updated`, stay as they are. Running the command again changes nothing.
 
-The command refuses a note that `vault validate` already rejects. Each entry in `sources` and `related` is a note id, such as `provision/17-usc-102` or `source/copyright-act-us-1976`, not a file path such as `sources/copyright-act-us-1976`. For a statute, leave `sources` empty, write the citation in the prose, and run `vault link` with `--write`. The command fills in the provision id.
+The command refuses a note that `vault validate` already rejects. Each entry in `sources` and `related` is a note id, such as `provision/17-usc-102` or `source/copyright-act-us-1976`, not a file path such as `sources/definitional/copyright-act-us-1976`. For a statute, leave `sources` empty, write the citation in the prose, and run `vault link` with `--write`. The command fills in the provision id.
 
 More than one source has to be a YAML list. A single id on the `sources:` line is a string, and `--write` cannot add further ids beside it. Use a block list, including when there is only one id today:
 

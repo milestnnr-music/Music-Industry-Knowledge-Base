@@ -25,7 +25,7 @@ use: concept/reproduction
 last-updated: 2026-12-13
 ---
 
-# Reproduction right
+# The Right to Reproduce Copyrighted Work
 
 The exclusive right to reproduce a copyrighted work in copies or phonorecords. Under [[sources/provisions/17-usc-106|17 U.S.C. § 106(1)]] this right extends to every kind of copyrighted work, so it attaches to both a [[objects/digital/composition|composition]] and a [[objects/digital/sound-recording|sound recording]].
 

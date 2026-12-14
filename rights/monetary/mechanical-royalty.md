@@ -39,8 +39,8 @@ Lay summary: when a copy of a song is made and distributed—vinyl, download, or
 
 ## Related rights and objects
 
-- [[objects/digital/composition]] — the work being licensed
-- [[objects/digital/sound-recording]] — often exploited together but remunerated on separate tracks
+- [[objects/digital/composition|Composition]] — the work being licensed
+- [[objects/digital/sound-recording|Sound recording]] — often exploited together but remunerated on separate tracks
 
 ## Territory examples
 

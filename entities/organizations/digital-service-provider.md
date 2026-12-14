@@ -6,6 +6,7 @@ first-order: entities
 second-order: organizations
 aliases:
   - entity/digital-service-provider
+  - digital service provider
   - DSP
 territory: global
 status: draft

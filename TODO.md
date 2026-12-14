@@ -4,15 +4,23 @@ General TODO board:
 
 - Spec out different/optional headers for specific types?
 - How to organize laws/rights in other countries/global scope?
+- How to stay on top of adding links to notes/doing it automatically as a hook?
 
 **Code**
-- A recursive link option - walk every file, let me know about which files have references to notes but don't have links, don't write or show diffs
+- Autocompleting flag options, like subject and use
+- --subject and use arguments shouldn't need concept/* 
+
 - Summarizing recent commits and major changes into 1 changelog item - once per day/editing session, very general updates (put it into a table rather than just text? make sure it's in order!)
+
 - Have the option for second-order types to be optional for folders that don't need them, such as uses
 
 **Adding information**
 
 - Adding definitions and notes relate to the rights that copyright gives
+    - [done] Section 106
+    - Other sections
+
+    
 - Adding more definitions defining the central split between composition and recording
     - Citing statuatory splits
     - Citing more common sense definitions in Circular 56A

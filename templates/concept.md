@@ -21,7 +21,9 @@ One-paragraph territory-agnostic definition a lay reader can understand.
 
 ## Scope
 
-What this concept includes and excludes.
+**Includes:**
+
+**Excludes:**
 
 ## Related rights and objects
 

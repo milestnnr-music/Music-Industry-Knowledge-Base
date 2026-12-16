@@ -26,6 +26,6 @@ User-facing summary of meaningful changes to the industry model in this vault—
 | 2026-12-13 | Package **0.4.3**. A citation can name a defined term in parentheses, so `17 U.S.C. § 101 ("created")` opens that heading. The word alone stays plain text. `ade8146` |
 | 2026-12-14 | Package **0.4.4**. Reading notes live in a second-order folder under `sources/`: `historical`, `summary`, `definitional`, `speculative`, `continuous-feeds`, or `other-web-or-mail`. Section text stays in `sources/provisions/`. Ids are unchanged. `ade8146` |
 | 2026-12-14 | `authority` on a source note is `definition`, `summary`, or `speculation`, most authoritative first. The Copyright Act, Circular 56A, and the Compendium use `definition`. The Copyright Alliance licenses note uses `summary`. `ade8146` |
-| 2026-12-16 | Added changelog hook and stamp. `ade8146` |
+| 2026-12-16 | Package **0.5.0**. Added changelog hook and stamp. `ade8146` |
 | 2026-12-16 | Added the copies note. Updated the phonorecord note. `0021978` |
-| 2026-12-16 | Added the fair use note. Updated the prohibition on certain infringement actions note and 19 other notes. |
+| 2026-12-16 | Added the fair use note. Updated the changelog to include commit ids on certain infringement actions note and 19 other notes. |

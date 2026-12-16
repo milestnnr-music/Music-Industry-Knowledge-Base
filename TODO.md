@@ -2,24 +2,21 @@ General TODO board:
 ---
 **Organizational**
 
-- Spec out different/optional headers for specific types?
 - How to organize laws/rights in other countries/global scope?
 - How to stay on top of adding links to notes/doing it automatically as a hook?
+- Evaluating how to simplify vault commands
 
 **Code**
-- Autocompleting flag options, like subject and use
-- --subject and use arguments shouldn't need concept/* 
-
+- Keeping indexes auto updated
 - Summarizing recent commits and major changes into 1 changelog item - once per day/editing session, very general updates (put it into a table rather than just text? make sure it's in order!)
-
 - Have the option for second-order types to be optional for folders that don't need them, such as uses
 
 **Adding information**
 
 - Adding definitions and notes relate to the rights that copyright gives
-    - [done] Section 106
-    - Other sections
-
+    - Import Section 104 of Title 17
+    - Effect of transfer right - Section 109
+    - Add more information to the Fair Use note
     
 - Adding more definitions defining the central split between composition and recording
     - Citing statuatory splits
@@ -62,10 +59,10 @@ Every action records one enforcement mode. Validate requires the field. New note
 Adding in a legal provision data type, and tools to search and sync files in that type
 
 0.5.0 - PLANNED
-Simplying the `vault new` command to streamline note creation for human users.
+Implementation of a vault changelog worker - a low parameter language model designed to read git diffs of the day or for a file, and summarize them into simple points on the change log to track changes in human readable formats
 
 0.6.0 - PLANNED
-Implementation of a vault changelog worker - a low parameter language model designed to read git diffs of the day or for a file, and summarize them into simple points on the change log to track changes in human readable formats
+Simplying the `vault new` command to streamline note creation for human users.
 
 ...
 

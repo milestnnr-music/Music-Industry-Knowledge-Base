@@ -85,4 +85,4 @@ TODO: A short history of Fair Use
 
 ## Changelog
 
-- 2026-12-16 — Created the note.
+- 2026-12-16 — Created the note. `513b4fc`

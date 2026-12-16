@@ -5,6 +5,7 @@ from pathlib import Path
 
 import click
 
+from vault.changelog import GitError, apply_stamp, plan_stamp, render_edit, run_hook
 from vault.link import LinkError, format_summary, link_note, render_diff
 from vault.models import Authority
 from vault.scaffold import get_placement, plan_new_note, probe_relative, write_new_note
@@ -46,7 +47,7 @@ def validate_cmd(
     no_changelog: bool,
     warnings: bool,
 ) -> None:
-    """Lint frontmatter, path placement, and id references."""
+    """Lint frontmatter, path placement, id references, and changelog date order."""
     result = validate_vault(
         root,
         rules_path=rules,
@@ -365,6 +366,71 @@ def sync_cmd(instrument_id: str, root: Path, cache: Path | None) -> None:
         label = getattr(outcome, "status", None) or getattr(outcome, "action", "wrote")
         dest = getattr(outcome, "relative", None) or getattr(outcome, "path", provision_id)
         click.echo(f"{label} {dest}")
+
+
+@main.group("changelog")
+def changelog_group() -> None:
+    """Record staged note edits in note logs and the vault changelog."""
+
+
+@changelog_group.command("hook")
+@click.option(
+    "--root",
+    type=click.Path(exists=True, file_okay=False, path_type=Path),
+    default=_DEFAULT_ROOT,
+    help="Vault root directory",
+)
+def changelog_hook_cmd(root: Path) -> None:
+    """Append factual changelog lines for the staged diff.
+
+    Pre-commit runs this. The commit stops when the lines are not staged yet.
+    """
+    try:
+        result = run_hook(root)
+    except GitError as exc:
+        click.echo(f"error: {exc}", err=True)
+        sys.exit(1)
+    for message in result.messages:
+        click.echo(message)
+    if result.changed:
+        click.echo("stage the changelog edits and commit again")
+        sys.exit(1)
+
+
+@changelog_group.command("stamp")
+@click.option(
+    "--write",
+    "do_write",
+    is_flag=True,
+    help="Write commit ids into changelog lines",
+)
+@click.option(
+    "--root",
+    type=click.Path(exists=True, file_okay=False, path_type=Path),
+    default=_DEFAULT_ROOT,
+    help="Vault root directory",
+)
+def changelog_stamp_cmd(root: Path, do_write: bool) -> None:
+    """Add the commit id to changelog lines that commit introduced.
+
+    Preview is the default. The id is the commit that added the line, so
+    `git show <id> -- <path>` is that version.
+    """
+    try:
+        result = plan_stamp(root)
+    except GitError as exc:
+        click.echo(f"error: {exc}", err=True)
+        sys.exit(1)
+    if result.edits:
+        for edit in result.edits:
+            echo_diff(render_edit(edit))
+            click.echo()
+    else:
+        click.echo("no changes")
+    if do_write:
+        apply_stamp(root, result)
+        for edit in result.edits:
+            click.echo(f"updated {edit.relative}")
 
 
 def echo_diff(diff: str) -> None:

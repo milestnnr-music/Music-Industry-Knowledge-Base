@@ -1039,6 +1039,89 @@ def test_provision_kind_rejected_outside_provisions_folder(tmp_path: Path) -> No
     )
 
 
+def _changelog(*rows: str) -> str:
+    body = "\n".join(f"| {row} |" for row in rows)
+    return f"# Changelog\n\n| Date | Summary |\n| --- | --- |\n{body}\n"
+
+
+def test_changelog_dates_in_order_pass(tmp_path: Path) -> None:
+    _write(
+        tmp_path,
+        "changelog/CHANGELOG.md",
+        _changelog(
+            "2026-12-07 | First day.",
+            "2026-12-07 | Same day again.",
+            "2026-12-11 | Later day.",
+        ),
+    )
+    result = validate_vault(tmp_path)
+    assert result.ok, [f"{i.relative}: {i.message}" for i in result.errors]
+
+
+def test_changelog_dates_out_of_order_fail(tmp_path: Path) -> None:
+    _write(
+        tmp_path,
+        "changelog/CHANGELOG.md",
+        _changelog(
+            "2026-12-14 | Later day first.",
+            "2026-12-11 | Earlier day after.",
+        ),
+    )
+    result = validate_vault(tmp_path)
+    assert not result.ok
+    assert any(
+        "2026-12-11" in message and "before 2026-12-14" in message
+        for message in _messages(result, "changelog/CHANGELOG.md")
+    )
+
+
+def test_changelog_rejects_invalid_date(tmp_path: Path) -> None:
+    _write(
+        tmp_path,
+        "changelog/CHANGELOG.md",
+        _changelog("2026-13-40 | Not a calendar day."),
+    )
+    result = validate_vault(tmp_path)
+    assert not result.ok
+    assert any(
+        "not a YYYY-MM-DD date" in message
+        for message in _messages(result, "changelog/CHANGELOG.md")
+    )
+
+
+def test_changelog_rejects_date_heading(tmp_path: Path) -> None:
+    _write(
+        tmp_path,
+        "changelog/CHANGELOG.md",
+        "# Changelog\n\n## 2026-12-11\n\n- A heading is not a row.\n",
+    )
+    result = validate_vault(tmp_path)
+    assert not result.ok
+    messages = _messages(result, "changelog/CHANGELOG.md")
+    assert any("heading" in message and "2026-12-11" in message for message in messages)
+    assert any("missing a Date and Summary table" in message for message in messages)
+
+
+def test_changelog_requires_summary_column(tmp_path: Path) -> None:
+    _write(
+        tmp_path,
+        "changelog/CHANGELOG.md",
+        "# Changelog\n\n| Date | Notes |\n| --- | --- |\n| 2026-12-11 | Wrong column. |\n",
+    )
+    result = validate_vault(tmp_path)
+    assert not result.ok
+    assert any(
+        "Date and Summary" in message
+        for message in _messages(result, "changelog/CHANGELOG.md")
+    )
+
+
+def test_missing_changelog_file_is_ignored(tmp_path: Path) -> None:
+    result = validate_vault(tmp_path)
+    assert result.ok, [f"{i.relative}: {i.message}" for i in result.errors]
+    assert _messages(result, "changelog/CHANGELOG.md") == []
+
+
 def test_non_rights_note_rejects_subject(tmp_path: Path) -> None:
     _write(
         tmp_path,

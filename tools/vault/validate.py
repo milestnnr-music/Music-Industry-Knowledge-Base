@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
+from datetime import date
 from pathlib import Path
 
 from vault.discover import iter_note_paths, load_rules
@@ -26,6 +28,10 @@ REF_FIELDS = (
     "instrument",
     "provisions",
 )
+
+CHANGELOG_REL = "changelog/CHANGELOG.md"
+_ISO_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+_HEADING_DATE = re.compile(r"^#{2,6}\s+(\d{4}-\d{2}-\d{2})\b")
 
 
 @dataclass
@@ -74,6 +80,103 @@ def _collect_ref_ids(note: NoteFrontmatter) -> list[tuple[str, str]]:
     for provision_id in note.provisions or []:
         pairs.append(("provisions", provision_id))
     return pairs
+
+
+def _parse_iso_date(value: str) -> date | None:
+    if not _ISO_DATE.fullmatch(value):
+        return None
+    try:
+        return date.fromisoformat(value)
+    except ValueError:
+        return None
+
+
+def _table_cells(line: str) -> list[str] | None:
+    stripped = line.strip()
+    if not stripped.startswith("|"):
+        return None
+    return [cell.strip() for cell in stripped.strip("|").split("|")]
+
+
+def _is_separator_row(cells: list[str]) -> bool:
+    return bool(cells) and all(cell and set(cell) <= set("-:") for cell in cells)
+
+
+def check_changelog_dates(vault_root: Path) -> list[Issue]:
+    """Dates in changelog/CHANGELOG.md must be YYYY-MM-DD and oldest first.
+
+    A missing file is ignored so fixture vaults without a changelog still pass.
+    When the file is present it must be a Date / Summary table. A later row
+    whose date is earlier than the previous row is an error. The same date may
+    repeat. This is separate from the per-note ``## Changelog`` warning.
+    """
+    path = vault_root / CHANGELOG_REL
+    if not path.is_file():
+        return []
+
+    issues: list[Issue] = []
+    previous: tuple[int, date] | None = None
+    saw_table = False
+    for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
+        heading = _HEADING_DATE.match(line.strip())
+        if heading:
+            issues.append(
+                Issue(
+                    CHANGELOG_REL,
+                    f"line {lineno}: date {heading.group(1)} is a heading; "
+                    "put it in the Date column",
+                    "error",
+                )
+            )
+            continue
+
+        cells = _table_cells(line)
+        if cells is None or _is_separator_row(cells):
+            continue
+
+        if cells[0].lower() == "date":
+            saw_table = True
+            if len(cells) < 2 or cells[1].lower() != "summary":
+                issues.append(
+                    Issue(
+                        CHANGELOG_REL,
+                        f"line {lineno}: changelog table needs Date and Summary columns",
+                        "error",
+                    )
+                )
+            continue
+
+        if not saw_table:
+            continue
+
+        parsed = _parse_iso_date(cells[0])
+        if parsed is None:
+            issues.append(
+                Issue(
+                    CHANGELOG_REL,
+                    f"line {lineno}: {cells[0]!r} is not a YYYY-MM-DD date",
+                    "error",
+                )
+            )
+            continue
+
+        if previous is not None and parsed < previous[1]:
+            issues.append(
+                Issue(
+                    CHANGELOG_REL,
+                    f"line {lineno}: date {parsed.isoformat()} is before "
+                    f"{previous[1].isoformat()} on line {previous[0]}",
+                    "error",
+                )
+            )
+            continue
+        previous = (lineno, parsed)
+
+    if not saw_table:
+        issues.append(
+            Issue(CHANGELOG_REL, "missing a Date and Summary table", "error")
+        )
+    return issues
 
 
 def validate_vault(
@@ -250,4 +353,5 @@ def validate_vault(
                         )
                     )
 
+    result.issues.extend(check_changelog_dates(vault_root))
     return result

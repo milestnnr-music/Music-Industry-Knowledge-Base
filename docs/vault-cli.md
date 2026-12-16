@@ -45,19 +45,21 @@ vault placement rights/monetary
 vault placement licenses/musical
 vault link licenses/musical/blanket-license.md
 vault link licenses/musical/blanket-license.md --write
+vault changelog stamp
+vault changelog stamp --write
 ```
 
 Examples for `vault new`, including required and optional subject flags, are under [`vault new`](#vault-new) below.
 
 ### `vault validate`
 
-Every flag is optional. With no flags, the command checks frontmatter, path rules, references, and (as a warning) `## Changelog`.
+Every flag is optional. With no flags, the command checks frontmatter, path rules, references, the date order in `changelog/CHANGELOG.md`, and (as a warning) each note's `## Changelog`.
 
 | Flag | Role | What it changes |
 |------|------|-----------------|
 | `--warnings` | Optional | Warnings fail the command as well as errors |
 | `--no-refs` | Optional | Skip id checks. This includes `subject`, `use`, each `sides` entry, `instrument`, each `provisions` entry, whether `use` is a uses note, whether `subject` is one of that use's `sides`, whether `instrument` is a source, and whether each provision's `instrument` is this source. Presence of those fields is still checked. |
-| `--no-changelog` | Optional | Skip the `## Changelog` body check |
+| `--no-changelog` | Optional | Skip the per-note `## Changelog` body check. The `changelog/CHANGELOG.md` date order check still runs. |
 | `--rules PATH` | Optional | Read path rules from `PATH` instead of `schema/rules.yaml` |
 | `--root PATH` | Optional | Vault root. Default is the repository root. |
 
@@ -69,6 +71,24 @@ vault validate --no-changelog
 vault validate --rules schema/rules.yaml --root .
 ```
 
+### `vault changelog`
+
+Two commands keep the note logs and [changelog/CHANGELOG.md](../changelog/CHANGELOG.md) in step with git. Neither calls a model. Sentences come from the diff: which frontmatter fields changed, which `##` headings changed, or whether the note was created, moved, or deleted. `last-updated` and an existing `## Changelog` section do not count as a change. Only markdown paths that [schema/rules.yaml](../schema/rules.yaml) does not exclude are read. Tooling, docs, and tests do not get a vault row.
+
+`vault changelog hook` is the pre-commit entry. It compares the index to `HEAD` and appends one newest-first bullet on each changed note:
+
+`- 2026-12-16 — Set subject to composition and use to reproduction.`
+
+It also appends one oldest-first row to the vault table for that commit, for example `Updated the mechanical royalty note.` The same sentence can appear on a later commit; that is a second row. A retry of the same commit is not. When the lines are not staged yet, the command exits 1. Stage them and commit again. The next run finds the lines and exits 0.
+
+`vault changelog stamp` walks commits after the last stamp, remembered in gitignored `.vault/changelog-stamp`. For each changelog line that commit added, it appends the short id of that commit: `` `a1b2c3d` ``. Preview is the default. `--write` saves the lines and advances the watermark. `git show a1b2c3d -- path` is the version that introduced the line. The first `--write` also stamps older lines already in the history. Delete `.vault/changelog-stamp` to scan from the beginning again.
+
+```bash
+vault changelog hook
+vault changelog stamp
+vault changelog stamp --write
+```
+
 ## Pre-commit
 
 After installing the package:
@@ -78,14 +98,15 @@ pip install pre-commit
 pre-commit install
 ```
 
-Hooks run `vault validate` on commit.
+Hooks run `vault changelog hook`, then `vault validate`, on commit. The changelog hook stops the first attempt when it adds lines. Stage those lines and commit again. Validate then sees the new vault row.
 
 ## What is checked
 
 1. **Frontmatter** (Pydantic): required fields per `kind`, `territory` rules, `edge`/`source`/`provision` extensions, conditional `subject` / `use` / `sides`, `id` in `aliases`, id prefix conventions. An `enforcement` value, when present, must be one of the four mode ids, and only an edge may carry it. Kind `provision` is one numbered unit of enacted text at `sources/provisions/{slug}.md`, with id `provision/{slug}`. It requires `instrument` (the `source` reading note for the whole instrument) and `last-checked` (the retrieval date). It must not set `authority`. A `source` requires `authority`: `definition`, `summary`, or `speculation`, most authoritative first. Any other value is invalid. `instrument` is forbidden on every other kind. `provisions` is allowed only on a `source`. A musical license (`first-order: licenses`, `second-order: musical`) requires `subject` and `use`. A non-musical license must not set them.
 2. **Path rules**: `first-order`, `second-order`, and allowed `kind` for the file path. `require` on the matched rule, and top-level `edge-requirements`, are enforced. Every edge must have `enforcement`. License and payment edges, and notes under `licenses/musical/`, must also have `subject` and `use`. `sources/provisions/*.md` requires `instrument`. A reading note lives in `sources/historical/`, `sources/summary/`, `sources/definitional/`, `sources/speculative/`, `sources/continuous-feeds/`, or `sources/other-web-or-mail/`. `second-order` is that folder name. `sources/*.md` is the index (`kind: moc`).
 3. **References**: `related`, `sources`, `implements`, `from`, `to`, each `subject`, each `use`, `enforcement`, `instrument`, `provisions`, and each `sides` entry point at existing `id`s. Each `use` must be a uses note, and each `subject` must be one of that use's `sides`. A rights note may list several subjects or uses; every subject must be allowed by every listed use. `enforcement` must be an enforcements note. `instrument` must be a `source` note. Each `provisions` id must be a `provision` note whose `instrument` equals this source.
-4. **Warnings**: missing frontmatter, unmatched path rules, missing `## Changelog`.
+4. **Changelog dates**: when `changelog/CHANGELOG.md` is present, it is a table with `Date` and `Summary` columns. Each date is `YYYY-MM-DD`. Rows run oldest first. A later row with an earlier date is an error. The same date may appear on consecutive rows. A date written as a heading is an error. `--no-changelog` does not skip this check. A vault with no changelog file is left alone.
+5. **Warnings**: missing frontmatter, unmatched path rules, missing `## Changelog`.
 
 ### `vault new`
 

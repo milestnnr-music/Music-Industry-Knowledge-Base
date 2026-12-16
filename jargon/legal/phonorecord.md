@@ -7,6 +7,7 @@ second-order: legal
 aliases:
 - concept/phonorecord
 - phonorecord
+- phonorecords
 territory: global
 status: draft
 sources: []
@@ -32,4 +33,5 @@ TODO: Include specific examples
 
 ## Changelog
 
+- 2026-12-16 — Updated aliases.
 - 2026-12-12 — Created from concept template.

@@ -27,3 +27,4 @@ User-facing summary of meaningful changes to the industry model in this vault—
 | 2026-12-14 | Package **0.4.4**. Reading notes live in a second-order folder under `sources/`: `historical`, `summary`, `definitional`, `speculative`, `continuous-feeds`, or `other-web-or-mail`. Section text stays in `sources/provisions/`. Ids are unchanged. |
 | 2026-12-14 | `authority` on a source note is `definition`, `summary`, or `speculation`, most authoritative first. The Copyright Act, Circular 56A, and the Compendium use `definition`. The Copyright Alliance licenses note uses `summary`. |
 | 2026-12-16 | Added changelog hook and stamp. |
+| 2026-12-16 | Added the copies note. Updated the phonorecord note. |

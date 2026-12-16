@@ -28,4 +28,4 @@ One activity per note. A right, license, or payment names one of these together 
 
 ## Changelog
 
-- 2026-12-11 — Index of the four uses.
+- 2026-12-11 — Index of the four uses. `253a8f5`

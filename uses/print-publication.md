@@ -35,5 +35,5 @@ Publishing a [[objects/digital/composition|composition]] in print, such as sheet
 
 ## Changelog
 
-- 2026-12-13 — Added the concept template headings.
-- 2026-12-11 — Use note. Applies to composition only.
+- 2026-12-13 — Added the concept template headings. `f4c8af2`
+- 2026-12-11 — Use note. Applies to composition only. `253a8f5`

@@ -27,4 +27,4 @@ _None yet._
 
 ## Changelog
 
-- 2026-12-07 — Subfolder scaffold for DSP examples.
+- 2026-12-07 — Subfolder scaffold for DSP examples. `837d6ac`

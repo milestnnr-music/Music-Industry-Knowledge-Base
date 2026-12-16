@@ -43,5 +43,5 @@ When `networks/monetary.md` exists, this edge should appear on the listener → 
 
 ## Changelog
 
-- 2026-12-11 — Recorded subject composition, use reproduction, and enforcement `concept/required` (statutory remittance).
-- 2026-12-07 — Edge stub created for worked example chain.
+- 2026-12-11 — Recorded subject composition, use reproduction, and enforcement `concept/required` (statutory remittance). `b1909ee`
+- 2026-12-07 — Edge stub created for worked example chain. `837d6ac`

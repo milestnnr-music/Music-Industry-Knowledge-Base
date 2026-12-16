@@ -52,5 +52,5 @@ last-updated: 2026-12-07
 
 ## Changelog
 
-- 2026-12-07 — Linked concept placeholders for all spec organization types.
-- 2026-12-07 — Organization MOC and subfolder scaffold.
+- 2026-12-07 — Linked concept placeholders for all spec organization types. `837d6ac`
+- 2026-12-07 — Organization MOC and subfolder scaffold. `837d6ac`

@@ -45,4 +45,4 @@ last-checked: '2026-12-11'
 ## Changelog
 
 - 2026-12-11 — Initial note.
-- 2026-12-14 — Moved from `sources/` to `sources/summary/`. The id is unchanged. Stored `authority` was `definitional`. That word would become `definition`, but this note is a summary and says it is not for legal definitions, so `authority` is `summary`.
+- 2026-12-14 — Moved from `sources/` to `sources/summary/`. The id is unchanged. Stored `authority` was `definitional`. That word would become `definition`, but this note is a summary and says it is not for legal definitions, so `authority` is `summary`. `ad1475f`

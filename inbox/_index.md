@@ -51,4 +51,4 @@ _Add links here after weekly triage, or query Obsidian Bases on `first-order: in
 
 ## Changelog
 
-- 2026-12-07 — Inbox MOC and pipeline scaffold.
+- 2026-12-07 — Inbox MOC and pipeline scaffold. `837d6ac`

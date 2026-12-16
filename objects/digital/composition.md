@@ -40,5 +40,5 @@ Per the [[sources/definitional/copyright-act-us-1976|Copyright Act]], this is ca
 
 ## Changelog
 
-- 2026-12-13 — Added the concept template headings.
-- 2026-12-07 — Stub for [[rights/monetary/mechanical-royalty|mechanical royalty]] chain linking.
+- 2026-12-13 — Added the concept template headings. `f4c8af2`
+- 2026-12-07 — Stub for [[rights/monetary/mechanical-royalty|mechanical royalty]] chain linking. `d4e99a4`

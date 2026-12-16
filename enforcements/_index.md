@@ -28,4 +28,4 @@ How an action is mediated. Every action records one of these.
 
 ## Changelog
 
-- 2026-12-11 — Index of the four enforcement modes.
+- 2026-12-11 — Index of the four enforcement modes. `b1909ee`

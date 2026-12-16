@@ -33,5 +33,5 @@ TODO: Include specific examples
 
 ## Changelog
 
-- 2026-12-16 — Updated aliases.
-- 2026-12-12 — Created from concept template.
+- 2026-12-16 — Updated aliases. `0021978`
+- 2026-12-12 — Created from concept template. `53f4438`

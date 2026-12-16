@@ -44,4 +44,4 @@ last-checked: '2026-12-12'
 ## Changelog
 
 - 2026-12-12 — Created from source template.
-- 2026-12-14 — Moved from `sources/` to `sources/definitional/`. The id is unchanged. `authority` `definitional` is now `definition`.
+- 2026-12-14 — Moved from `sources/` to `sources/definitional/`. The id is unchanged. `authority` `definitional` is now `definition`. `ad1475f`

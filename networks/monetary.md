@@ -48,4 +48,4 @@ _Nodes are **types**, not single companies. Replace coarse edges when labeled ed
 
 ## Changelog
 
-- 2026-12-07 — Monetary hub stub and seed diagram.
+- 2026-12-07 — Monetary hub stub and seed diagram. `837d6ac`

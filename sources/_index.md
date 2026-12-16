@@ -37,6 +37,6 @@ One note per statute, treatise, docket, report, feed, or newsletter. The folder 
 
 ## Changelog
 
-- 2026-12-07 — Sources MOC scaffold.
-- 2026-12-12 — Section text lives as provision notes under sources/provisions/.
-- 2026-12-14 — Reading notes live in second-order folders. Authority is definition, summary, or speculation.
+- 2026-12-07 — Sources MOC scaffold. `837d6ac`
+- 2026-12-12 — Section text lives as provision notes under sources/provisions/. `53f4438`
+- 2026-12-14 — Reading notes live in second-order folders. Authority is definition, summary, or speculation. `ad1475f`

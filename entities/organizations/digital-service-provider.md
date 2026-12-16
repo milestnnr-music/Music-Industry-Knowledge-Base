@@ -38,5 +38,5 @@ Often paid for from listeners via flat fee subscription model.
 
 ## Changelog
 
-- 2026-12-13 — Added the concept template headings.
-- 2026-12-07 —  Initial file
+- 2026-12-13 — Added the concept template headings. `f4c8af2`
+- 2026-12-07 —  Initial file `837d6ac`

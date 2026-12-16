@@ -40,4 +40,4 @@ _Add `actions/associative/` edges when contract types need sources and dates._
 
 ## Changelog
 
-- 2026-12-07 — Contractual hub stub.
+- 2026-12-07 — Contractual hub stub. `837d6ac`

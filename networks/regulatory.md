@@ -39,4 +39,4 @@ flowchart TB
 
 ## Changelog
 
-- 2026-12-07 — Regulatory hub stub.
+- 2026-12-07 — Regulatory hub stub. `837d6ac`

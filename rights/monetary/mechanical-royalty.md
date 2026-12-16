@@ -53,5 +53,5 @@ Lay summary: when a copy of a song is made and distributed—vinyl, download, or
 
 ## Changelog
 
-- 2026-12-11 — Set subject to composition and use to reproduction.
-- 2026-12-07 — Initial concept note; linked U.S. example, source, and [[entities/organizations/digital-service-provider|DSP]]→[[entities/organizations/mechanical-licensing-collective|MLC]] edge stub.
+- 2026-12-11 — Set subject to composition and use to reproduction. `253a8f5`
+- 2026-12-07 — Initial concept note; linked U.S. example, source, and [[entities/organizations/digital-service-provider|DSP]]→[[entities/organizations/mechanical-licensing-collective|MLC]] edge stub. `d4e99a4`

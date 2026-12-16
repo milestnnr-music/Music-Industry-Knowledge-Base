@@ -51,4 +51,4 @@ TODO: add here
 
 ## Changelog
 
-- 2026-12-14 — Created from concept template.
+- 2026-12-14 — Created from concept template. `02b71c9`

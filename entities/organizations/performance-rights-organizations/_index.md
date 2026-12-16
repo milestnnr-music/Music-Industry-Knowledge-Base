@@ -27,4 +27,4 @@ _None yet._
 
 ## Changelog
 
-- 2026-12-07 — Subfolder scaffold for PRO examples.
+- 2026-12-07 — Subfolder scaffold for PRO examples. `837d6ac`

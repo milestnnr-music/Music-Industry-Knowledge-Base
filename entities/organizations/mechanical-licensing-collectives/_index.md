@@ -25,4 +25,4 @@ Collectors and administrators for mechanical royalties (U.S. example: [[entities
 
 ## Changelog
 
-- 2026-12-07 — Subfolder scaffold for mechanical collective examples.
+- 2026-12-07 — Subfolder scaffold for mechanical collective examples. `837d6ac`

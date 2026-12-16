@@ -35,7 +35,7 @@ Link from [[networks/monetary|Monetary network]] (`networks/monetary.md`). The h
 
 ## Changelog
 
-- 2026-12-13 — Added Mechanism and Diagrams headings from the edge template.
-- 2026-12-13 — Point the blanket-license link at `concept/blanket-license` after the note moved to `licenses/musical/`.
-- 2026-12-11 — Recorded subject composition, use reproduction, and enforcement `concept/required` (statutory mandate).
-- 2026-12-09 — Initial note.
+- 2026-12-13 — Added Mechanism and Diagrams headings from the edge template. `f4c8af2`
+- 2026-12-13 — Point the blanket-license link at `concept/blanket-license` after the note moved to `licenses/musical/`. `b3a49a0`
+- 2026-12-11 — Recorded subject composition, use reproduction, and enforcement `concept/required` (statutory mandate). `b1909ee`
+- 2026-12-09 — Initial note. `253a8f5`

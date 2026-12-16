@@ -71,5 +71,5 @@ Primary U.S. statute for [[rights/monetary/mechanical-royalty|mechanical royalti
 ## Changelog
 
 - 2026-12-12 — Point the url at the official U.S. Code and list the provision notes the sync command fetches. The June 2020 Circular 92 PDF is a convenience copy and is not the text of those notes.
-- 2026-12-07 — Initial source note for worked example chain.
-- 2026-12-14 — Moved from `sources/` to `sources/definitional/`. The id is unchanged. `authority` `definitional` is now `definition`.
+- 2026-12-07 — Initial source note for worked example chain. `ad1475f`
+- 2026-12-14 — Moved from `sources/` to `sources/definitional/`. The id is unchanged. `authority` `definitional` is now `definition`. `ad1475f`

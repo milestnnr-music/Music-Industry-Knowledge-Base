@@ -44,4 +44,4 @@ Territory-specific instance of [[rights/monetary/mechanical-royalty|mechanical r
 
 ## Changelog
 
-- 2026-12-07 — Example note created; rates described qualitatively pending dedicated CRB source note.
+- 2026-12-07 — Example note created; rates described qualitatively pending dedicated CRB source note. `837d6ac`

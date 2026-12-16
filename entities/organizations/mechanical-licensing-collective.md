@@ -36,5 +36,5 @@ Example stub for the worked chain, not a full organization profile. See [[action
 
 ## Changelog
 
-- 2026-12-13 — Added the example template headings.
-- 2026-12-07 — Example entity stub for worked chain (not a full org profile).
+- 2026-12-13 — Added the example template headings. `f4c8af2`
+- 2026-12-07 — Example entity stub for worked chain (not a full org profile). `837d6ac`

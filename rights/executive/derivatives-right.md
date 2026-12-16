@@ -46,4 +46,4 @@ Does this right implicitly allow for the other rights associated with a copyrigh
 
 ## Changelog
 
-- 2026-12-13 — Created from concept template.
+- 2026-12-13 — Created from concept template. `770a05e`

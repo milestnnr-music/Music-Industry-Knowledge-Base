@@ -46,4 +46,4 @@ Add subheaders for more detailed information and history.
 
 ## Changelog
 
-- 2026-12-16 — Created the note.
+- 2026-12-16 — Created the note. `0021978`

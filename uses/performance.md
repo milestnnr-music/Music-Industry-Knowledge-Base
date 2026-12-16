@@ -38,5 +38,5 @@ Publicly performing a [[objects/digital/composition|composition]], or publicly p
 
 ## Changelog
 
-- 2026-12-13 — Added the concept template headings.
-- 2026-12-11 — Use note. Applies to composition and sound recording.
+- 2026-12-13 — Added the concept template headings. `f4c8af2`
+- 2026-12-11 — Use note. Applies to composition and sound recording. `253a8f5`

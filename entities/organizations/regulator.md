@@ -33,5 +33,5 @@ An **actor type**: government agencies, courts, competition authorities, and sim
 
 ## Changelog
 
-- 2026-12-13 — Added the concept template headings.
-- 2026-12-07 — Organization-type placeholder.
+- 2026-12-13 — Added the concept template headings. `f4c8af2`
+- 2026-12-07 — Organization-type placeholder. `837d6ac`

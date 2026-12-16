@@ -33,6 +33,8 @@ One-paragraph territory-agnostic definition a lay reader can understand.
 
 - TBD
 
-## Changelog
+## Other Information
 
-- {{date:YYYY-MM-DD}} — Created from concept template.
+Add subheaders for more detailed information and history.
+
+## Changelog

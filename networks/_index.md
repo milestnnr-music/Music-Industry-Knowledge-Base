@@ -32,4 +32,4 @@ Suggested reading order for the content spine: monetary → actors in [[entities
 
 ## Changelog
 
-- 2026-12-07 — Network hub index scaffold.
+- 2026-12-07 — Network hub index scaffold. `837d6ac`

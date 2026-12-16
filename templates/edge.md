@@ -29,6 +29,6 @@ How the relationship works in practice (money, data, or legal duty).
 
 Link from relevant network MOC when it exists: `networks/monetary.md`.
 
-## Changelog
+## Other Information
 
-- {{date:YYYY-MM-DD}} — Created from edge template.
+## Changelog

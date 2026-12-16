@@ -48,4 +48,4 @@ Defined in [[sources/provisions/17-usc-106#(3)|17 U.S.C. § 106 (3)]],
 
 ## Changelog
 
-- 2026-12-14 — Created from concept template.
+- 2026-12-14 — Created from concept template. `02b71c9`

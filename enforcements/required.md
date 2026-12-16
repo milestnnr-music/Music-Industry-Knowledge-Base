@@ -32,5 +32,5 @@ The action is mediated by a legal mandate from a regulator.
 
 ## Changelog
 
-- 2026-12-13 — Added the concept template headings.
-- 2026-12-11 — Enforcement mode.
+- 2026-12-13 — Added the concept template headings. `f4c8af2`
+- 2026-12-11 — Enforcement mode. `b1909ee`

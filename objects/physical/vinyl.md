@@ -36,4 +36,4 @@ TODO: add examples
 
 ## Changelog
 
-- 2026-12-12 — Created from concept template.
+- 2026-12-12 — Created from concept template. `53f4438`

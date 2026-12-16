@@ -47,4 +47,4 @@ The owner of each copyright holds the right in that work only. A [[rights/moneta
 
 ## Changelog
 
-- 2026-12-13 — Rights note for § 106(1), covering both copyright subjects.
+- 2026-12-13 — Rights note for § 106(1), covering both copyright subjects. `dd73e04`

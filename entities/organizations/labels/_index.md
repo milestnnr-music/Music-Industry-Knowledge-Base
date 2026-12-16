@@ -27,4 +27,4 @@ _None yet._
 
 ## Changelog
 
-- 2026-12-07 — Subfolder scaffold for label examples.
+- 2026-12-07 — Subfolder scaffold for label examples. `837d6ac`

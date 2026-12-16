@@ -33,4 +33,4 @@ _Add concept notes under `standards/metadata/` and link here._
 
 ## Changelog
 
-- 2026-12-07 — Interchange hub stub.
+- 2026-12-07 — Interchange hub stub. `837d6ac`

@@ -25,4 +25,4 @@ _None yet._
 
 ## Changelog
 
-- 2026-12-07 — Subfolder scaffold for distributor examples.
+- 2026-12-07 — Subfolder scaffold for distributor examples. `837d6ac`

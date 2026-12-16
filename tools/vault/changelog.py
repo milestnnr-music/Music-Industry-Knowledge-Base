@@ -69,6 +69,7 @@ class NoteChange:
 class HookResult:
     changed: bool
     messages: list[str]
+    paths: list[str]
 
 
 @dataclass(frozen=True)
@@ -569,14 +570,14 @@ def run_hook(
 ) -> HookResult:
     """Write factual note bullets and one vault row for the staged diff.
 
-    ``changed`` is true when those lines are not in the index yet. Pre-commit
-    should stop the commit so they can be staged.
+    ``paths`` are the files whose new lines are not in the index yet. The
+    pre-commit command stages those paths so the commit can continue.
     """
     root = root.resolve()
     day = (today or date.today()).isoformat()
     writer = summarizer or HeuristicSummarizer()
     messages: list[str] = []
-    changed = False
+    paths: list[str] = []
     kept: list[NoteChange] = []
     for change in _staged_changes(root):
         sentence = writer.note_change(change)
@@ -588,15 +589,22 @@ def run_hook(
         kept.append(change)
         _wrote, needs_stage = _ensure_bullet(root, change, day, sentence)
         if needs_stage:
-            changed = True
             messages.append(f"{change.path}: {sentence}")
+            paths.append(change.path)
     summary = writer.vault_batch(kept) if kept else ""
     if summary:
         _wrote, needs_stage = _ensure_row(root, day, summary)
         if needs_stage:
-            changed = True
             messages.append(f"{CHANGELOG_REL}: {summary}")
-    return HookResult(changed=changed, messages=messages)
+            paths.append(CHANGELOG_REL)
+    return HookResult(changed=bool(paths), messages=messages, paths=paths)
+
+
+def stage_hook_paths(root: Path, paths: list[str]) -> None:
+    """Stage changelog lines the hook just wrote."""
+    if not paths:
+        return
+    _git_text(root.resolve(), "add", "--", *paths)
 
 
 def added_lines_by_file(patch: str) -> dict[str, list[str]]:

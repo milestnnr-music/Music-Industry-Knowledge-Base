@@ -5,7 +5,14 @@ from pathlib import Path
 
 import click
 
-from vault.changelog import GitError, apply_stamp, plan_stamp, render_edit, run_hook
+from vault.changelog import (
+    GitError,
+    apply_stamp,
+    plan_stamp,
+    render_edit,
+    run_hook,
+    stage_hook_paths,
+)
 from vault.link import LinkError, format_summary, link_note, render_diff
 from vault.models import Authority
 from vault.scaffold import get_placement, plan_new_note, probe_relative, write_new_note
@@ -381,20 +388,18 @@ def changelog_group() -> None:
     help="Vault root directory",
 )
 def changelog_hook_cmd(root: Path) -> None:
-    """Append factual changelog lines for the staged diff.
+    """Append factual changelog lines for the staged diff and stage them.
 
-    Pre-commit runs this. The commit stops when the lines are not staged yet.
+    Pre-commit runs this. The lines are included in the commit.
     """
     try:
         result = run_hook(root)
+        stage_hook_paths(root, result.paths)
     except GitError as exc:
         click.echo(f"error: {exc}", err=True)
         sys.exit(1)
     for message in result.messages:
         click.echo(message)
-    if result.changed:
-        click.echo("stage the changelog edits and commit again")
-        sys.exit(1)
 
 
 @changelog_group.command("stamp")

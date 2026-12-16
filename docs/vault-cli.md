@@ -73,21 +73,23 @@ vault validate --rules schema/rules.yaml --root .
 
 ### `vault changelog`
 
-Two commands keep the note logs and [changelog/CHANGELOG.md](../changelog/CHANGELOG.md) in step with git. Neither calls a model. Sentences come from the diff: which frontmatter fields changed, which `##` headings changed, or whether the note was created, moved, or deleted. `last-updated` and an existing `## Changelog` section do not count as a change. Only markdown paths that [schema/rules.yaml](../schema/rules.yaml) does not exclude are read. Tooling, docs, and tests do not get a vault row.
+Stage the notes and commit once. The hook adds the log lines to that commit.
 
-`vault changelog hook` is the pre-commit entry. It compares the index to `HEAD` and appends one newest-first bullet on each changed note:
+1. Stage each note as a whole file.
+2. `git commit`. The hook adds one bullet under that note's `## Changelog` and one row on [changelog/CHANGELOG.md](../changelog/CHANGELOG.md), then stages those lines. The commit is kept.
 
-`- 2026-12-16 — Set subject to composition and use to reproduction.`
+The hook logs vault notes only. A commit that changes only code, tests, docs, or `schema/` succeeds the first time.
 
-It also appends one oldest-first row to the vault table for that commit, for example `Updated the mechanical royalty note.` The same sentence can appear on a later commit; that is a second row. A retry of the same commit is not. When the lines are not staged yet, the command exits 1. Stage them and commit again. The next run finds the lines and exits 0.
+A note bullet looks like `- 2026-12-16 — Set subject to composition.` The vault row looks like `| 2026-12-16 | Updated the mechanical royalty note. |`
 
-`vault changelog stamp` walks commits after the last stamp, remembered in gitignored `.vault/changelog-stamp`. For each changelog line that commit added, it appends the short id of that commit: `` `a1b2c3d` ``. Preview is the default. `--write` saves the lines and advances the watermark. `git show a1b2c3d -- path` is the version that introduced the line. The first `--write` also stamps older lines already in the history. Delete `.vault/changelog-stamp` to scan from the beginning again.
+After the notes are committed, add the commit id when you want `git show <id> -- <path>` to open that version:
 
 ```bash
-vault changelog hook
-vault changelog stamp
-vault changelog stamp --write
+vault changelog stamp          # preview
+vault changelog stamp --write  # write the ids
 ```
+
+Stage and commit the result. The first `--write` also stamps older changelog lines. Each stamped line ends with the commit id, such as `` `a1b2c3d` ``.
 
 ## Pre-commit
 
@@ -98,7 +100,7 @@ pip install pre-commit
 pre-commit install
 ```
 
-Hooks run `vault changelog hook`, then `vault validate`, on commit. The changelog hook stops the first attempt when it adds lines. Stage those lines and commit again. Validate then sees the new vault row.
+Hooks run `vault changelog hook`, then `vault validate`, on commit. The note steps are under [`vault changelog`](#vault-changelog).
 
 ## What is checked
 

@@ -357,14 +357,15 @@ def test_stamp_writes_the_commit_that_added_the_line(tmp_path: Path) -> None:
     assert again.edits == []
 
 
-def test_hook_cli_stops_until_the_lines_are_staged(tmp_path: Path) -> None:
+def test_hook_cli_stages_the_lines(tmp_path: Path) -> None:
     _seed(tmp_path)
     _commit_all(tmp_path, "init")
     note = tmp_path / "objects/digital/widget.md"
     note.write_text(note.read_text(encoding="utf-8").replace("Old.", "New.", 1), encoding="utf-8")
     _git(tmp_path, "add", "-A")
-    runner = CliRunner()
-    failed = runner.invoke(main, ["changelog", "hook", "--root", str(tmp_path)])
-    assert failed.exit_code == 1
-    assert "stage the changelog edits and commit again" in failed.output
+    result = CliRunner().invoke(main, ["changelog", "hook", "--root", str(tmp_path)])
+    assert result.exit_code == 0
+    staged = _git(tmp_path, "diff", "--cached", "--", "objects/digital/widget.md", "changelog/CHANGELOG.md").stdout
+    assert "Updated Scope." in staged
+    assert "Updated the widget note." in staged
     assert date.today().isoformat() in note.read_text(encoding="utf-8")

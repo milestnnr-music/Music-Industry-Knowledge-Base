@@ -349,12 +349,37 @@ def test_stamp_writes_the_commit_that_added_the_line(tmp_path: Path) -> None:
     stamped_log = (tmp_path / "changelog/CHANGELOG.md").read_text(encoding="utf-8")
     assert f"Created the note. `{first}`" in stamped_note
     assert f"Updated Scope. `{second}`" in stamped_note
-    assert f"Initial. `{first}`" in stamped_log
-    assert f"Updated the widget note. `{second}`" in stamped_log
+    assert f"`{first}`" not in stamped_log
+    assert f"`{second}`" not in stamped_log
     assert check_changelog_dates(tmp_path) == []
 
     again = plan_stamp(tmp_path)
     assert again.edits == []
+
+
+def test_stamp_ignores_changelog_only_edits(tmp_path: Path) -> None:
+    _seed(tmp_path)
+    first = _commit_all(tmp_path, "init")
+    note = tmp_path / "objects/digital/widget.md"
+    note.write_text(
+        note.read_text(encoding="utf-8").replace(
+            "- 2026-12-07 — Created the note.\n",
+            "- 2026-12-07 — Created the note.\n- 2026-12-16 — Touched the log.\n",
+        ),
+        encoding="utf-8",
+    )
+    log = tmp_path / "changelog/CHANGELOG.md"
+    log.write_text(
+        log.read_text(encoding="utf-8") + "| 2026-12-16 | Edited the changelog. |\n",
+        encoding="utf-8",
+    )
+    log_only = _commit_all(tmp_path, "logs only")
+    apply_stamp(tmp_path, plan_stamp(tmp_path))
+    stamped = note.read_text(encoding="utf-8")
+    assert f"Created the note. `{first}`" in stamped
+    assert f"`{log_only}`" not in stamped
+    assert "Touched the log. `" not in stamped
+    assert "`" not in log.read_text(encoding="utf-8")
 
 
 def test_hook_cli_stages_the_lines(tmp_path: Path) -> None:

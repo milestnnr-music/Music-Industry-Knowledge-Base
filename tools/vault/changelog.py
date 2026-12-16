@@ -656,11 +656,25 @@ def _replace_line_once(text: str, old: str, new: str) -> str:
 
 
 def _stampable(path: str, rules: dict) -> bool:
-    if path == CHANGELOG_REL:
-        return True
-    if not path.endswith(".md"):
+    """Note files only. The vault changelog and its own edits are not stamped."""
+    if path == CHANGELOG_REL or not path.endswith(".md"):
         return False
     return not is_excluded(path, rules)
+
+
+def _parent_sha(root: Path, sha: str) -> str | None:
+    result = _git(root, "rev-parse", "--verify", f"{sha}^")
+    if result.returncode != 0:
+        return None
+    return result.stdout.decode("utf-8", errors="replace").strip()
+
+
+def _changed_outside_changelog(root: Path, sha: str, path: str) -> bool:
+    """True when the commit changed the note aside from ``## Changelog``."""
+    parent = _parent_sha(root, sha)
+    new = _show(root, f"{sha}:{path}")
+    old = _show(root, f"{parent}:{path}") if parent else ""
+    return _meaningful(old) != _meaningful(new)
 
 
 def _commit_patch(root: Path, sha: str) -> str:
@@ -682,7 +696,11 @@ def _commits_to_stamp(root: Path, watermark: str | None) -> list[str]:
 
 
 def plan_stamp(root: Path) -> StampResult:
-    """Pair changelog lines with the commit that added them. Does not write."""
+    """Pair note bullets with the commit that changed the note. Does not write.
+
+    A commit that only edits ``## Changelog`` or ``changelog/CHANGELOG.md`` is
+    skipped. Those edits are not a new note change.
+    """
     root = root.resolve()
     if not _has_head(root):
         return StampResult(edits=[], head=None)
@@ -695,7 +713,7 @@ def plan_stamp(root: Path) -> StampResult:
     for sha in _commits_to_stamp(root, watermark):
         short = _git_text(root, "rev-parse", "--short=7", sha).strip()
         for path, lines in added_lines_by_file(_commit_patch(root, sha)).items():
-            if not _stampable(path, rules):
+            if not _stampable(path, rules) or not _changed_outside_changelog(root, sha, path):
                 continue
             for line in lines:
                 stamped = stamp_added_line(line, short)

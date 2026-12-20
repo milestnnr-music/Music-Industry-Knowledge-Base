@@ -33,3 +33,4 @@ User-facing summary of meaningful changes to the industry model in this vault—
 | 2026-12-19 | Added the the effect of transfers right and copyright in restored works notes. Updated the u.s. copyright act of 1976 (as amended) note. |
 | 2026-12-19 | Updated vault sync to leave a provision note unchanged when its text matches. |
 | 2026-12-20 | Updated changelog stamp to write commit ids only on note Changelog bullets. |
+| 2026-12-20 | Added the ephemeral transmission right note. |

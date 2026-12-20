@@ -1,22 +1,18 @@
-General TODO board:
----
-**Organizational**
-
+# General TODO board:
+## Organizational 
 - How to organize laws/rights in other countries/global scope?
 - How to stay on top of adding links to notes/doing it automatically as a hook?
 - Evaluating how to simplify vault commands
 
-**Code**
+## Code
 - Keeping indexes auto updated
-- Summarizing recent commits and major changes into 1 changelog item - once per day/editing session, very general updates (put it into a table rather than just text? make sure it's in order!)
 - Have the option for second-order types to be optional for folders that don't need them, such as uses
 
-**Adding information**
-
+## Adding information 
+### Legal
 - Adding definitions and notes relate to the rights that copyright gives
-    - Import Section 104 of Title 17
-    - Effect of transfer right - Section 109
-    - Add more information to the Fair Use note
+    - Scope of copyrights in Section 114 and 115
+    - Add more information to already started notes
     
 - Adding more definitions defining the central split between composition and recording
     - Citing statuatory splits
@@ -26,6 +22,9 @@ General TODO board:
     - Appropriate case law
     - Other statutes like CFR
 
+- Adding citations to legal definitions
+
+### More Items + Notes
 - Adding entities
     - Start with organizations
         - Rich definition with sources
@@ -34,8 +33,7 @@ General TODO board:
 - Adding types of licences of use and remuneration
     - Who is licensee/licensor
 
-- Adding citations to legal definitions
-
+# Graphs
 - Adding relationships as 'edges', adding those edges to networks
 
 - Adding graphing structure
@@ -43,8 +41,7 @@ General TODO board:
 	- Certain 'static' subsets in Mermaid
 	- Full dynamic models later..
 
-Dev Path
----
+# Dev Path
 
 0.1.0 - DONE
 General scaffolding and basic tools
@@ -59,10 +56,10 @@ Every action records one enforcement mode. Validate requires the field. New note
 Adding in a legal provision data type, and tools to search and sync files in that type
 
 0.5.0 - PLANNED
-Implementation of a vault changelog worker - a low parameter language model designed to read git diffs of the day or for a file, and summarize them into simple points on the change log to track changes in human readable formats
+Implementation of vault changelog updater
 
 0.6.0 - PLANNED
-Simplying the `vault new` command to streamline note creation for human users.
+Simplying the `vault` API to streamline note creation and management for human users.
 
 ...
 

@@ -357,6 +357,56 @@ def test_stamp_writes_the_commit_that_added_the_line(tmp_path: Path) -> None:
     assert again.edits == []
 
 
+def test_stamp_ignores_amendment_bullets(tmp_path: Path) -> None:
+    _git(tmp_path, "-c", "init.defaultBranch=main", "init")
+    amendment = "- 1976-10-19 — Pub. L. 94–553, title I, § 101, 90 Stat. 2541"
+    created = "- 2026-12-07 — Created the note."
+    note_path = "sources/provisions/17-usc-101.md"
+    _write(
+        tmp_path,
+        note_path,
+        _note(
+            title="Section 101",
+            body=f"## Amendments\n\n{amendment}\n{created}\n",
+        )
+        + f"\n## Changelog\n\n{created}\n",
+    )
+    _write(
+        tmp_path,
+        "changelog/CHANGELOG.md",
+        "# Changelog (knowledge base)\n\n"
+        "| Date | Summary |\n"
+        "|------|---------|\n"
+        "| 2026-12-07 | Initial. |\n",
+    )
+    first = _commit_all(tmp_path, "init")
+    note = tmp_path / note_path
+    refreshed = "- 1980-12-12 — Pub. L. 96–517 inserted definition of “computer program”."
+    note.write_text(
+        note.read_text(encoding="utf-8").replace(
+            f"{amendment}\n",
+            f"{amendment}\n{refreshed}\n",
+            1,
+        ),
+        encoding="utf-8",
+    )
+    _git(tmp_path, "add", "-A")
+    assert run_hook(tmp_path, today=DAY).changed
+    _git(tmp_path, "add", "-A")
+    second = _commit_all(tmp_path, "refresh")
+
+    apply_stamp(tmp_path, plan_stamp(tmp_path))
+    stamped = note.read_text(encoding="utf-8")
+    amendments, changelog = stamped.split("## Changelog", 1)
+    assert amendment in amendments
+    assert refreshed in amendments
+    assert created in amendments
+    assert "`" not in amendments
+    assert f"Created the note. `{first}`" in changelog
+    assert f"`{second}`" in changelog
+    assert plan_stamp(tmp_path).edits == []
+
+
 def test_stamp_ignores_changelog_only_edits(tmp_path: Path) -> None:
     _seed(tmp_path)
     first = _commit_all(tmp_path, "init")

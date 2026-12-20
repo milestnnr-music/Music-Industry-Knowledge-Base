@@ -89,7 +89,7 @@ vault changelog stamp          # preview
 vault changelog stamp --write  # write the ids
 ```
 
-Stage and commit the result. Stamp writes the id on a note bullet only when that commit changed the note outside `## Changelog`. Edits that only touch a changelog, including `changelog/CHANGELOG.md`, are skipped. A stamped bullet ends with the id, such as `` `a1b2c3d` ``.
+Stage and commit the result. Stamp writes the id on a bullet under `## Changelog` only when that commit changed the note outside that section. Other dated lines, including provision Amendments, are left alone. Edits that only touch a changelog, including `changelog/CHANGELOG.md`, are skipped. A stamped bullet ends with the id, such as `` `a1b2c3d` ``.
 
 ## Pre-commit
 

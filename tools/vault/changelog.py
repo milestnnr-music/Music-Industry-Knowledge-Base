@@ -643,6 +643,25 @@ def stamp_added_line(line: str, sha: str) -> str | None:
     return None
 
 
+def _changelog_span(text: str) -> tuple[int, int] | None:
+    """Start and end offsets of the ``## Changelog`` body, if that heading exists."""
+    match = _CHANGELOG_HEADING.search(text)
+    if not match:
+        return None
+    start = match.end()
+    rest = text[start:]
+    nxt = re.search(r"^## ", rest, re.M)
+    end = start + nxt.start() if nxt else len(text)
+    return start, end
+
+
+def _changelog_lines(text: str) -> set[str]:
+    span = _changelog_span(text)
+    if span is None:
+        return set()
+    return {line.rstrip() for line in text[span[0] : span[1]].splitlines()}
+
+
 def _replace_line_once(text: str, old: str, new: str) -> str:
     lines = text.splitlines(keepends=True)
     for index, line in enumerate(lines):
@@ -653,6 +672,19 @@ def _replace_line_once(text: str, old: str, new: str) -> str:
             lines[index] = new + ending
             return "".join(lines)
     return text
+
+
+def _replace_changelog_line_once(text: str, old: str, new: str) -> str:
+    """Replace one line inside ``## Changelog``. Other dated bullets stay put."""
+    span = _changelog_span(text)
+    if span is None:
+        return text
+    start, end = span
+    section = text[start:end]
+    replaced = _replace_line_once(section, old, new)
+    if replaced == section:
+        return text
+    return text[:start] + replaced + text[end:]
 
 
 def _stampable(path: str, rules: dict) -> bool:
@@ -699,7 +731,9 @@ def plan_stamp(root: Path) -> StampResult:
     """Pair note bullets with the commit that changed the note. Does not write.
 
     A commit that only edits ``## Changelog`` or ``changelog/CHANGELOG.md`` is
-    skipped. Those edits are not a new note change.
+    skipped. Those edits are not a new note change. Only bullets under
+    ``## Changelog`` are stamped. Other dated lines, such as provision
+    Amendments, use the same shape and are left alone.
     """
     root = root.resolve()
     if not _has_head(root):
@@ -715,7 +749,10 @@ def plan_stamp(root: Path) -> StampResult:
         for path, lines in added_lines_by_file(_commit_patch(root, sha)).items():
             if not _stampable(path, rules) or not _changed_outside_changelog(root, sha, path):
                 continue
+            logged = _changelog_lines(_show(root, f"{sha}:{path}"))
             for line in lines:
+                if line.rstrip() not in logged:
+                    continue
                 stamped = stamp_added_line(line, short)
                 if stamped is None:
                     continue
@@ -725,7 +762,7 @@ def plan_stamp(root: Path) -> StampResult:
                         continue
                     originals[path] = file_path.read_text(encoding="utf-8")
                     pending[path] = originals[path]
-                updated = _replace_line_once(pending[path], line, stamped)
+                updated = _replace_changelog_line_once(pending[path], line, stamped)
                 if updated != pending[path]:
                     pending[path] = updated
     edits = [

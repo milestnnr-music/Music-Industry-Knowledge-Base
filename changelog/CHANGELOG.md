@@ -30,3 +30,4 @@ User-facing summary of meaningful changes to the industry model in this vault—
 | 2026-12-16 | Added the copies note. Updated the phonorecord note. `0021978` |
 | 2026-12-16 | Added the fair use note. Updated the changelog to include commit ids on certain infringement actions note and 19 other notes. |
 | 2026-12-19 | Added the subject matter of copyright: national origin note. Updated the u.s. copyright act of 1976 (as amended) note and 20 other notes. |
+| 2026-12-19 | Added the the effect of transfers right and copyright in restored works notes. Updated the u.s. copyright act of 1976 (as amended) note. |

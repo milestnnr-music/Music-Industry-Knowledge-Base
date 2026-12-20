@@ -28,6 +28,7 @@ provisions:
   - provision/17-usc-102
   - provision/17-usc-103
   - provision/17-usc-104
+  - provision/17-usc-104A
   - provision/17-usc-106
   - provision/17-usc-107
   - provision/17-usc-109
@@ -71,6 +72,7 @@ Primary U.S. statute for [[rights/monetary/mechanical-royalty|mechanical royalti
 
 ## Changelog
 
+- 2026-12-19 — Changed provisions from 17-usc-101, 17-usc-102, 17-usc-103, and 18 more to 17-usc-101, 17-usc-102, 17-usc-103, and 19 more.
 - 2026-12-19 — Changed provisions from 17-usc-101, 17-usc-102, 17-usc-103, and 17 more to 17-usc-101, 17-usc-102, 17-usc-103, and 18 more.
 - 2026-12-12 — Point the url at the official U.S. Code and list the provision notes the sync command fetches. The June 2020 Circular 92 PDF is a convenience copy and is not the text of those notes.
 - 2026-12-07 — Initial source note for worked example chain. `ad1475f`

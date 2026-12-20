@@ -266,7 +266,7 @@ Reads the `provisions` list on a source note and writes or refreshes each provis
 vault sync source/copyright-act-us-1976
 ```
 
-The downloaded title XML is cached under `.vault/usc`. Pass `--cache` to use another directory. The first write sets `status: draft`. A later run keeps the existing status and any extra aliases. `last-checked` moves forward on every run. The note's `## Changelog` gains a line only when the enacted text, amendments, or footnotes changed.
+The downloaded title XML is cached under `.vault/usc`. Pass `--cache` to use another directory. The first write sets `status: draft`. A later run keeps the existing status and any extra aliases. If the enacted text, amendments, and footnotes match the note, sync leaves that file alone: dates stay, and the changelog is not touched. When those parts changed, `last-checked` and `last-updated` move to the run date and the note's `## Changelog` gains a line.
 
 ### `vault placement`
 

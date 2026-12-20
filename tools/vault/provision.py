@@ -303,8 +303,8 @@ def write_provision(
     """Create or refresh ``sources/provisions/{slug}.md``.
 
     ``action`` is ``created``, ``refreshed`` (enacted text, amendments, or
-    footnotes changed), or ``unchanged-text`` (those parts matched; dates
-    still move to ``today``).
+    footnotes changed), or ``unchanged-text`` (those parts matched, and the
+    file is left as it is).
     """
     code, _title_num, section = parse_provision_id(provision_id)
     if code != "usc":
@@ -327,10 +327,6 @@ def write_provision(
     old_meta, old_body = _split_note(path.read_text(encoding="utf-8"))
     new_meta, new_body = _split_note(rendered)
     if _substance(old_body) == _substance(new_body):
-        old_meta = _coerce_meta(old_meta)
-        old_meta["last-checked"] = today
-        old_meta["last-updated"] = today
-        path.write_text(_dump_frontmatter(old_meta) + "\n" + old_body, encoding="utf-8")
         return WriteResult(path=path, action="unchanged-text", relative=relative)
 
     merged = _merge_refresh_meta(old_meta, new_meta, today)

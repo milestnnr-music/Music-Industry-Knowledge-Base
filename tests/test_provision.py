@@ -121,12 +121,13 @@ def test_refresh_identical_substance_does_not_duplicate_changelog(tmp_path: Path
     second = write_provision(vault, FIXTURE, PROVISION_ID, INSTRUMENT, "2026-12-13")
     assert second.action == "unchanged-text"
     refreshed = second.path.read_text(encoding="utf-8")
+    assert refreshed == edited
     assert refreshed.count("Imported from the official U.S. Code.") == 1
     assert "Refreshed from the official U.S. Code." not in refreshed
     assert "status: reviewed" in refreshed
     assert "Definitions section" in refreshed
-    assert "last-checked: 2026-12-13" in refreshed
-    assert "last-updated: 2026-12-13" in refreshed
+    assert "last-checked: 2026-12-12" in refreshed
+    assert "last-updated: 2026-12-12" in refreshed
 
 
 def test_source_credit_splits_added_and_amended() -> None:

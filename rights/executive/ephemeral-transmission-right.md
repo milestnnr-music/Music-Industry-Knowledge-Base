@@ -53,4 +53,4 @@ TODO: Add context, simple outline of the provision
 
 ## Changelog
 
-- 2026-12-20 — Created the note.
+- 2026-12-20 — Created the note. `c566202`

@@ -48,4 +48,4 @@ Add subheaders for more detailed information and history.
 
 ## Changelog
 
-- 2026-12-19 — Created the note.
+- 2026-12-19 — Created the note. `d8e27d9`
